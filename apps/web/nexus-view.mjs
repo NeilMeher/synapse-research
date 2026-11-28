@@ -3,7 +3,7 @@ import {withSettings} from "./engine/energia.mjs";
 import {integrateInfrastructure} from "./engine/nexus.mjs";
 import {row} from "./study-view.mjs";
 import {setupTheme} from "./theme.mjs";
-import {byId} from "./view.mjs";
+import {byId,node} from "./view.mjs";
 
 setupTheme();
 const choice=byId("nexus-design"),grade=byId("nexus-local"),buyer=byId("nexus-buyer");
@@ -20,6 +20,38 @@ async function load(path){
   if(!r.ok)throw new Error("HTTP "+r.status);
   return r.json();
 }
+const capacityButton=byId("nexus-load-capacity"),capacityCase=byId("nexus-capacity-case");
+const capacityLabels=["Baseline design","Efficient design, lower domestic share","Efficient design, higher domestic share",
+  "Domestic electrical shortage","Grid upgrade","Tighter capital","All equity","Commercial downside"];
+const blockers={"overhead-cooling":"peak non-IT overhead","domestic:c14":"domestic electrical equipment"};
+capacityButton.addEventListener("click",async()=>{
+  capacityButton.disabled=true;
+  set("capacity-status","Loading registered capacity cases…");
+  try{
+    const archive=await load("./research/evidence/nexus-ai-transition-002/summary.json");
+    if(archive.id!=="nexus-ai-transition-002")throw new Error("Unregistered capacity archive");
+    capacityCase.replaceChildren(...archive.cases.map((entry,i)=>new Option(capacityLabels[i],entry.id)));
+    const render=()=>{
+      const {selectedRacks,candidates}=archive.cases.find(entry=>entry.id===capacityCase.value);
+      set("capacity-status","Largest feasible design: "+selectedRacks+" "+(selectedRacks===1?"rack":"racks")+".");
+      byId("nexus-capacity-rows").replaceChildren(...candidates.map(entry=>{
+        const record=node("tr");
+        const heading=node("th",String(entry.racks));
+        heading.scope="row";
+        const causes=entry.blockers.map(reason=>blockers[reason]??reason).join(", ")||"Feasible";
+        record.append(heading,...[show(entry.physical.availableGPUHours),show(entry.physical.facilityKWh/1000),
+          dollars(entry.finance.projectNPV),dollars(entry.economy.valueAdded*1e6),causes].map(value=>node("td",value)));
+        return record;
+      }));
+    };
+    render();
+    capacityCase.disabled=false;
+    capacityCase.addEventListener("change",render);
+  }catch{
+    set("capacity-status","The archived cases are unavailable. The results report remains linked below.");
+    capacityButton.disabled=false;
+  }
+});
 function renderLinks(){
   const first=active.supplierLinks.filter(link=>link.buyer===buyer.value).slice(0,8);
   byId("nexus-links").replaceChildren(...first.map(link=>{

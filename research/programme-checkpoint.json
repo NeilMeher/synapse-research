@@ -1,0 +1,1151 @@
+{
+  "status": "provisional",
+  "evidenceRevision": "45f086bd1ff1f39d29424ee583b05e7673483474",
+  "protocolHistory": [
+    {
+      "id": "axiom-delayed-trade-fixture-001",
+      "path": "research/axiom-trust-fixture.json",
+      "commit": "8046feab6bec1fe4f4d77ceb8f2c9cde19e4d19f",
+      "bytes": 722,
+      "sha256": "d883409be8158c1833a968c01eb75e38a9c6cefe9b79678b175238d982a7830a"
+    },
+    {
+      "id": "axiom-strategic-settlement-001",
+      "path": "research/axiom-strategic/protocol.json",
+      "commit": "ec96843ebbc113d59fe5b126b1a2abed430995a1",
+      "bytes": 1377,
+      "sha256": "425113caae6ec2baa46be1c4b44c217e069e290e163cbe240d5038cded7d6e53"
+    },
+    {
+      "id": "belief-dynamics-001",
+      "path": "research/belief-dynamics/protocol.json",
+      "commit": "3ca54174033d9b5892df8b5b84e0066eae387e3f",
+      "bytes": 1400,
+      "sha256": "ffd224be2dd5dbcef96d0412ce9a5634a12463722e839915eaebc50120a08269"
+    },
+    {
+      "id": "episteme-dependent-multiclaim-002",
+      "path": "research/episteme-multiclaim/protocol.json",
+      "commit": "c0bca1d3e03954d35d081bac6726d8337663ca26",
+      "bytes": 2470,
+      "sha256": "256c50298ef6c52c8e089283c4f84b5f5d97c664757d5baaddf877872745dbdd"
+    },
+    {
+      "id": "institutional-trust-dynamics-001",
+      "path": "research/institutional-trust/protocol.json",
+      "commit": "48af054442a9d9b069d957d4d370c874d1707312",
+      "bytes": 3125,
+      "sha256": "9b2fdeacd5c6d75671fa81c3ffd8ded1fae2b8afc0bff160c6732d4a8aab1ab6"
+    },
+    {
+      "id": "market-information-fragility-001",
+      "path": "research/market-fragility/protocol.json",
+      "commit": "1cf78282dca0085902ce60f77a1731c833459541",
+      "bytes": 6625,
+      "sha256": "65344d04eada73f319ed3d7b9c48edb1450493f5cf1bb01247e06b9225a3d1e1"
+    },
+    {
+      "id": "mirage-measurement-synthesis-001",
+      "path": "research/mirage-measurement/protocol.json",
+      "commit": "610d166a8773fc71d0291c19c42600c2f6ddb571",
+      "bytes": 5001,
+      "sha256": "f63a4d4736819426ea2646bb23a95384b258a00d1199f14b0358fcfb69f8e3c1"
+    },
+    {
+      "id": "morpheus-adaptive-development-001",
+      "path": "research/adaptive-trust/development.json",
+      "commit": "b32968ff9d7995389bbd125f3b97b4a8ac22e2af",
+      "bytes": 1419,
+      "sha256": "333a969107ddf9859a3bd99f4d66a3ea8218fef3f2e453cc4b57fe8b0f756cf9"
+    },
+    {
+      "id": "morpheus-adaptive-mathematics-001",
+      "path": "research/adaptive-trust/fixtures.json",
+      "commit": "f21688c9d8b0c64e89166d2488ecb2fc71798fef",
+      "bytes": 2068,
+      "sha256": "228e938e9b969b12e54cd472d881a76676011630c56f567fbd2dcf5efc7f3daf"
+    },
+    {
+      "id": "morpheus-adaptive-reliability-confirmatory-002",
+      "path": "research/morpheus-confirmatory/protocol.json",
+      "commit": "36b2ea4d4998335970c05ecc67b74b3efc6cb5f2",
+      "bytes": 7749,
+      "sha256": "a8ded9cdbbde40773102196ca038561f61fe0ca2fd8667e491e09267bfbbe7a0"
+    },
+    {
+      "id": "nexus-ai-transition-002",
+      "path": "research/infrastructure-capacity/protocol.json",
+      "commit": "d6cf8647903761d264c4d8cde648655a7f24dbfb",
+      "bytes": 2023,
+      "sha256": "d7e0653878eaa1761d44a857c166fa5084e9c76d3065a88cba783162e1275d7e"
+    },
+    {
+      "id": "noesis-corrected-discovery-002",
+      "path": "research/noesis-finite/protocol.json",
+      "commit": "fcc08a78526bb44241b95941013c40488c9b386a",
+      "bytes": 1948,
+      "sha256": "f56f66cfee1886a857da4e33538b64f5b4d3880ba4904f4bd560397417924fbd"
+    },
+    {
+      "id": "scientia-adaptive-verification-002",
+      "path": "research/scientia-adaptive/protocol.json",
+      "commit": "f75ac1156641154763236c6d411addc6192beb9c",
+      "bytes": 1736,
+      "sha256": "c9cd8703be5302f7bfd72b4a4533cf194499e560c7c6bebf087802a6b85a3b9f"
+    }
+  ],
+  "humanReview": "pending",
+  "openGates": [
+    "Cross-language extraction confounding and independent bilingual verification",
+    "Claim-specific adequacy under an omitted generator",
+    "Site-specific capacity and procurement mapping",
+    "Compatible historical corridor panel"
+  ],
+  "foundationalStudies": [
+    {
+      "lab": "ECHO v1",
+      "id": "echo",
+      "archives": [
+        "echo-pilot-001",
+        "echo-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "ECHO 2.0",
+      "id": "echo2",
+      "archives": [
+        "echo2-pilot-001",
+        "echo2-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "MIRAGE",
+      "id": "mirage",
+      "archives": [
+        "mirage-pilot-001",
+        "mirage-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "REFLEX",
+      "id": "reflex",
+      "archives": [
+        "reflex-pilot-001",
+        "reflex-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "CONVERGENCE",
+      "id": "convergence",
+      "archives": [
+        "convergence-pilot-001",
+        "convergence-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "MORPHEUS",
+      "id": "morpheus",
+      "archives": [
+        "morpheus-pilot-001",
+        "morpheus-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "ALPHA DECAY",
+      "id": "alpha-decay",
+      "archives": [
+        "alpha-decay-pilot-001",
+        "alpha-decay-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "NOESIS",
+      "id": "noesis",
+      "archives": [
+        "noesis-pilot-001",
+        "noesis-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "SCIENTIA",
+      "id": "scientia",
+      "archives": [
+        "scientia-pilot-001",
+        "scientia-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "EPISTEME",
+      "id": "episteme",
+      "archives": [
+        "episteme-pilot-001",
+        "episteme-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "AXIOM",
+      "id": "axiom",
+      "archives": [
+        "axiom-pilot-001"
+      ]
+    },
+    {
+      "lab": "GAME OF CIVILIZATIONS",
+      "id": "civilizations",
+      "archives": [
+        "civilizations-pilot-001",
+        "civilizations-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "POLIS",
+      "id": "polis",
+      "archives": [
+        "polis-pilot-001",
+        "polis-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "POLIS 2.0",
+      "id": "polis2",
+      "archives": [
+        "polis2-pilot-001",
+        "polis2-confirmatory-001"
+      ]
+    },
+    {
+      "lab": "ARTHA",
+      "id": "artha",
+      "archives": [
+        "artha-scenario-001"
+      ]
+    },
+    {
+      "lab": "ENERGIA",
+      "id": "energia",
+      "archives": [
+        "energia-scenario-001"
+      ]
+    },
+    {
+      "lab": "NEXUS",
+      "id": "nexus",
+      "archives": [
+        "nexus-scenario-001"
+      ]
+    },
+    {
+      "lab": "CHRONOS",
+      "id": "chronos",
+      "archives": [
+        "chronos-scenario-001"
+      ]
+    }
+  ],
+  "laboratories": [
+    "MIRAGE",
+    "MORPHEUS",
+    "AXIOM",
+    "ECHO",
+    "GAME OF CIVILIZATIONS",
+    "CHRONOS",
+    "NOESIS",
+    "SCIENTIA",
+    "REFLEX",
+    "ALPHA DECAY",
+    "ARTHA",
+    "ENERGIA"
+  ],
+  "claims": [
+    {
+      "id": "mirage-measurement",
+      "study": "mirage-measurement-synthesis-001",
+      "evidence": "F"
+    },
+    {
+      "id": "morpheus-audit-loss",
+      "study": "morpheus-adaptive-reliability-confirmatory-002",
+      "evidence": "B"
+    },
+    {
+      "id": "axiom-strategic-commitment",
+      "study": "axiom-strategic-settlement-001",
+      "evidence": "A"
+    },
+    {
+      "id": "echo-majority",
+      "study": "echo-public-empirical-001",
+      "evidence": "F"
+    },
+    {
+      "id": "civilizations-reentry",
+      "study": "institutional-trust-dynamics-001",
+      "evidence": "B"
+    },
+    {
+      "id": "chronos-haul",
+      "study": "nexus-ai-transition-002",
+      "evidence": "D"
+    },
+    {
+      "id": "noesis-decision-value",
+      "study": "noesis-corrected-discovery-002",
+      "evidence": "A"
+    },
+    {
+      "id": "scientia-optional-looks",
+      "study": "scientia-adaptive-verification-002",
+      "evidence": "A"
+    },
+    {
+      "id": "reflex-shared-signals",
+      "study": "market-information-fragility-001",
+      "evidence": "B"
+    },
+    {
+      "id": "alpha-capital",
+      "study": "market-information-fragility-001",
+      "evidence": "B"
+    },
+    {
+      "id": "artha-capped-bundle",
+      "study": "nexus-ai-transition-002",
+      "evidence": "C"
+    },
+    {
+      "id": "energia-limits",
+      "study": "nexus-ai-transition-002",
+      "evidence": "C"
+    },
+    {
+      "id": "convergence-primary",
+      "study": "convergence-confirmatory-001",
+      "evidence": "B"
+    },
+    {
+      "id": "episteme-adequacy",
+      "study": "episteme-dependent-multiclaim-002",
+      "evidence": "B"
+    },
+    {
+      "id": "polis-settlement",
+      "study": "polis2-confirmatory-001",
+      "evidence": "B"
+    },
+    {
+      "id": "nexus-npv-and-output",
+      "study": "nexus-ai-transition-002",
+      "evidence": "C"
+    }
+  ],
+  "archiveInventory": {
+    "computational": [
+      {
+        "id": "alpha-decay-confirmatory-001",
+        "manifest": "results/alpha-decay-confirmatory.manifest.json",
+        "bytes": 1555,
+        "sha256": "490e442c2208620dd9d488169edb5c788938733db09751d524496500b1069fa1",
+        "outputs": [
+          {
+            "path": "results/alpha-decay-confirmatory.json",
+            "sha256": "bd1c045caeb9578b365300433751dff803e99484c4208f4af897bd595105c299",
+            "bytes": 1100362
+          }
+        ]
+      },
+      {
+        "id": "alpha-decay-pilot-001",
+        "manifest": "results/alpha-decay-pilot.manifest.json",
+        "bytes": 1519,
+        "sha256": "74055492043a43b9f121d2c8400ecec4166f02491e96556162b8626cd77d9d9c",
+        "outputs": [
+          {
+            "path": "results/alpha-decay-pilot.json",
+            "sha256": "38d0d5fa831920a8fc699c8d6a8715175699bbbf106a567ee7f726b5800cc86f",
+            "bytes": 1045724
+          }
+        ]
+      },
+      {
+        "id": "artha-scenario-001",
+        "manifest": "results/artha-scenario.manifest.json",
+        "bytes": 2293,
+        "sha256": "c474d2245e3388d51bc0ec4e8cd597620a32bdd87300e3c118e405387ce7d16e",
+        "outputs": [
+          {
+            "path": "results/artha-scenario.json",
+            "bytes": 86707,
+            "sha256": "291d4a118aa50273beb0b05692bac98361abb1a90549d267e4fc16ae183df28d"
+          }
+        ]
+      },
+      {
+        "id": "axiom-pilot-001",
+        "manifest": "results/axiom-pilot.manifest.json",
+        "bytes": 1424,
+        "sha256": "5b98bf7394b2b1a7ff8c850c8b98c1cd117f96f0339516184a5f8b21023c930f",
+        "outputs": [
+          {
+            "path": "results/axiom-pilot.json",
+            "sha256": "5a433b6e598bf66f004ea81318feaf6294441e1d08dbda9c725b41fa97eda3fe",
+            "bytes": 135601
+          }
+        ]
+      },
+      {
+        "id": "chronos-scenario-001",
+        "manifest": "results/chronos-scenario.manifest.json",
+        "bytes": 2564,
+        "sha256": "a78b7eeb9d4440b0f2b13788607765ee92953e3f25f48af83b8d1a2b6c2b8bc5",
+        "outputs": [
+          {
+            "path": "results/chronos-scenario.json",
+            "bytes": 37696,
+            "sha256": "ff16f9990b2fd525dd8eb3f489ae508fe5f55cd3cec365d0d812f6fb54f61435"
+          }
+        ]
+      },
+      {
+        "id": "civilizations-confirmatory-001",
+        "manifest": "results/civilizations-confirmatory.manifest.json",
+        "bytes": 1884,
+        "sha256": "34f7d3b70bd9d6c7e022b6946f598ec8cb0e3088b4141f1d211b061a0596be99",
+        "outputs": [
+          {
+            "path": "results/civilizations-confirmatory.json",
+            "sha256": "9bfe10e2ad7454bc0e36719a4c10e3c813eba3ca93c8b157d98d58874cda82d0",
+            "bytes": 1267557
+          }
+        ]
+      },
+      {
+        "id": "civilizations-pilot-001",
+        "manifest": "results/civilizations-pilot.manifest.json",
+        "bytes": 1848,
+        "sha256": "86781d1bb641f8323f535e4549ab0623246c4b4fb66f5a5d508ed006e766c975",
+        "outputs": [
+          {
+            "path": "results/civilizations-pilot.json",
+            "sha256": "a0fee0cef8fdb61d6de7ea703385bd3046de4fb7e9334180c8b3be2eeca63714",
+            "bytes": 1268379
+          }
+        ]
+      },
+      {
+        "id": "echo-confirmatory-001",
+        "manifest": "results/confirmatory.manifest.json",
+        "bytes": 1910,
+        "sha256": "01fd24c01c1cf2a832215fad58afe0061b20965a4fa013559142b667e8b26c9a",
+        "outputs": [
+          {
+            "path": "results/confirmatory.json",
+            "sha256": "e102516726740cf13d140c35bc35a3c5a2fa5de5de761e253a03f2ec118212ec",
+            "bytes": 79242
+          }
+        ]
+      },
+      {
+        "id": "convergence-confirmatory-001",
+        "manifest": "results/convergence-confirmatory.manifest.json",
+        "bytes": 1841,
+        "sha256": "33d89b411a2afc6038ad575680721712f656482efbf0fa6d70e3ab947e5089d8",
+        "outputs": [
+          {
+            "path": "results/convergence-confirmatory.json",
+            "sha256": "f567dec244898fa564670427f44c0fd141cc83a899ae91b377a9cfcea1c633ab",
+            "bytes": 706402
+          }
+        ]
+      },
+      {
+        "id": "convergence-pilot-001",
+        "manifest": "results/convergence-pilot.manifest.json",
+        "bytes": 1805,
+        "sha256": "0cc783d8609c372b3a174f5c66c21e1f795b93f5db3eb865055e1abd54f046fe",
+        "outputs": [
+          {
+            "path": "results/convergence-pilot.json",
+            "sha256": "cf4318de9405bc0550dfa86ffec8a3dfade1c8961f90426f47e2ca027f4ca49f",
+            "bytes": 710600
+          }
+        ]
+      },
+      {
+        "id": "echo2-confirmatory-001",
+        "manifest": "results/echo2-confirmatory.manifest.json",
+        "bytes": 1615,
+        "sha256": "4d7932752cfcb48b1c92bc0a087fdc2e22a70ae9730568207ce10c5368151fda",
+        "outputs": [
+          {
+            "path": "results/echo2-confirmatory.json",
+            "sha256": "71061b57ee3e8f47bed8891eec57c21590288afc9d604799010288a227942749",
+            "bytes": 233841
+          }
+        ]
+      },
+      {
+        "id": "echo2-pilot-001",
+        "manifest": "results/echo2-pilot.manifest.json",
+        "bytes": 1585,
+        "sha256": "3483827a0108ed14ae39e99f5c545637f96fef1c449838c78b07ad7f21ff5d67",
+        "outputs": [
+          {
+            "path": "results/echo2-pilot.json",
+            "sha256": "785d194b36668cb24e28f7f47d0ef62b3be5967417eef882463c2cd07535fffc",
+            "bytes": 77422
+          }
+        ]
+      },
+      {
+        "id": "energia-scenario-001",
+        "manifest": "results/energia-scenario.manifest.json",
+        "bytes": 2099,
+        "sha256": "1667784647749ba35083485c393abc6b25d8ca564fb91e91c6461e36c474cc5e",
+        "outputs": [
+          {
+            "path": "results/energia-scenario.json",
+            "bytes": 83908,
+            "sha256": "a46ba764f10dcdcef9c9bef2df58d8f4be6dd2cfeb3d7c26361810c009d82c37"
+          }
+        ]
+      },
+      {
+        "id": "episteme-confirmatory-001",
+        "manifest": "results/episteme-confirmatory.manifest.json",
+        "bytes": 1829,
+        "sha256": "a1ea90c448b36d02671303b7f2cd46cfc142e34a029087ad459f7dd2a61310e9",
+        "outputs": [
+          {
+            "path": "results/episteme-confirmatory.json",
+            "sha256": "6490c43061c42fa418a8804a0dd7dd90d962a39d030cc81c1711984425709720",
+            "bytes": 42939
+          }
+        ]
+      },
+      {
+        "id": "episteme-pilot-001",
+        "manifest": "results/episteme-pilot.manifest.json",
+        "bytes": 1793,
+        "sha256": "b652dd7cdc49ab602277623263d0284e35252d0f7069290312196b055d46b052",
+        "outputs": [
+          {
+            "path": "results/episteme-pilot.json",
+            "sha256": "69d199e85bc4607bf973cb98957a49d6116cdd09d1c3d59555b1c87182589ec6",
+            "bytes": 42368
+          }
+        ]
+      },
+      {
+        "id": "mirage-confirmatory-001",
+        "manifest": "results/mirage-confirmatory.manifest.json",
+        "bytes": 1526,
+        "sha256": "e063f43ece6f30c73fc2302f7f621ef42b7258ebe00bd9b1d54eadcf748d836a",
+        "outputs": [
+          {
+            "path": "results/mirage-confirmatory.json",
+            "sha256": "8de5b73fa59c6cad163bfd28b6b7500564e35cee36d23dda4714cb0ef6f9df01",
+            "bytes": 35571
+          }
+        ]
+      },
+      {
+        "id": "mirage-pilot-001",
+        "manifest": "results/mirage-pilot.manifest.json",
+        "bytes": 1490,
+        "sha256": "082e04b7f40c5f20fcede609063de1e78022bb0ec1a334b41b6eea45e6d63a10",
+        "outputs": [
+          {
+            "path": "results/mirage-pilot.json",
+            "sha256": "bfd0b9a598dcb1d4f45a5e666b95ce6538042ce40c9d3a540705e164fd06decf",
+            "bytes": 35379
+          }
+        ]
+      },
+      {
+        "id": "morpheus-confirmatory-001",
+        "manifest": "results/morpheus-confirmatory.manifest.json",
+        "bytes": 1634,
+        "sha256": "c0eeb3e7bf106c4d50a2e434755c2824f7820a6ba4b7537c15e3def82281bd29",
+        "outputs": [
+          {
+            "path": "results/morpheus-confirmatory.json",
+            "sha256": "968ea8af134ee1ae4c16c2104687160a8436c2d9db389bb1bdbfcc0a9817638b",
+            "bytes": 341833
+          }
+        ]
+      },
+      {
+        "id": "morpheus-pilot-001",
+        "manifest": "results/morpheus-pilot.manifest.json",
+        "bytes": 1598,
+        "sha256": "00d6ee870f403521cb43f8310cd7da42fdc8821cebff2fbb2be4730cca8fdf21",
+        "outputs": [
+          {
+            "path": "results/morpheus-pilot.json",
+            "sha256": "ec2d4725eaec25167e4eb83bc479133e4b39cf1fecc1a3c4c2fe19d3185312c4",
+            "bytes": 340264
+          }
+        ]
+      },
+      {
+        "id": "nexus-scenario-001",
+        "manifest": "results/nexus-scenario.manifest.json",
+        "bytes": 2808,
+        "sha256": "6ce926644a5a5ff2522339cfa98631cd8c54b0fda60363ff423ff51a7ae4dd42",
+        "outputs": [
+          {
+            "path": "results/nexus-scenario.json",
+            "bytes": 100987,
+            "sha256": "e10fceb2ba869154a33a64b6c35620a1407f8d4f3698929431fa9325c137dd31"
+          }
+        ]
+      },
+      {
+        "id": "noesis-confirmatory-001",
+        "manifest": "results/noesis-confirmatory.manifest.json",
+        "bytes": 1526,
+        "sha256": "3946d0a9806a4e49848cb170297195dc41892d1503e24596338087f30583be99",
+        "outputs": [
+          {
+            "path": "results/noesis-confirmatory.json",
+            "sha256": "edb29de55e0992f2ffa0c02cf8ba17e6c810799a2c97ff385500709b8253a1ba",
+            "bytes": 23844
+          }
+        ]
+      },
+      {
+        "id": "noesis-pilot-001",
+        "manifest": "results/noesis-pilot.manifest.json",
+        "bytes": 1490,
+        "sha256": "c8abfae7dafe748fd995fb2555d00dcbd63aba249e352d108d9b9032884b6ab0",
+        "outputs": [
+          {
+            "path": "results/noesis-pilot.json",
+            "sha256": "b3d2981a1e4e2fd2356f2d33a041372b506d87bf0b36cff3137ada492c7b9792",
+            "bytes": 23909
+          }
+        ]
+      },
+      {
+        "id": "echo-pilot-001",
+        "manifest": "results/pilot.manifest.json",
+        "bytes": 1874,
+        "sha256": "d905eee4dc7a6816e0d332fd469784379f10e115ac92957a8c39f060078615e0",
+        "outputs": [
+          {
+            "path": "results/pilot.json",
+            "sha256": "33bb8fd0e3a2985079c0f94ae325b75fedd28ebe912900c86b6b517599df21e5",
+            "bytes": 78940
+          }
+        ]
+      },
+      {
+        "id": "polis-confirmatory-001",
+        "manifest": "results/polis-confirmatory.manifest.json",
+        "bytes": 2030,
+        "sha256": "429d953d7560dc5c9c200586024eaca56742291319758e279a71e11a5a8b88f1",
+        "outputs": [
+          {
+            "path": "results/polis-confirmatory.json",
+            "sha256": "bfe11fd3925dee085673e6843fe232e230f4309be6cbd7dbbecc0d8f45c0ebf4",
+            "bytes": 1329062
+          }
+        ]
+      },
+      {
+        "id": "polis-pilot-001",
+        "manifest": "results/polis-pilot.manifest.json",
+        "bytes": 1994,
+        "sha256": "0b6f3cc596456f5f85e7a332f28a33a2279949dd0a428734b1a9ad72a114f198",
+        "outputs": [
+          {
+            "path": "results/polis-pilot.json",
+            "sha256": "1f3e83a1ab407794eec50fd978f1d1a64da0a3845628aef5b8b16cf3f973ceea",
+            "bytes": 1322386
+          }
+        ]
+      },
+      {
+        "id": "polis2-confirmatory-001",
+        "manifest": "results/polis2-confirmatory.manifest.json",
+        "bytes": 1823,
+        "sha256": "9f9fd85141ca972fca64cc46cfc4105c75773a260d21409c37f43bcd8147c725",
+        "outputs": [
+          {
+            "path": "results/polis2-confirmatory.json",
+            "sha256": "bffb0139ec01c4812e3681fe24a43b10f9e81a32ef8e813c3293ace3aa2f101d",
+            "bytes": 95415
+          }
+        ]
+      },
+      {
+        "id": "polis2-pilot-001",
+        "manifest": "results/polis2-pilot.manifest.json",
+        "bytes": 1788,
+        "sha256": "d7fc9d05950a3a4782b60b5a0f848e8b67faf6f0167c625db33fc7717b0f688e",
+        "outputs": [
+          {
+            "path": "results/polis2-pilot.json",
+            "sha256": "369eb22567eea5c81c0352f510047cef4084533c0c27513b2752ee6fb2bc90da",
+            "bytes": 94615
+          }
+        ]
+      },
+      {
+        "id": "reflex-confirmatory-001",
+        "manifest": "results/reflex-confirmatory.manifest.json",
+        "bytes": 1523,
+        "sha256": "865d2e8fe84ae8346005802a5596b65e1e0aa2092fcca23b73741b87522b9fad",
+        "outputs": [
+          {
+            "path": "results/reflex-confirmatory.json",
+            "sha256": "92772fd77f83cedcc8efefcb4b2fa916a29bd3e6551af15f518cdff417f4a85d",
+            "bytes": 179863
+          }
+        ]
+      },
+      {
+        "id": "reflex-pilot-001",
+        "manifest": "results/reflex-pilot.manifest.json",
+        "bytes": 1489,
+        "sha256": "b709948191487794665b31a8e9fbe752c388bd88f88087ce5630b584e7e088c9",
+        "outputs": [
+          {
+            "path": "results/reflex-pilot.json",
+            "sha256": "8220385c5313edbf7db177918f492b78b402f561f42b6b9532d958fdbb6324a8",
+            "bytes": 182547
+          }
+        ]
+      },
+      {
+        "id": "scientia-confirmatory-001",
+        "manifest": "results/scientia-confirmatory.manifest.json",
+        "bytes": 1733,
+        "sha256": "ca83b69e0b65df76f10ee71f09ed4187e88ff2d4e078a5472ea6eb0818c75a91",
+        "outputs": [
+          {
+            "path": "results/scientia-confirmatory.json",
+            "sha256": "7b7829f74046effd4702f78b3973072445129e580abb299715f6fb2a7c85c9c4",
+            "bytes": 117787
+          }
+        ]
+      },
+      {
+        "id": "scientia-pilot-001",
+        "manifest": "results/scientia-pilot.manifest.json",
+        "bytes": 1697,
+        "sha256": "15dfe33d3ef632da274b050e90080d3560eb759376c446ed8cc304eeb86cc15d",
+        "outputs": [
+          {
+            "path": "results/scientia-pilot.json",
+            "sha256": "8e968c6055992541100d281cf9be63411f7b62c3130bb26d91cfa5f70d10d603",
+            "bytes": 117185
+          }
+        ]
+      }
+    ],
+    "empirical": [
+      {
+        "id": "echo-hindi-economics-001",
+        "manifest": "empirical/archives/echo-hindi-economics-001/manifest.json",
+        "bytes": 1252,
+        "sha256": "dd7c9914a3de4143d3de7eee54a5555a903192a189bf393ba703d3fe8eba64b6",
+        "outputs": [
+          {
+            "sha256": "bb28ab79b48845c827367620915834044e5ebf57df6616a1929645968c44f148",
+            "bytes": 289370,
+            "path": "empirical/archives/echo-hindi-economics-001/predictions.json"
+          },
+          {
+            "sha256": "99a5d30fa49036b20dc2b348b2d194547ff566f45df84e7b5aa0c602b8538cd5",
+            "bytes": 39345,
+            "path": "empirical/archives/echo-hindi-economics-001/results.json"
+          }
+        ]
+      },
+      {
+        "id": "echo-public-empirical-001",
+        "manifest": "empirical/archives/echo-public-empirical-001/manifest.json",
+        "bytes": 2421,
+        "sha256": "fad4d543487a34ef41e16e42f3d87b50500c4bb8fe07861f1828c722b08ca815",
+        "outputs": [
+          {
+            "sha256": "0358f2786ac501c4ac5e20bf768569df5a34e2bd07f91a8a26d6e67e72ce01da",
+            "bytes": 581073,
+            "path": "empirical/archives/echo-public-empirical-001/predictions.json"
+          },
+          {
+            "sha256": "2c5b69c1f9dcd08606c1ef04e60c8add68cf79e4c7dd597775f1eb0643e7d385",
+            "bytes": 27986,
+            "path": "empirical/archives/echo-public-empirical-001/results.json"
+          }
+        ]
+      },
+      {
+        "id": "mirage-empirical-cross-model-003",
+        "manifest": "empirical/archives/mirage-empirical-cross-model-003-development/manifest.json",
+        "bytes": 3466,
+        "sha256": "28ceee42477113aa65a3606676d5f8e9bd7ad57475f2c651ce4a3835dfae8b15",
+        "outputs": [
+          {
+            "bytes": 5523,
+            "sha256": "81c77534595e1de5bec730405e006f02a63ee94db40e6d0eed54f25d7ca36b1f",
+            "path": "empirical/archives/mirage-empirical-cross-model-003-development/responses.ndjson"
+          },
+          {
+            "bytes": 4843,
+            "sha256": "c0871919d87bd093511561cd83ef43a06728ba5d4a24f41470fa0f82548c55cf",
+            "path": "empirical/archives/mirage-empirical-cross-model-003-development/schedule.json"
+          },
+          {
+            "bytes": 3247,
+            "sha256": "8f63add707182b4d186a1c344b6b0b3a1e8f0f87aa8af00c8eb11b45bf1ffd60",
+            "path": "empirical/archives/mirage-empirical-cross-model-003-development/scores.json"
+          }
+        ]
+      },
+      {
+        "id": "mirage-empirical-decoding-004",
+        "manifest": "empirical/archives/mirage-empirical-decoding-004-development/manifest.json",
+        "bytes": 2381,
+        "sha256": "d5dfa8ccd82fedbd2c2b60f7de3249ae1db1aa82448273ec9b5f5a5d1326e785",
+        "outputs": [
+          {
+            "bytes": 7373,
+            "sha256": "d846baeffc053560b4858ed5211e2fc25e970e17fc876b30b2623977f0841eda",
+            "path": "empirical/archives/mirage-empirical-decoding-004-development/responses.ndjson"
+          },
+          {
+            "bytes": 7037,
+            "sha256": "31be36490cb1a6e1f46da7ba65d6fe71e28cc59f6f5d8667990985be250db225",
+            "path": "empirical/archives/mirage-empirical-decoding-004-development/schedule.json"
+          },
+          {
+            "bytes": 4344,
+            "sha256": "e554569bc8345ab6d08d943d8066e113203b5a82a4f2332789fb33168a190d81",
+            "path": "empirical/archives/mirage-empirical-decoding-004-development/scores.json"
+          }
+        ]
+      },
+      {
+        "id": "mirage-empirical-decoding-004",
+        "manifest": "empirical/archives/mirage-empirical-decoding-004/manifest.json",
+        "bytes": 2760,
+        "sha256": "721b52b34c7fa330e1b50ffe99a3888c760a9e85708766d6347295dc3d2600a0",
+        "outputs": [
+          {
+            "bytes": 16815,
+            "sha256": "986b84e1c93a900637b790d80a2b43f6f8deeceebff48c0d90787c06995f0977",
+            "path": "empirical/archives/mirage-empirical-decoding-004/analysis.json"
+          },
+          {
+            "bytes": 88709,
+            "sha256": "41342620aeaf2122265e179622faf41d6cab678bfc05a25963db452c9b5ec277",
+            "path": "empirical/archives/mirage-empirical-decoding-004/responses.ndjson"
+          },
+          {
+            "bytes": 84806,
+            "sha256": "01830ead6b02990600dfc017b71ec32e88184c4ff61b7e69104e214394853223",
+            "path": "empirical/archives/mirage-empirical-decoding-004/schedule.json"
+          },
+          {
+            "bytes": 52788,
+            "sha256": "bc52e34f09677c97a29b3a7d6487eb951f45fbfc817184cd263d6a60c07c1a42",
+            "path": "empirical/archives/mirage-empirical-decoding-004/scores.json"
+          }
+        ]
+      },
+      {
+        "id": "mirage-empirical-pilot-001",
+        "manifest": "empirical/archives/mirage-empirical-pilot-001/manifest.json",
+        "bytes": 2420,
+        "sha256": "300bbba74b5d73d851a95abc4289ba625611991b2dc8bc286b343a82ea1f1963",
+        "outputs": [
+          {
+            "bytes": 11142,
+            "sha256": "28ce9da3eb939e7d030ced4e0fa4c820b7138cfcf9fb3b5b05f50bcab11d36a0",
+            "path": "empirical/archives/mirage-empirical-pilot-001/analysis.json"
+          },
+          {
+            "bytes": 72344,
+            "sha256": "129b4e400b0671fb44f2f9dfe93a35439010d821f21a037d0f93dc2d9f0e720e",
+            "path": "empirical/archives/mirage-empirical-pilot-001/responses.ndjson"
+          },
+          {
+            "bytes": 18665,
+            "sha256": "a38ccc34a99638b5b16e78412118063f7c415c590562a7fd4f6e29b2a5ed67de",
+            "path": "empirical/archives/mirage-empirical-pilot-001/scores.json"
+          }
+        ]
+      },
+      {
+        "id": "mirage-empirical-robustness-002",
+        "manifest": "empirical/archives/mirage-empirical-robustness-002-development/manifest.json",
+        "bytes": 2251,
+        "sha256": "d512ae74f4f91a1daeebbd0fad78b4c6e6f9df0ceb39797478771cb0ce2830d1",
+        "outputs": [
+          {
+            "bytes": 16601,
+            "sha256": "d3b8055b55ecf15d1a4d0911c49fb9fe5a78c8d5e0b159e229477a10ded21e1d",
+            "path": "empirical/archives/mirage-empirical-robustness-002-development/responses.ndjson"
+          },
+          {
+            "bytes": 13155,
+            "sha256": "9a0c8d34760314dfd0533ee6af9659ed0816ed99d5135c14b04b06660d630859",
+            "path": "empirical/archives/mirage-empirical-robustness-002-development/scores.json"
+          }
+        ]
+      },
+      {
+        "id": "mirage-empirical-robustness-002",
+        "manifest": "empirical/archives/mirage-empirical-robustness-002/manifest.json",
+        "bytes": 2464,
+        "sha256": "8481aab717b6cf0620cdd7902d6b5f03c1a0555204dbc0390f7b5cc651a7861d",
+        "outputs": [
+          {
+            "bytes": 37945,
+            "sha256": "715e00aa6fdf879ab8c4a59f2c3e6b6702a4909af5b27f0bc52ad6451f558b56",
+            "path": "empirical/archives/mirage-empirical-robustness-002/analysis.json"
+          },
+          {
+            "bytes": 236497,
+            "sha256": "92307ab0ad0ea3e9e5d854298e444eacd687ce871c4062b45c2defb054c8ef30",
+            "path": "empirical/archives/mirage-empirical-robustness-002/responses.ndjson"
+          },
+          {
+            "bytes": 184312,
+            "sha256": "3ca167460a119f20a22d3c310e7601ffd62838f23353b5919aebb37c8aa63fff",
+            "path": "empirical/archives/mirage-empirical-robustness-002/scores.json"
+          }
+        ]
+      }
+    ],
+    "research": [
+      {
+        "id": "axiom-delayed-trade-fixture-001",
+        "manifest": "research/evidence/axiom-delayed-trade-fixture-001/manifest.json",
+        "bytes": 432,
+        "sha256": "23b3aa87db33f4259d83176bdfaee9067c4d280facbaa046422c1aea224a38ba",
+        "outputs": [
+          {
+            "bytes": 2563,
+            "sha256": "f0e1977ca217d85445383fdec35b878f21a001809c5f24a50a1051bd57d1164c",
+            "path": "research/evidence/axiom-delayed-trade-fixture-001/policy-values.json"
+          }
+        ]
+      },
+      {
+        "id": "axiom-strategic-settlement-001",
+        "manifest": "research/evidence/axiom-strategic-settlement-001/manifest.json",
+        "bytes": 430,
+        "sha256": "594e3b5dc133b68aa54ab10fd8e91dc69a482f2593b9d4ab40570fdcda4eb8c3",
+        "outputs": [
+          {
+            "bytes": 39256,
+            "sha256": "37449dbb1d2bc343e1f67f575a742cab9abaead834fe24c40a7d5842bd59ebbb",
+            "path": "research/evidence/axiom-strategic-settlement-001/commitment.json"
+          }
+        ]
+      },
+      {
+        "id": "belief-dynamics-001",
+        "manifest": "research/evidence/belief-dynamics-001/manifest.json",
+        "bytes": 418,
+        "sha256": "50893c2f504bbfdfebada1cb3fb1435e6091bc8d688814bc5bac2c4e12823d35",
+        "outputs": [
+          {
+            "bytes": 23661,
+            "sha256": "b78bbedf29dfc9f1e26c5af7e23a6793ee79dc1efff2425a287fb9e63911b5c9",
+            "path": "research/evidence/belief-dynamics-001/factorial.json"
+          }
+        ]
+      },
+      {
+        "id": "echo-heterogeneous-moments-001",
+        "manifest": "research/evidence/echo-heterogeneous-moments-001/manifest.json",
+        "bytes": 391,
+        "sha256": "c881301548ccf3bef1889bc8ad10a00ea2d82e1e7898b49d24dc3d0e95dd7c2b",
+        "outputs": [
+          {
+            "bytes": 96752,
+            "sha256": "56231a3f90a6c811231dcc2a40b75271f401d4e699e46998fdc367a4ba772e94",
+            "path": "research/evidence/echo-heterogeneous-moments-001/bounds.json"
+          }
+        ]
+      },
+      {
+        "id": "episteme-dependent-multiclaim-002",
+        "manifest": "research/evidence/episteme-dependent-multiclaim-002/manifest.json",
+        "bytes": 609,
+        "sha256": "912366b23b39047bf86a12ce7a5cf05bdc8bdb3894d9263296e3bb29874b3caf",
+        "outputs": [
+          {
+            "bytes": 15450,
+            "sha256": "559cd275e6b4af7e0dfa1ed9b24e76a479a0f6c4c534d468595a50aac54786d6",
+            "path": "research/evidence/episteme-dependent-multiclaim-002/summary.json"
+          },
+          {
+            "bytes": 10370626,
+            "sha256": "72dc51e233fa07a25377a664c7ca0572a3c77485db4ed62838654a0f4e09ef8a",
+            "path": "research/evidence/episteme-dependent-multiclaim-002/programmes.ndjson"
+          }
+        ]
+      },
+      {
+        "id": "institutional-trust-dynamics-001",
+        "manifest": "research/evidence/institutional-trust-dynamics-001/manifest.json",
+        "bytes": 470,
+        "sha256": "dce58b413f25962c8870a9675c6bf64f36300a4dcab66a2926126d04af5894be",
+        "outputs": [
+          {
+            "bytes": 27588,
+            "sha256": "ed5cd39aaa33d6d46f8acebbc246f93404f9dc6dafc0c11587dbd23ce43c1e44",
+            "path": "research/evidence/institutional-trust-dynamics-001/summary.json"
+          },
+          {
+            "bytes": 11770099,
+            "sha256": "edb92ba9a78482e638630da3b12bdd02fa5be8f82d436ab1e9ef8471a1fe6c1b",
+            "path": "research/evidence/institutional-trust-dynamics-001/worlds.ndjson"
+          }
+        ]
+      },
+      {
+        "id": "market-information-fragility-001",
+        "manifest": "research/evidence/market-information-fragility-001/manifest.json",
+        "bytes": 607,
+        "sha256": "65cd3c7e08d040b4af67f094737524badbf3f15b80c4c44ed7a947de4cf6687d",
+        "outputs": [
+          {
+            "bytes": 11216,
+            "sha256": "69e36c4fdd6b7a2f46d78cf183bab929016d7042a56352e260940fbf206a3ddb",
+            "path": "research/evidence/market-information-fragility-001/summary.json"
+          },
+          {
+            "bytes": 45175,
+            "sha256": "9b6dbb8aea9a8fada7d127b90ffcb456e52251b76d44f919c2f926b20688459a",
+            "path": "research/evidence/market-information-fragility-001/first-replays.json"
+          },
+          {
+            "bytes": 5938284,
+            "sha256": "6d34ef9da39d36cb356309e09e983750364c141fc729dd6388733f40852bf697",
+            "path": "research/evidence/market-information-fragility-001/episodes.ndjson"
+          }
+        ]
+      },
+      {
+        "id": "mirage-measurement-synthesis-001",
+        "manifest": "research/evidence/mirage-measurement-synthesis-001/manifest.json",
+        "bytes": 470,
+        "sha256": "8fe16bb9aa3e675476ae972bce7794bd8a6232a5409c27f846becddd16848d53",
+        "outputs": [
+          {
+            "bytes": 49311,
+            "sha256": "a933ab7952f8d81f3d7020e8fc57bcbc51015a448933d9f39d61b9c8474a4c50",
+            "path": "research/evidence/mirage-measurement-synthesis-001/estimand-register.json"
+          }
+        ]
+      },
+      {
+        "id": "morpheus-adaptive-development-001",
+        "manifest": "research/evidence/morpheus-adaptive-development-001/manifest.json",
+        "bytes": 385,
+        "sha256": "5ebf1300a4107df3fdfde0e8ca01b949e3e9898c520dc37552562f2470ab5e83",
+        "outputs": [
+          {
+            "bytes": 377483,
+            "sha256": "6fe07e9b9995bf557a45b8338bd31663f4d479940037f8fd5d7bb260db759e61",
+            "path": "research/evidence/morpheus-adaptive-development-001/histories.json"
+          }
+        ]
+      },
+      {
+        "id": "morpheus-adaptive-mathematics-001",
+        "manifest": "research/evidence/morpheus-adaptive-mathematics-001/manifest.json",
+        "bytes": 436,
+        "sha256": "67151777a7f68fb05138b6bbe74cbd2603c1797178fa294fc91b5ca84d2812d5",
+        "outputs": [
+          {
+            "bytes": 5445,
+            "sha256": "ab822787d87b13ff063390d13ce9ca10aeb2d43cff21f21622cb23396dcfba86",
+            "path": "research/evidence/morpheus-adaptive-mathematics-001/exact-fixtures.json"
+          }
+        ]
+      },
+      {
+        "id": "morpheus-adaptive-reliability-confirmatory-002",
+        "manifest": "research/evidence/morpheus-adaptive-reliability-confirmatory-002/manifest.json",
+        "bytes": 509,
+        "sha256": "19b325506d5510482d4852de9225edcb9c87eb9fd8ad187f7ff4bea6098db755",
+        "outputs": [
+          {
+            "bytes": 15763,
+            "sha256": "4f8dc77bae9d6d95e7458530c596aae32b1aaade9dc455033466280b33eb3c3b",
+            "path": "research/evidence/morpheus-adaptive-reliability-confirmatory-002/summary.json"
+          },
+          {
+            "bytes": 8779581,
+            "sha256": "80cc753f3bbf14dacce1bb174222ff91a3870d4784ab00939f658f07b108fbdc",
+            "path": "research/evidence/morpheus-adaptive-reliability-confirmatory-002/histories.ndjson"
+          }
+        ]
+      },
+      {
+        "id": "morpheus-dynamic-trust-001",
+        "manifest": "research/evidence/morpheus-dynamic-trust-001/manifest.json",
+        "bytes": 476,
+        "sha256": "44f709f8a63a13382b26e304a8d697d662a179b435f3f71e1cb9657d97daba88",
+        "outputs": [
+          {
+            "bytes": 1978268,
+            "sha256": "514cf5be886b58ed3b54710ad4194503b9403e68968ff1d9480b2576e5154c96",
+            "path": "research/evidence/morpheus-dynamic-trust-001/results.json"
+          }
+        ]
+      },
+      {
+        "id": "nexus-ai-transition-002",
+        "manifest": "research/evidence/nexus-ai-transition-002/manifest.json",
+        "bytes": 797,
+        "sha256": "8fff7f0ef481ae6822782560a754986efa926f18b4f08417a07d9439cdd4c80c",
+        "outputs": [
+          {
+            "bytes": 578946,
+            "sha256": "5a1f0e53cdf877df58de47314cec9930c18ac8b518e8926397333c937744bea6",
+            "path": "research/evidence/nexus-ai-transition-002/summary.json"
+          }
+        ]
+      },
+      {
+        "id": "noesis-corrected-discovery-002",
+        "manifest": "research/evidence/noesis-corrected-discovery-002/manifest.json",
+        "bytes": 862,
+        "sha256": "21a9c45730af35b37f84ea5bcce13af516d8461f3262a60dbc9486b4f4d2ad8c",
+        "outputs": [
+          {
+            "bytes": 1864,
+            "sha256": "f0b3cda86f62301b03aec9053f7a93729c97c0253a1e7befc2682667898e6daf",
+            "path": "research/evidence/noesis-corrected-discovery-002/acquisition-fixtures.json"
+          },
+          {
+            "bytes": 22628,
+            "sha256": "f625b76ed07b6e91886d41b5f0655fabc95752274b0043a13638342d62ed1d65",
+            "path": "research/evidence/noesis-corrected-discovery-002/evaluation.json"
+          }
+        ]
+      },
+      {
+        "id": "scientia-adaptive-verification-002",
+        "manifest": "research/evidence/scientia-adaptive-verification-002/manifest.json",
+        "bytes": 602,
+        "sha256": "2bd0c29b5ef4c95944e0d0fc37689e46a3d06f30390b69eb9ec3f78d0676de4c",
+        "outputs": [
+          {
+            "bytes": 17083,
+            "sha256": "3cf94076df8d6aa83bf5b625023920240118fd255103932abb6d015c5f56c62f",
+            "path": "research/evidence/scientia-adaptive-verification-002/sequential-and-integrated.json"
+          }
+        ]
+      }
+    ]
+  }
+}

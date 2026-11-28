@@ -235,3 +235,7 @@ Run `node research/market-fragility/run.mjs verify` and `python -B research/mark
 ## Phase F physical infrastructure
 
 Run `node research/infrastructure-capacity/run.mjs verify` for the byte comparison and `python -B research/infrastructure-capacity/reference.py` for an independent production-round and cash-ledger replay of all 56 designs. The reference compares at absolute tolerance 5e−8 and relative tolerance 2e−12 for quantities with differing magnitudes. The `fixtures` and `--fixtures` options run the exact two-sector checks without the archive. [Frozen protocol](research/infrastructure-capacity/protocol.json) · [Manifest](research/evidence/nexus-ai-transition-002/manifest.json)
+
+## Provisional programme verification
+
+Run `node scripts/programme-evidence.mjs verify` to check each current manifest's listed outputs and resolve every registered claim value. Run `node scripts/programme-evidence.mjs checkpoint 45f086bd1ff1f39d29424ee583b05e7673483474` in a full Git clone to reconstruct the anchored [provisional manifest](research/programme-checkpoint.json). It confirms the committed archives and byte-pinned protocols independently of the website. Earlier manifests and archival numerical discrepancies retain their original formats and are documented in their own audits.

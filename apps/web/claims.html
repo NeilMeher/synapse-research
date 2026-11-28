@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims and evidence · SYNAPSE</title>
+  <link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./studies.css">
+  <script type="module" src="./claims-view.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">⟡</span>SYNAPSE</a>
+    <nav aria-label="Research navigation"><a href="./library.html">Evidence library</a><a href="./knowledge.html">Knowledge graph</a><a href="./academy.html">Academy</a></nav>
+    <button id="theme" class="quiet" type="button" aria-pressed="false">Light theme</button>
+  </div></header>
+  <main class="wrap section study-page" id="main">
+    <div class="section-intro"><h1>Claims and evidence</h1>
+      <p>Trace a claim from its measured result to the frozen protocol, archive and independent check. Independent human review is pending.</p></div>
+    <p><a href="./research/programme-checkpoint.json">Provisional checkpoint</a> · <a href="./research/programme-synthesis.md">Scientific synthesis</a> · <a href="./research/research-owner-defence.md">Worked defence questions</a></p>
+    <div class="study-controls">
+      <label>Laboratory or study <select id="claim-lab"><option value="all">All laboratories and studies</option></select></label>
+      <label>Evidence type <select id="claim-class"><option value="all">All evidence types</option><!-- evidence-options --></select></label>
+    </div>
+    <p id="claims-count" role="status"></p>
+    <div id="claim-results"><!-- verified-claims --></div>
+  </main>
+</body>
+</html>

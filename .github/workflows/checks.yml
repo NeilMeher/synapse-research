@@ -109,6 +109,9 @@ jobs:
       - run: python -B research/institutional-trust/reference.py
       - run: node research/market-fragility/run.mjs verify
       - run: python -B research/market-fragility/reference.py
+      - run: node research/infrastructure-capacity/run.mjs verify
+      - run: python -B research/infrastructure-capacity/reference.py
+      - run: node scripts/programme-evidence.mjs verify
       - run: npm run build
       - name: Install browser QA tooling
         run: |

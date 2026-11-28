@@ -10,7 +10,9 @@ test("release graph connects every laboratory, finding and lesson to addressable
   const keys=new Set(graph.nodes.map(n=>n.id));
   assert.equal(keys.size,graph.nodes.length);
   assert.equal(collect(graph.nodes,"Laboratory").length,laboratories.length);
-  assert.equal(collect(graph.nodes,"Result").length,researchStudies.length);
+  const results=new Set(collect(graph.nodes,"Result").map(node=>node.id));
+  assert.ok(researchStudies.every(study=>results.has("study/"+study.id+"/result")));
+  assert.ok(results.has("study/infrastructure-capacity/claim"));
   assert.equal(collect(graph.nodes,"Lesson").length,curriculum.length);
   assert.ok(graph.edges.every(({from,to,type})=>keys.has(from)&&keys.has(to)&&type));
   assert.ok(researchStudies.every(study=>findings[study.id].length===3&&keyMeasurements[study.id].length===3&&evidenceClass(study)));

@@ -40,3 +40,7 @@ This review assesses the existing manuscripts, archived protocols, reference imp
 | MORPHEUS dynamic trust | B · Matched synthetic histories | Independent seed, reports, audits, votes and paired contrasts | Temporary corruption resistance coexists with a recovery penalty. Audit feedback is idealized. |
 
 [Lab register](second-generation-register.md) · [Literature comparison](second-generation-literature.md)
+
+## Authors’ research checkpoint
+
+The 16 leading claims now resolve to machine-checked archive fields. Thirteen versioned protocol blobs match their declared commits. The [provisional manifest](programme-checkpoint.json) pins all 74 outputs to the evidence revision. The strongest remaining objections concern the sitewise adequacy estimand, bilingual extraction and the hypothetical institutional and physical assumptions. The release scope follows measured evidence classes. [Programme synthesis](programme-synthesis.md) · [Owner questions](research-owner-defence.md)

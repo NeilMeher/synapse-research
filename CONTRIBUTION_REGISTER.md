@@ -78,3 +78,7 @@ The controlled contribution separates an equal-cost observation-access effect, c
 ## Phase E financial information
 
 The owner specified independent variation in signal dependence, capital and headcount. The bounded contribution is the registered matched comparison at common fundamentals, fixed signal marginals and conserved settlement. An exact lot fixture separates headcount from aggregate size, and the sampled concentration interaction reverses the proposed amplification. Kyle's informed-trading model and Greenwood and Thesmar's fragility mechanism motivate distinct assumptions. The applied findings await academic review and external validation. [Results and precedents](research/market-fragility-results.md)
+
+## Phase F and synthesis
+
+The owner requested a physical, economic and historical integration under existing budgets. Codex assisted the scenario freeze, numerical study, independent reference, interface, evidence audit and provisional synthesis. The new applied comparison combines a whole-rack resource frontier with fixed-composition supplier constraints and a replacement option. Leontief comparative statics, electricity accounting and Blackwell ordering are established. The historical aggregation counterexample is an educational construction. The manuscript shortlist and review questions are AI-assisted research-stage materials. [Synthesis](research/programme-synthesis.md) · [Owner defence](research/research-owner-defence.md)

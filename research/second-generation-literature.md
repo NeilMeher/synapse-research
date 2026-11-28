@@ -20,3 +20,5 @@ Use this map to distinguish research precedents, technical reproduction, bounded
 For each proposed paper, the strongest alternative explanation is specified in the study protocol before drafting. For ECHO, differences in extraction, ability and response coverage can coexist with movement in dependence. For MORPHEUS, the static prior, external audit assumptions and source correlation can reverse the apparent merit of learning. For cross-laboratory transfers, an actual code-level mapping and a verified receiving model are required. Monograph synthesis will distinguish abstract roles from formal equivalence.
 
 [Laboratory register](second-generation-register.md) · [Programme quality](programme-quality-register.md) · [Owner review package](external-review.md)
+
+The [current synthesis](programme-synthesis.md) extends the earlier literature comparison with Blackwell's fixed decision problem, constrained input-output rationing, verification and local claim scope. It records manuscript decisions and the strongest competing explanation in each research direction.

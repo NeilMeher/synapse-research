@@ -389,6 +389,13 @@ try {
           await page.locator("#nexus-buyer").selectOption("c18");
           assert.equal(await page.locator("#nexus-links tr").count(),8);
           assert.equal(await page.locator("#nexus-archive tr").count(),4);
+          await page.locator("#nexus-load-capacity").click();
+          await page.locator("#nexus-capacity-status").filter({hasText:/4 racks/}).waitFor();
+          await page.locator("#nexus-capacity-case").selectOption("efficient-grid-upgrade");
+          assert.match(await page.locator("#nexus-capacity-status").textContent(),/5 racks/);
+          await page.locator("#nexus-capacity-case").selectOption("efficient-electrical-shortage");
+          assert.match(await page.locator("#nexus-capacity-status").textContent(),/2 racks/);
+          assert.match(await page.locator("#nexus-capacity-rows tr").nth(4).textContent(),/domestic electrical equipment/);
         }
 
         if(route==="chronos"){
@@ -518,6 +525,12 @@ try {
       await page.locator("#catalogue-evidence").selectOption("all");
       await page.locator("#catalogue-direction").selectOption("Inconclusive");
       assert.deepEqual(await page.locator("#studies article:not([hidden]) h2").allTextContents(),["CONVERGENCE","NOESIS"]);
+      await page.getByRole("link",{name:"Explore the claim ledger"}).click();
+      assert.match(await page.locator("#claims-count").textContent(),/16 claims/);
+      await page.locator("#claim-lab").selectOption("ARTHA");
+      assert.match(await page.locator("#claim-results article:not([hidden])").textContent(),/59\.59%/);
+      await page.locator("#claim-class").selectOption("F");
+      assert.match(await page.locator("#claims-count").textContent(),/0 claims/);
       const indexResponse=page.waitForResponse(new URL("data/research-index.json",base).href);
       assert.equal((await page.goto(new URL("knowledge.html?q=electrification",base).href)).status(),200);
       const searchIndex=await indexResponse;
@@ -719,8 +732,8 @@ try {
     console.log("503 ECHO public archive fallback passed");
     if(process.env.AXE_SCRIPT){
       const violations=[];
-      const scoped={"civilizations.html":"#reputation-recovery","reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation"};
-      const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
+      const scoped={"civilizations.html":"#reputation-recovery","reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation","nexus.html":"#capacity-study"};
+      const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","claims.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
       for(const width of [390,1440]){
         const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
         for(const path of auditRoutes){

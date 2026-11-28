@@ -251,6 +251,15 @@ export function buildKnowledge(){
   connect("study/market-fragility","study/alpha-decay","separates cohort size from capital",["B"]);
   connect("study/market-fragility","study/morpheus-audit","uses delayed correctness feedback",["B"]);
   connect("study/market-fragility","study/reflex","reuses the market ledger",["B"]);
+  add("study/infrastructure-capacity","Interdisciplinary study","Physical and economic limits to compute","nexus.html#capacity-study",
+    "Archived whole-rack constraints, domestic output and project finance at stated assumptions.",["C"]);
+  add("study/infrastructure-capacity/claim","Result","Negative NPV alongside domestic value added","claims.html#nexus-npv-and-output",
+    "Verified five-rack conditional result with separate financial and production accounts.",["C"]);
+  connect("study/infrastructure-capacity","study/energia","checks physical load and financial feasibility",["C"]);
+  connect("study/infrastructure-capacity","study/artha","uses audited domestic input coefficients",["C","D"]);
+  connect("study/infrastructure-capacity","study/nexus","reuses the capital procurement map",["C"]);
+  connect("study/infrastructure-capacity","study/infrastructure-capacity/claim","has evidence",["C"]);
+  connect("study/infrastructure-capacity","study/chronos","compares constraint mechanisms without causal transfer",["D"]);
   add("future/empirical","Proposed research","Empirical AI evaluations","research/future-empirical-programme.md","Proposed model benchmarks and external replication.");
   connect("lab/echo","future/empirical","proposed follow-up");
   for(const node of nodes){

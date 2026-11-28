@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registered NEXUS whole-rack scenarios",
+  "type": "object",
+  "required": ["id", "evidence", "phase", "industryCodes", "cases", "fixture", "sensitivity", "replacement", "history"],
+  "properties": {
+    "id": {"const": "nexus-ai-transition-002"},
+    "evidence": {"const": "C"},
+    "phase": {"const": "deterministic-scenario"},
+    "industryCodes": {"type": "array", "minItems": 34, "maxItems": 34, "uniqueItems": true, "items": {"type": "string"}},
+    "cases": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": {
+        "type": "object", "required": ["id", "selectedRacks", "candidates"],
+        "properties": {
+          "id": {"type": "string"},
+          "selectedRacks": {"type": "integer", "minimum": 0, "maximum": 7},
+          "candidates": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/candidate"}}
+        }
+      }
+    },
+    "fixture": {"type": "object", "required": ["output", "derivative", "share", "zero"]},
+    "sensitivity": {"type": "object", "required": ["tangent", "error", "original", "earlier", "substituted"]},
+    "replacement": {"type": "array", "minItems": 4, "maxItems": 4},
+    "history": {
+      "type": "object", "required": ["national", "observationalEvidence", "matchedTreatmentOutcomeRows", "identification"],
+      "properties": {
+        "national": {"type": "array", "minItems": 2, "maxItems": 2},
+        "observationalEvidence": {"const": "D"},
+        "matchedTreatmentOutcomeRows": {"const": 0},
+        "identification": {"const": "unavailable"}
+      }
+    }
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": ["racks", "gpus", "resources", "blockers", "service", "physical", "capital", "bill", "economy", "delivery", "timeline", "finance"],
+      "properties": {
+        "racks": {"type": "integer", "minimum": 1, "maximum": 7},
+        "gpus": {"type": "integer", "multipleOf": 32, "minimum": 32, "maximum": 224},
+        "blockers": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "service": {"type": "array", "minItems": 3, "maxItems": 3},
+        "timeline": {"type": "array", "minItems": 9, "maxItems": 9},
+        "delivery": {"type": "object", "required": ["share", "bounds"], "properties": {
+          "share": {"type": "number", "minimum": 0, "maximum": 1},
+          "bounds": {"type": "array"}
+        }},
+        "finance": {"type": "object", "required": ["projectNPV", "equityNPV", "firstPaymentGapYear", "unmetPayments"],
+          "properties": {
+            "projectNPV": {"type": "number"},
+            "equityNPV": {"type": "number"},
+            "firstPaymentGapYear": {"type": ["integer", "null"]},
+            "unmetPayments": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

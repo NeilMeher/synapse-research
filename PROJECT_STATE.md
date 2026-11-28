@@ -264,3 +264,7 @@ The matched Phase E checkpoint compares 384 synthetic episodes with 23 arms. Sha
 ## Phase F conditional infrastructure checkpoint
 
 Independently reproduced eight layouts and 56 rack candidates. The efficient design supports five whole racks with negative project NPV and positive modeled domestic value added. A grid upgrade leaves five racks because capital binds, and the domestic electrical procurement cap leaves two. Four replacement comparisons prefer keeping aged equipment under the registered assumptions. CHRONOS has matched national observations and zero eligible corridor treatment–outcome rows. [Results, limits and source audit](research/infrastructure-capacity-results.md)
+
+## Programme evidence and publication status
+
+The claim register covers all twelve laboratories and four integrations. The reproducibility audit checked all 74 archived outputs and 13 explicit newer protocol freezes. The monograph has an evidence-linked outline and a completed technical synthesis section. The proposed discovery, dynamic trust and empirical methodology drafts remain research-stage candidates. The programme checkpoint is provisional while claim-specific adequacy and measurement validity remain open. Historical causal effects and real site validation remain behind their own data gates. [Provisional manifest](research/programme-checkpoint.json) · [Claim ledger](research/claim-ledger.json) · [Monograph outline](research/monograph-outline.md)

@@ -36,3 +36,7 @@ Check the pinned [protocol](mirage-robustness-protocol.md) against the task, key
 ## MIRAGE 004 review
 
 Reproduce the exact 192-request fingerprints, task-level bootstrap and rational Brier checks. Review coverage and full-plan accuracy before interpreting the change in response diversity. Compare the four measured CPU and Vulkan development requests separately from the registered study, including startup timing. The cross-model replication plan is available for prospective external feedback on task matching and capability tests. [Study and reproduction links](mirage-decoding-results.md)
+
+## Programme checkpoint review
+
+Review the declared primary contrast, archive locator and alternative explanation for each selected claim. Begin separately with statistics and discovery, bilingual model measurement, an institutional economics review of selective trade and a physical-economy review of site and historical claims. The owner’s preparation package contains worked questions and reproduction routes. Independent human feedback remains pending. [Claim ledger](claim-ledger.json) · [Reviewer objections](programme-synthesis.md) · [Owner defence](research-owner-defence.md)

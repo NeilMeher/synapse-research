@@ -146,3 +146,7 @@ Adds a conserved two-supplier economy with exact effort and observation controls
 ## Financial research checkpoint
 
 Adds a frozen matched comparison of market information dependence, concentrated allocation and strategy capital. Includes independent settlement replay, observed null and reversal controls, archived policy comparisons in CIVILIZATIONS and REFLEX, and linked ALPHA DECAY capital estimates. The Mathematical Academy adds worked exercises on validation panels, contract incentives and market capacity.
+
+## v1.8.0 · Trust, markets and physical capacity
+
+Includes the verified D and E research checkpoints and a Phase F comparison of physical limits, domestic procurement, replacement and project finance. Preserves the negative CHRONOS identification gate and prior archives. Adds the claim ledger, a NEXUS capacity workbench and a worked supply-capacity exercise. The programme evidence manifest is provisional.

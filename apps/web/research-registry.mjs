@@ -176,6 +176,7 @@ export const journeys=[
   {name:"From domestic demand to supplier activity",steps:[["ARTHA","artha.html"],["Domestic coefficients","artha.html#flows"],["Input–output mathematics","academy.html#input-output"]]},
   {name:"From computing infrastructure to national economic systems",steps:[
     ["ENERGIA engineering","energia.html#workbench"],["Energy demand","academy.html#power-energy"],
-    ["Capital procurement","nexus.html#procurement"],["ARTHA sector dependencies","artha.html#flows"],["NEXUS scenarios","nexus.html#evidence"]]},
+    ["Capital procurement","nexus.html#procurement"],["ARTHA sector dependencies","artha.html#flows"],["NEXUS scenarios","nexus.html#evidence"],
+    ["Whole-rack and supplier limits","nexus.html#capacity-study"],["CHRONOS identification gate","claims.html#chronos-haul"]]},
   {name:"History and economic development",steps:[["CHRONOS history","chronos.html#events"],["Historical measurement","chronos.html#series"],["Causal readiness","chronos.html#causal"],["Synthetic causal reasoning","chronos.html#scenario"]]},
 ];

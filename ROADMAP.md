@@ -108,3 +108,7 @@ Phase E's bounded synthetic confirmation, independent ledger reconciliation and 
 ## After the bounded Phase F study
 
 The facility and supply-chain calculation now has independently checked limits and cash schedules. CHRONOS's existing public sources fail the proposed corridor causal join. Carry the class C scenario and class D historical findings into a claim-level audit. Keep infrastructure and historical results as technical evidence unless a candidate manuscript clears the novelty and identification checks. [Phase F dossier](research/infrastructure-capacity-results.md)
+
+## Provisional freeze and focused extensions
+
+The bounded D/E/F milestones and programme claim inventory are checkpointed. The highest-priority internal extension is the equal-budget, locally scoped EPISTEME adequacy comparison described in the handoff. A bilingual extraction validation and comparable site/corridor evidence have separate eligibility requirements. After these decisions, re-audit the manuscript claims and choose whether a full freeze is scientifically justified. [Review decisions](research/programme-synthesis.md)

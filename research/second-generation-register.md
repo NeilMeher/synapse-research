@@ -26,3 +26,5 @@ The immediate publication candidates are a consolidated technical ECHO report on
 ## Current evidence reconciliation
 
 The [programme audit and transfer matrix](programme-dependency-audit.md) supersede completed next steps in the historical table above. The [Phase C multi-claim dossier](episteme-multiclaim-results.md) covers the later finite and confirmatory work. The twelve-laboratory taxonomy remains in use.
+
+The D, E and F reports add constrained procurement and a negative CHRONOS identification result. The [checked claim ledger](claim-ledger.json) is the current entry point for main findings and candidate readiness across all twelve laboratories. The original table records earlier developmental questions. [Updated novelty and objections matrix](programme-synthesis.md)

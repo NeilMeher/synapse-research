@@ -76,3 +76,7 @@ The institution contains one buyer, two suppliers, myopic seller effort, fixed s
 ## Phase E market limits
 
 Maker depth, order limits, impact and trader signal laws are prescribed. The thin-book intervention left observed executions unchanged because the price limit bound orders first. Market resilience under depleted liquidity remains open. The effect of capital concentration on price error depends on this specific policy and order flow. The return is a simulated position marked at the final fundamental, before any liquidation cost. Observational filings and aggregate market metadata do not identify common information, strategy intent or order-level effects.
+
+## Physical, economic and historical limits
+
+Whole-rack enumeration uses an assumed engineering envelope, a cooling proxy including all non-IT peak overhead, annual service and hypothetical price and site limits. ADB coefficients describe attributed accounting tables. The spare-output cap and procurement shares are scenarios. Valuation omits taxes and post-default recovery, and the signed NPV says only what happens under the modeled private cash flows. The CHRONOS national series cannot reconstruct treated and comparison corridor trends. The programme evidence freeze is provisional. [Phase F report](research/infrastructure-capacity-results.md) · [Scope and objections](research/programme-synthesis.md)

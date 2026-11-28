@@ -5,6 +5,7 @@ import {posix} from "node:path";
 import {validateResults} from "../engine/contracts.mjs";
 import {journeys,laboratories,researchStudies,registryVersion} from "../apps/web/research-registry.mjs";
 import {buildKnowledge,evidenceClass,findings,keyMeasurements} from "../apps/web/knowledge.mjs";
+import {verifiedClaims} from "./programme-evidence.mjs";
 
 const root = new URL("../", import.meta.url);
 const from = path => new URL(path, root);
@@ -184,6 +185,7 @@ const sequentialId="scientia-adaptive-verification-002";
 const multiId="episteme-dependent-multiclaim-002";
 const institutionId="institutional-trust-dynamics-001";
 const marketId="market-information-fragility-001";
+const infrastructureId="nexus-ai-transition-002";
 for(const [id,evidence,directory] of [
   [hindiId,"F","empirical/archives/"+hindiId+"/"],
   [momentsId,"A","research/evidence/"+momentsId+"/"],
@@ -200,6 +202,7 @@ for(const [id,evidence,directory] of [
   [multiId,"B","research/evidence/"+multiId+"/"],
   [institutionId,"B","research/evidence/"+institutionId+"/"],
   [marketId,"B","research/evidence/"+marketId+"/"],
+  [infrastructureId,"C","research/evidence/"+infrastructureId+"/"],
 ]){
   const manifest=JSON.parse(text(directory+"manifest.json"));
   if(manifest.id!==id||manifest.evidence!==evidence||manifest.status!=="completed"){
@@ -233,18 +236,20 @@ for(const [id,evidence,directory] of [
     [multiId]:"research/episteme-multiclaim/protocol.json",
     [institutionId]:"research/institutional-trust/protocol.json",
     [marketId]:"research/market-fragility/protocol.json",
+    [infrastructureId]:"research/infrastructure-capacity/protocol.json",
   }[id];
   if(protocolPath){
     const data=readFileSync(from(protocolPath));
     if(!/^[a-f0-9]{40}$/.test(manifest.protocolCommit)||manifest.protocol.bytes!==data.length||
        manifest.protocol.sha256!==createHash("sha256").update(data).digest("hex")){
-      throw new Error("Unverified Phase B protocol "+id);
+      throw new Error("Unverified research protocol "+id);
     }
   }
   const extraInputs={
     [finiteId]:{"fixtures.json":"research/noesis-finite/fixtures.json"},
     [sequentialId]:{noesisProtocol:"research/noesis-finite/protocol.json"},
     [multiId]:{noesis:"research/noesis-finite/protocol.json"},
+    [infrastructureId]:JSON.parse(text("research/infrastructure-capacity/protocol.json")).inputs,
   }[id]??{};
   for(const [name,path] of Object.entries(extraInputs)){
     const data=readFileSync(from(path));
@@ -270,7 +275,8 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["scientia-adaptive",["protocol.json","run.py","engine-check.mjs"]],
   ["episteme-multiclaim",["protocol.json","run.mjs","reference.py"]],
   ["institutional-trust",["protocol.json","run.mjs","reference.py"]],
-  ["market-fragility",["protocol.json","run.mjs","reference.py"]]]){
+  ["market-fragility",["protocol.json","run.mjs","reference.py"]],
+  ["infrastructure-capacity",["protocol.json","run.mjs","reference.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
     copies.push([path,path]);
@@ -285,8 +291,11 @@ copies.push(["engine/scientia-sequential.mjs","engine/scientia-sequential.mjs"])
 copies.push(["engine/episteme-multiclaim.mjs","engine/episteme-multiclaim.mjs"]);
 copies.push(["engine/institutional-trust.mjs","engine/institutional-trust.mjs"]);
 copies.push(["engine/market-fragility.mjs","engine/market-fragility.mjs"]);
+copies.push(["engine/infrastructure-capacity.mjs","engine/infrastructure-capacity.mjs"]);
+for(const name of ["reference_artha.py","reference_energia.py"])copies.push(["scripts/"+name,"scripts/"+name]);
 copies.push(["schemas/episteme-multiclaim-summary-v1.json","schemas/episteme-multiclaim-summary-v1.json"]);
 copies.push(["schemas/matched-synthetic-summary-v1.json","schemas/matched-synthetic-summary-v1.json"]);
+copies.push(["schemas/infrastructure-capacity-v1.json","schemas/infrastructure-capacity-v1.json"]);
 copies.push(["schemas/morpheus-audit-summary-v1.json","schemas/morpheus-audit-summary-v1.json"]);
 copies.push(["schemas/echo-hindi-paired-v1.json","schemas/echo-hindi-paired-v1.json"]);
 for (const file of readdirSync(from("research/"),{withFileTypes:true})){
@@ -303,6 +312,27 @@ for (const [source, target] of copies) {
 }
 const escape=value=>value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const link=(label,path)=>'<a href="./'+escape(path)+'">'+escape(label)+'</a>';
+const ledger=verifiedClaims();
+const formatValue=(value,format)=>{
+  if(typeof value==="string")return value;
+  const options=format==="usd"?{style:"currency",currency:"USD",maximumFractionDigits:0}:
+    format==="fraction"?{style:"percent",maximumFractionDigits:2}:
+    {maximumFractionDigits:format==="count"?0:4};
+  const number=new Intl.NumberFormat("en",options);
+  if(Array.isArray(value))return value.map(item=>formatValue(item,format)).join(" to ");
+  return format==="pp"?number.format(100*value)+" pp":number.format(value);
+};
+const claimCards=ledger.claims.map(claim=>'<article class="result-panel study-block" id="'+escape(claim.id)+
+  '" data-lab="'+escape(claim.lab)+'" data-evidence="'+escape(claim.class)+'"><h2>'+escape(claim.lab)+'</h2><p>'+
+  escape(ledger.evidence[claim.class]+" · "+claim.status)+'</p><p>'+escape(claim.claim)+'</p><dl>'+
+  claim.measures.map(measure=>"<dt>"+escape(measure.label)+"</dt><dd>"+escape(formatValue(measure.value,measure.format))+"</dd>").join("")+
+  '</dl><details><summary>Assumptions and limits</summary><p>'+escape(claim.assumption)+'</p><p>'+escape(claim.objection)+'</p><p>'+
+  escape(claim.boundary)+'</p><p><code>'+escape(claim.verification)+'</code></p></details><p>'+
+  [["Report",claim.report],["Protocol",claim.protocol],["Archive",claim.archive],["Manifest",claim.manifest],
+    ["Reproduction guide","REPRODUCIBILITY.md"]].map(([label,path])=>link(label,path)).join(" · ")+"</p></article>").join("\n");
+const evidenceOptions=Object.entries(ledger.evidence).map(([code,name])=>'<option value="'+code+'">'+escape(name)+'</option>').join("");
+writeFileSync(output("claims.html"),text("apps/web/claims.html").replace("<!-- evidence-options -->",evidenceOptions)
+  .replace("<!-- verified-claims -->",claimCards));
 
 const archiveDate=study=>{
   const source=JSON.parse(text(study.manifest.replace(/^data\//,"results/")));
@@ -350,6 +380,8 @@ writeFileSync(output("release.json"), JSON.stringify({
     {id:multiId,evidence:"B",stage:"confirmatory"}],
   institutionalStudies:[{id:institutionId,evidence:"B",stage:"confirmatory"}],
   marketStudies:[{id:marketId,evidence:"B",stage:"confirmatory"}],
+  infrastructureStudies:[{id:infrastructureId,evidence:"C",stage:"deterministic-scenario"}],
+  claimLedger:{version:ledger.version,claims:ledger.claims.length,humanReview:ledger.humanReview},
 })+"\n");
 const anchors = new Map();
 for (const [, file] of copies.filter(([, path]) => path.endsWith(".html"))) {
