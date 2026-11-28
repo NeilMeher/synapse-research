@@ -422,7 +422,7 @@ try {
         await exercise.locator("summary").click();
         await exercise.getByText(pattern).waitFor();
       }
-      assert.equal(await page.locator("article.lesson").count(),19);
+      assert.equal(await page.locator("article.lesson").count(),21);
       assert.match(await page.locator("#academy-io-result").textContent(),/102\.04.*20\.41.*122\.45/);
       assert.match(await page.locator("#academy-energy-result").textContent(),/720\.0 kWh/);
       assert.match(await page.locator("#academy-finance-result").textContent(),/4\.13.*0\.66.*2\.00/);
