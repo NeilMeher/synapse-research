@@ -1,0 +1,155 @@
+{
+  "id": "institutional-trust-dynamics-001",
+  "evidence": "B",
+  "stage": "confirmatory",
+  "seed": 619340257,
+  "worlds": 384,
+  "steps": 36,
+  "shockStart": 8,
+  "restore": 18,
+  "tolerance": 1e-12,
+  "critical": 1.959963984540054,
+  "initialFunds": 72,
+  "dailyUnits": [
+    1,
+    1
+  ],
+  "quality": [
+    0.9,
+    0.7
+  ],
+  "shockQuality": 0.18,
+  "buyerValue": 250,
+  "price": 100,
+  "reservation": 90,
+  "effortCosts": [
+    12,
+    25
+  ],
+  "trustPrior": [
+    0.9,
+    0.7
+  ],
+  "alpha": 0.35,
+  "tradeDelay": 2,
+  "auditAccuracy": 0.9,
+  "scheduleEvery": 4,
+  "auditCost": 12,
+  "contracts": [
+    "prepay",
+    "delivery"
+  ],
+  "policies": [
+    "fixed",
+    "passive",
+    "masked",
+    "audited",
+    "duplicate",
+    "explore"
+  ],
+  "scenarios": [
+    {
+      "id": "burst",
+      "regime": "temporary",
+      "auditDelay": 1
+    },
+    {
+      "id": "delayed",
+      "regime": "temporary",
+      "auditDelay": 6
+    },
+    {
+      "id": "stationary",
+      "regime": "stationary",
+      "auditDelay": 1
+    },
+    {
+      "id": "permanent",
+      "regime": "permanent",
+      "auditDelay": 1
+    }
+  ],
+  "development": {
+    "seed": 874026159,
+    "worlds": 8
+  },
+  "primary": {
+    "id": "reentry",
+    "scenario": "burst",
+    "treatment": "delivery/audited",
+    "comparator": "delivery/masked",
+    "outcome": "recoveryShare"
+  },
+  "secondary": [
+    {
+      "id": "welfare",
+      "scenario": "burst",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "welfare"
+    },
+    {
+      "id": "buyer",
+      "scenario": "burst",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "buyerUtility"
+    },
+    {
+      "id": "supplier0",
+      "scenario": "burst",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "supplier0"
+    },
+    {
+      "id": "supplier1",
+      "scenario": "burst",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "supplier1"
+    },
+    {
+      "id": "longerDelay",
+      "scenario": "delayed",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "recoveryShare"
+    },
+    {
+      "id": "stationary",
+      "scenario": "stationary",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "welfare"
+    },
+    {
+      "id": "permanent",
+      "scenario": "permanent",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/masked",
+      "outcome": "welfare"
+    },
+    {
+      "id": "deduplication",
+      "scenario": "burst",
+      "treatment": "delivery/audited",
+      "comparator": "delivery/duplicate",
+      "outcome": "recoveryShare"
+    },
+    {
+      "id": "exploration",
+      "scenario": "burst",
+      "treatment": "delivery/explore",
+      "comparator": "delivery/passive",
+      "outcome": "recoveryShare"
+    },
+    {
+      "id": "contract",
+      "scenario": "burst",
+      "treatment": "delivery/passive",
+      "comparator": "prepay/passive",
+      "outcome": "welfare"
+    }
+  ]
+}
