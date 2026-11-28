@@ -1,0 +1,349 @@
+{
+  "id": "market-information-fragility-001",
+  "evidence": "B",
+  "stage": "confirmatory",
+  "seed": 809795011,
+  "trials": 384,
+  "rounds": 6,
+  "participants": 8,
+  "anchor": 100,
+  "shock": 16,
+  "reliability": 0.7,
+  "weakReliability": 0.52,
+  "correlation": 0.4,
+  "trustDelay": 2,
+  "trustAlpha": 0.35,
+  "halfSpread": 1,
+  "fee": 1,
+  "initialMakerCash": 25000,
+  "maxDepth": 24,
+  "budgetPerUnitCash": 500,
+  "budgetPerUnitAssets": 4,
+  "weights": {
+    "equal": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "concentrated": [
+      4,
+      4,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "tailTicks": 20,
+  "critical": 1.959963984540054,
+  "tolerance": 1e-10,
+  "development": {
+    "seed": 784393861,
+    "trials": 8
+  },
+  "regimes": [
+    {
+      "id": "deep/independent",
+      "study": "signals",
+      "law": "independent",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "deep/shared",
+      "study": "signals",
+      "law": "shared",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "deep/beta",
+      "study": "signals",
+      "law": "beta",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "thin/independent",
+      "study": "signals",
+      "law": "independent",
+      "depth": 4,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "thin/shared",
+      "study": "signals",
+      "law": "shared",
+      "depth": 4,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "thin/beta",
+      "study": "signals",
+      "law": "beta",
+      "depth": 4,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "zero/independent",
+      "study": "signals",
+      "law": "independent",
+      "depth": 24,
+      "impact": 0,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "zero/shared",
+      "study": "signals",
+      "law": "shared",
+      "depth": 24,
+      "impact": 0,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "zero/beta",
+      "study": "signals",
+      "law": "beta",
+      "depth": 24,
+      "impact": 0,
+      "sizing": "equal",
+      "trust": "fixed"
+    },
+    {
+      "id": "concentrated/independent",
+      "study": "signals",
+      "law": "independent",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "concentrated",
+      "trust": "fixed"
+    },
+    {
+      "id": "concentrated/shared",
+      "study": "signals",
+      "law": "shared",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "concentrated",
+      "trust": "fixed"
+    },
+    {
+      "id": "concentrated/beta",
+      "study": "signals",
+      "law": "beta",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "concentrated",
+      "trust": "fixed"
+    },
+    {
+      "id": "stress/fixed",
+      "study": "signals",
+      "law": "shared",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "fixed",
+      "stress": true
+    },
+    {
+      "id": "stress/adaptive",
+      "study": "signals",
+      "law": "shared",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "adaptive",
+      "stress": true
+    },
+    {
+      "id": "stress/distorted",
+      "study": "signals",
+      "law": "shared",
+      "depth": 24,
+      "impact": 2,
+      "sizing": "equal",
+      "trust": "distorted",
+      "stress": true
+    },
+    {
+      "id": "adoption/2/4/2",
+      "study": "adoption",
+      "impact": 2,
+      "depth": 24,
+      "share": 4,
+      "count": 2
+    },
+    {
+      "id": "adoption/2/4/4",
+      "study": "adoption",
+      "impact": 2,
+      "depth": 24,
+      "share": 4,
+      "count": 4
+    },
+    {
+      "id": "adoption/2/8/2",
+      "study": "adoption",
+      "impact": 2,
+      "depth": 24,
+      "share": 8,
+      "count": 2
+    },
+    {
+      "id": "adoption/2/8/4",
+      "study": "adoption",
+      "impact": 2,
+      "depth": 24,
+      "share": 8,
+      "count": 4
+    },
+    {
+      "id": "adoption/0/4/2",
+      "study": "adoption",
+      "impact": 0,
+      "depth": 24,
+      "share": 4,
+      "count": 2
+    },
+    {
+      "id": "adoption/0/4/4",
+      "study": "adoption",
+      "impact": 0,
+      "depth": 24,
+      "share": 4,
+      "count": 4
+    },
+    {
+      "id": "adoption/0/8/2",
+      "study": "adoption",
+      "impact": 0,
+      "depth": 24,
+      "share": 8,
+      "count": 2
+    },
+    {
+      "id": "adoption/0/8/4",
+      "study": "adoption",
+      "impact": 0,
+      "depth": 24,
+      "share": 8,
+      "count": 4
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "reflex",
+      "metric": "closingError",
+      "coefficients": {
+        "deep/shared": 1,
+        "deep/independent": -1
+      }
+    },
+    {
+      "id": "equalMoments",
+      "metric": "tail",
+      "coefficients": {
+        "deep/beta": 1,
+        "deep/shared": -1
+      }
+    },
+    {
+      "id": "depth",
+      "metric": "unfilledShare",
+      "coefficients": {
+        "thin/shared": 1,
+        "deep/shared": -1
+      }
+    },
+    {
+      "id": "integrated",
+      "metric": "closingError",
+      "coefficients": {
+        "concentrated/shared": 1,
+        "deep/shared": -1,
+        "concentrated/independent": -1,
+        "deep/independent": 1
+      }
+    },
+    {
+      "id": "integratedTail",
+      "metric": "tail",
+      "coefficients": {
+        "concentrated/shared": 1,
+        "deep/shared": -1,
+        "concentrated/independent": -1,
+        "deep/independent": 1
+      }
+    },
+    {
+      "id": "impactPlacebo",
+      "metric": "closingError",
+      "coefficients": {
+        "zero/shared": 1,
+        "zero/independent": -1
+      }
+    },
+    {
+      "id": "adaptive",
+      "metric": "closingError",
+      "coefficients": {
+        "stress/adaptive": 1,
+        "stress/fixed": -1
+      }
+    },
+    {
+      "id": "distortion",
+      "metric": "brier",
+      "coefficients": {
+        "stress/distorted": 1,
+        "stress/fixed": -1
+      }
+    },
+    {
+      "id": "capital",
+      "metric": "adopterBps",
+      "coefficients": {
+        "adoption/2/8/2": 1,
+        "adoption/2/4/2": -1
+      }
+    },
+    {
+      "id": "headcount",
+      "metric": "adopterBps",
+      "coefficients": {
+        "adoption/2/4/4": 1,
+        "adoption/2/4/2": -1
+      }
+    },
+    {
+      "id": "capitalZeroImpact",
+      "metric": "adopterBps",
+      "coefficients": {
+        "adoption/0/8/2": 1,
+        "adoption/0/4/2": -1
+      }
+    }
+  ]
+}
