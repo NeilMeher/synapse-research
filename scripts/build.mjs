@@ -332,6 +332,7 @@ const claimCards=ledger.claims.map(claim=>'<article class="result-panel study-bl
     ["Reproduction guide","REPRODUCIBILITY.md"]].map(([label,path])=>link(label,path)).join(" · ")+"</p></article>").join("\n");
 const evidenceOptions=Object.entries(ledger.evidence).map(([code,name])=>'<option value="'+code+'">'+escape(name)+'</option>').join("");
 writeFileSync(output("claims.html"),text("apps/web/claims.html").replace("<!-- evidence-options -->",evidenceOptions)
+  .replace("<!-- initial-claim-count -->",ledger.claims.length+" claims")
   .replace("<!-- verified-claims -->",claimCards));
 
 const archiveDate=study=>{

@@ -526,7 +526,8 @@ try {
       await page.locator("#catalogue-direction").selectOption("Inconclusive");
       assert.deepEqual(await page.locator("#studies article:not([hidden]) h2").allTextContents(),["CONVERGENCE","NOESIS"]);
       await page.getByRole("link",{name:"Explore the claim ledger"}).click();
-      assert.match(await page.locator("#claims-count").textContent(),/16 claims/);
+      await page.locator("#claims-count").filter({hasText:"16 claims"}).waitFor();
+      await page.locator("#claim-lab option[value='ARTHA']").waitFor({state:"attached"});
       await page.locator("#claim-lab").selectOption("ARTHA");
       assert.match(await page.locator("#claim-results article:not([hidden])").textContent(),/59\.59%/);
       await page.locator("#claim-class").selectOption("F");
