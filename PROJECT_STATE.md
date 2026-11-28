@@ -256,3 +256,7 @@ Five procedures compared 6,144 programmes with frozen discovery selection, expli
 ## Phase D conserved institution
 
 The institutional checkpoint separates effort, transit, transaction selection and verification. Equal-cost independent audit access restored the damaged supplier's trade share by 40.38 points [37.68, 43.07]. Total modeled welfare rose with heterogeneous individual incidence. Repeated copies changed weighting without adding independent evidence. Full resource validation and exact abandonment controls are complete. [Results](research/institutional-trust-results.md)
+
+## Phase E market information and capacity
+
+The matched Phase E checkpoint compares 384 synthetic episodes with 23 arms. Shared signals increased mean absolute closing-price error by 0.451 ticks [0.285, 0.618]. At fixed headcount, increasing adopters' capital from 25% to 50% lowered net marked return by 166.84 basis points [145.95, 187.73 lower]. At fixed total capital, concentration reduced the incremental effect of dependence by 0.072 ticks [0.010, 0.134 lower]. Each ledger conserves inventory and cash including fees. Phase C is public as v1.7.0. Phases D and E are research checkpoints with evidence class B. Human review and external validation remain pending. [Market results](research/market-fragility-results.md) · [Public release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.7.0)

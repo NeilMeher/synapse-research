@@ -100,3 +100,7 @@ The bounded Phase C checkpoint is complete. Start with exact effort-payoff and s
 ## Phase E entry
 
 Proceed from validated institutional settlement and audit timing. An integrated market can use synthetic joint signals, realized ledger inputs and delayed fundamental feedback. Keep trader count, committed capital share, impact and price mark distinct. Investigation of a dynamic procurement equilibrium or endogenous credibility remains separate.
+
+## Phase F entry
+
+Phase E's bounded synthetic confirmation, independent ledger reconciliation and financial-data eligibility check are complete. Freeze a facility-capacity and units control before running a new ENERGIA → NEXUS → ARTHA comparison. Verify physical output before applying the domestic purchasing and producer-value conversions. Document the eligible CHRONOS observation units and geography before assigning it any role in validation. Endogenous market making and procurement equilibrium remain open. [Research dossier](research/phase-cde-dossier.md)

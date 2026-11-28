@@ -74,3 +74,7 @@ The owner specified the confirmation, multiplicity, dependence and adequacy obje
 ## Phase D institutions
 
 The controlled contribution separates an equal-cost observation-access effect, conditional recovery and heterogeneous incidence while enforcing POLIS inventory conservation. The exact abandonment example makes the missing-data mechanism explicit. Established contract and reputation theory remains the attribution base. Academic review and evidence of real institutional transfer remain open.
+
+## Phase E financial information
+
+The owner specified independent variation in signal dependence, capital and headcount. The bounded contribution is the registered matched comparison at common fundamentals, fixed signal marginals and conserved settlement. An exact lot fixture separates headcount from aggregate size, and the sampled concentration interaction reverses the proposed amplification. Kyle's informed-trading model and Greenwood and Thesmar's fragility mechanism motivate distinct assumptions. The applied findings await academic review and external validation. [Results and precedents](research/market-fragility-results.md)

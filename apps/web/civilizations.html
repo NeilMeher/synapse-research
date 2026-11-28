@@ -48,6 +48,15 @@
     <article class="result-panel study-block" id="reputation-recovery">
       <h2>Can a supplier recover when buyers stop observing it?</h2>
       <p>At the same audit cost, access to independent probes increased the recovered supplier’s share of offers by 40.38 percentage points. The welfare gain coexisted with losses for some buyers and competing suppliers.</p>
+      <div class="study-controls">
+        <label>Registered delivery scenario <select id="trust-scenario" disabled><option value="burst">Temporary failure</option><option value="delayed">Temporary failure, longer audit delay</option><option value="stationary">Stationary suppliers</option><option value="permanent">Permanent failure</option></select></label>
+        <label>Settlement contract <select id="trust-contract" disabled><option value="delivery">Pay on delivery</option><option value="prepay">Pay in advance</option></select></label>
+      </div>
+      <p id="trust-comparison-status" role="status">Loading the archived trust study…</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Archived trust and welfare comparisons">
+        <table><caption>Synthetic world averages</caption><thead><tr><th scope="col">Observation policy</th><th scope="col">Paid probes</th><th scope="col">Focal supplier offer share</th><th scope="col">Welfare (utility ticks)</th><th scope="col">Buyer worse off than passive</th><th scope="col">Other supplier worse off than passive</th></tr></thead><tbody id="trust-comparison"></tbody></table>
+      </div>
+      <p>The offer share uses the designated later window in each scenario. An excluded supplier generates no new delivery record. A masked probe incurs the same cost as an observed probe.</p>
       <div class="actions"><a class="quiet" href="./research/institutional-trust-results.md">Findings and resource accounting</a><a class="quiet" href="./research/institutional-trust-protocol.md">Frozen protocol</a><a class="quiet" href="./research/evidence/institutional-trust-dynamics-001/summary.json">Archived policy estimates</a></div>
     </article>
   </main>

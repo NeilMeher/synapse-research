@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matched institutional and market summary",
+  "type": "object",
+  "required": ["id", "evidence", "stage", "contrasts"],
+  "properties": {
+    "id": {"enum": ["institutional-trust-dynamics-001", "market-information-fragility-001"]},
+    "evidence": {"const": "B"},
+    "stage": {"const": "confirmatory"},
+    "contrasts": {
+      "type": "object",
+      "minProperties": 11,
+      "maxProperties": 11,
+      "additionalProperties": {"$ref": "#/$defs/contrast"}
+    }
+  },
+  "if": {"properties": {"id": {"const": "market-information-fragility-001"}}},
+  "then": {
+    "required": ["n", "arms"],
+    "properties": {
+      "n": {"const": 384},
+      "arms": {
+        "type": "object",
+        "minProperties": 23,
+        "maxProperties": 23,
+        "required": [
+          "deep/independent", "deep/shared", "deep/beta",
+          "thin/independent", "thin/shared", "thin/beta",
+          "zero/independent", "zero/shared", "zero/beta",
+          "concentrated/independent", "concentrated/shared", "concentrated/beta"
+        ],
+        "additionalProperties": {"$ref": "#/$defs/marketArm"}
+      },
+      "contrasts": {"required": ["reflex", "capital", "integrated"]}
+    }
+  },
+  "else": {
+    "required": ["worldsPerScenario", "stats"],
+    "properties": {
+      "worldsPerScenario": {"const": 384},
+      "stats": {
+        "type": "object",
+        "required": ["burst", "delayed", "stationary", "permanent"],
+        "additionalProperties": false,
+        "properties": {
+          "burst": {"$ref": "#/$defs/institutionalScenario"},
+          "delayed": {"$ref": "#/$defs/institutionalScenario"},
+          "stationary": {"$ref": "#/$defs/institutionalScenario"},
+          "permanent": {"$ref": "#/$defs/institutionalScenario"}
+        }
+      },
+      "contrasts": {"required": ["reentry", "welfare", "buyer", "supplier0", "supplier1", "longerDelay"]}
+    }
+  },
+  "$defs": {
+    "fraction": {"type": "number", "minimum": 0, "maximum": 1},
+    "marketArm": {
+      "type": "object",
+      "required": ["closingError", "tail", "unfilledShare", "brier", "adopterBps"],
+      "properties": {
+        "closingError": {"type": "number", "minimum": 0},
+        "tail": {"$ref": "#/$defs/fraction"},
+        "unfilledShare": {"$ref": "#/$defs/fraction"},
+        "brier": {"$ref": "#/$defs/fraction"},
+        "adopterBps": {"type": ["number", "null"]}
+      }
+    },
+    "institutionalScenario": {
+      "type": "object",
+      "minProperties": 12,
+      "maxProperties": 12,
+      "required": ["delivery/passive", "delivery/masked", "delivery/audited", "delivery/duplicate"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["recoveryShare", "noReentry", "welfare", "audits", "individualLoss"],
+        "properties": {
+          "recoveryShare": {"$ref": "#/$defs/fraction"},
+          "noReentry": {"$ref": "#/$defs/fraction"},
+          "welfare": {"type": "number"},
+          "audits": {"type": "number", "minimum": 0},
+          "individualLoss": {
+            "type": "object",
+            "required": ["buyerUtility", "supplier0", "supplier1"],
+            "additionalProperties": {"$ref": "#/$defs/fraction"}
+          }
+        }
+      }
+    },
+    "contrast": {
+      "type": "object",
+      "required": ["id", "n", "estimate", "se", "interval95"],
+      "properties": {
+        "id": {"type": "string"},
+        "n": {"const": 384},
+        "estimate": {"type": "number"},
+        "se": {"type": "number", "minimum": 0},
+        "interval95": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+      }
+    }
+  }
+}

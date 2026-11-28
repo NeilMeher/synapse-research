@@ -163,6 +163,10 @@ try {
           assert.equal(await page.locator("#mirage-risk-table tr").count(),5);
         }
         if (route==="reflex"){
+          await page.locator("#reflex-dependence-outcomes tr").first().waitFor();
+          assert.match(await page.locator("#reflex-dependence-outcomes").textContent(),/23\.96%.*64\.06%/s);
+          await page.locator("#reflex-dependence-case").selectOption("zero");
+          assert.match(await page.locator("#reflex-dependence-outcomes").textContent(),/16\.000.*0\.00%/s);
           await page.getByLabel("Price impact per unit").selectOption("4");
           await page.getByLabel("Market round").press("End");
           assert.match(await page.locator("#reflex-quote").textContent(),/Round 6/);
@@ -198,6 +202,7 @@ try {
           assert.equal(await page.getByRole("row",{name:/demo-injection/}).count(),0);
         }
         if (route==="alpha-decay"){
+          assert.match(await page.locator("#capital-allocation").textContent(),/166\.84 basis points/);
           await page.getByLabel("Scenario arm").selectOption("impact4-adopters-9");
           await page.getByLabel("Episode round").press("End");
           const impacted=await page.locator("#alpha-round-summary").textContent();
@@ -289,6 +294,13 @@ try {
           assert.equal((await evidence.json()).summary.presentations,80);
         }
         if (route==="civilizations"){
+          assert.match(await page.locator("#reputation-recovery").textContent(),/40\.38 percentage points/);
+          const probeRow=page.locator("#trust-comparison").getByRole("row",{name:/Observed probes/});
+          await probeRow.getByText("41.64%",{exact:true}).waitFor();
+          assert.equal(await probeRow.getByText("40.89%",{exact:true}).count(),1);
+          await page.locator("#trust-scenario").selectOption("delayed");
+          await page.locator("#trust-contract").selectOption("prepay");
+          assert.match(await page.locator("#trust-comparison-status").textContent(),/384.*longer audit delay.*Pay in advance/);
           assert.match(await page.locator("#village-mode").textContent(),/Registered first-world replay/);
           await page.locator("#village-climate").selectOption("stress");
           await page.locator("#village-policy").selectOption("pooled");
@@ -405,6 +417,11 @@ try {
         }
       }
       assert.equal((await page.goto(new URL("academy.html",base).href)).status(),200);
+      for(const [id,pattern] of [["contract-evidence",/0\.7203/],["portfolio-capacity",/309 ticks/]]){
+        const exercise=page.locator("#"+id+" details");
+        await exercise.locator("summary").click();
+        await exercise.getByText(pattern).waitFor();
+      }
       assert.equal(await page.locator("article.lesson").count(),19);
       assert.match(await page.locator("#academy-io-result").textContent(),/102\.04.*20\.41.*122\.45/);
       assert.match(await page.locator("#academy-energy-result").textContent(),/720\.0 kWh/);
@@ -702,7 +719,8 @@ try {
     console.log("503 ECHO public archive fallback passed");
     if(process.env.AXE_SCRIPT){
       const violations=[];
-      const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html"];
+      const scoped={"civilizations.html":"#reputation-recovery","reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation"};
+      const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
       for(const width of [390,1440]){
         const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
         for(const path of auditRoutes){
@@ -716,7 +734,10 @@ try {
           await page.addScriptTag({path:process.env.AXE_SCRIPT});
           for(const theme of ["dark","light"]){
             await page.locator("html").evaluate((element,value)=>{element.dataset.theme=value;},theme);
-            const results=await page.evaluate(()=>window.axe.run({runOnly:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}));
+            const results=await page.evaluate(selector=>{
+              const options={runOnly:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
+              return selector?window.axe.run({include:[selector]},options):window.axe.run(options);
+            },scoped[path]??null);
             violations.push(...results.violations.map(issue=>({width,path,theme,id:issue.id,
               targets:issue.nodes.map(details=>details.target).slice(0,12)})));
           }

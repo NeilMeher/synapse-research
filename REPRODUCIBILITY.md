@@ -227,3 +227,7 @@ Run `node research/episteme-multiclaim/run.mjs verify` and `python -B research/e
 ## Phase D institutions
 
 Run `node research/institutional-trust/run.mjs verify` and `python -B research/institutional-trust/reference.py`. The reference verifies every offer, delivery, recorded probe, settlement and conserved account under fixed thresholds and absolute tolerance \(10^{-12}\). The `development` mode and `--fixtures` option reproduce only the feasibility and exact algebra controls.
+
+## Phase E market fragility
+
+Run `node research/market-fragility/run.mjs verify` and `python -B research/market-fragility/reference.py` to reproduce all 384 episodes without touching the recorded results. The independent reference compares 23 arms, eleven paired contrasts and archived settlement and terminal balances at absolute tolerance \(10^{-10}\). The reconciliation uses a common terminal fundamental to mark cash and inventory. Use `python -B research/market-fragility/reference.py --fixtures` for the finite signal-law and settlement controls. The matched-study schema in `scripts/check_schemas.py` verifies both D and E summaries. [Protocol](research/market-fragility-protocol.md) · [Manifest](research/evidence/market-information-fragility-001/manifest.json)

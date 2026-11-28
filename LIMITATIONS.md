@@ -72,3 +72,7 @@ The conditional null for each fresh signed panel is fixed after discovery. Share
 ## Institutional mechanism limits
 
 The institution contains one buyer, two suppliers, myopic seller effort, fixed stock production and stated utility costs. The measured counterfactual audit is a simulator intervention. Real procurement validation would need an independent instrument for effort, transit and selection. The welfare calculation depends on an explicit outside benefit and observes all realized supplier costs.
+
+## Phase E market limits
+
+Maker depth, order limits, impact and trader signal laws are prescribed. The thin-book intervention left observed executions unchanged because the price limit bound orders first. Market resilience under depleted liquidity remains open. The effect of capital concentration on price error depends on this specific policy and order flow. The return is a simulated position marked at the final fundamental, before any liquidation cost. Observational filings and aggregate market metadata do not identify common information, strategy intent or order-level effects.

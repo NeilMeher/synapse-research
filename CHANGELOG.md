@@ -142,3 +142,7 @@ Publishes the Phase C discovery and verification dossier, exact belief and settl
 ## Institutional research checkpoint
 
 Adds a conserved two-supplier economy with exact effort and observation controls, a registered recovery comparison, individual welfare reporting and matched negative results.
+
+## Financial research checkpoint
+
+Adds a frozen matched comparison of market information dependence, concentrated allocation and strategy capital. Includes independent settlement replay, observed null and reversal controls, archived policy comparisons in CIVILIZATIONS and REFLEX, and linked ALPHA DECAY capital estimates. The Mathematical Academy adds worked exercises on validation panels, contract incentives and market capacity.

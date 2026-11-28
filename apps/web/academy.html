@@ -35,6 +35,8 @@
       <li><a href="#econometrics">Econometric research designs</a></li>
       <li><a href="#model-uncertainty">Scientific modelling and uncertainty</a></li>
       <li><a href="#committee-optimization">Committee optimization and correlated errors</a></li>
+      <li><a href="#contract-evidence">Contracts, reputation and audit evidence</a></li>
+      <li><a href="#portfolio-capacity">Signal covariance and strategy capacity</a></li>
     </ol></nav>
     <details class="result-panel study-block"><summary>Mathematical prerequisites and interactive toolkit</summary><ol id="academy-concepts"></ol></details>
 
@@ -151,6 +153,7 @@
       </div>
       <details><summary>Advanced · Compare error control and power under a common budget</summary><p>If a selection stage devotes half of n to screening and half to independent validation, the second-stage standardized signal is μ√(n/2) for known unit variance. The full test uses μ√n. Independent data protect validation from first-stage selection. This alone does not restore power lost from using a smaller validation sample.</p></details>
       <details><summary>Practice and worked solution</summary><p>For [0.005, 0.012, 0.028, 0.140] at α=0.05, which tests pass Holm and BH?</p><p>Holm's first two thresholds are 0.0125 and approximately 0.0167. The third is 0.025, so Holm stops with two rejections. BH's third threshold is 0.0375 and its fourth is 0.05. The fourth fails and the third passes, so BH rejects the first three.</p></details>
+      <details><summary>Practice · Shared and copied validation</summary><p>A fair coin supplies all eight entries in a validation panel. What is the chance that all entries are heads? What would an independent binomial test assign to that event?</p><p>The actual probability is 1/2. The independent test would use 1/256, so its p-value is invalid and Holm cannot repair it. Two claims can instead share fresh draws within a round if each component test correctly models its own observations across rounds. A separate adequacy check asks whether the model predicts its audit data, even when an individual tested direction is correct.</p><p><a href="./episteme.html#multi-claim">Compare fresh shared panels and copied panels in EPISTEME</a></p></details>
       <p><a href="./scientia.html#family-risk">SCIENTIA family risk explorer</a> · <a href="./docs/scientia-learning.md">SCIENTIA guide</a> · <a href="https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf">Holm's original paper</a> · <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/j.2517-6161.1995.tb02031.x">Benjamini and Hochberg's original paper</a></p>
     </article>
     <article class="result-panel study-block lesson" id="strategy">
@@ -388,6 +391,26 @@
         <p id="academy-audit-accuracy-result" aria-live="polite"></p>
         <p><a href="./morpheus.html#audit-correction">Compare archived decisions</a></p>
       </div>
+    </article>
+    <article class="result-panel study-block lesson" id="contract-evidence">
+      <h2>Contracts, reputation and audit evidence</h2>
+      <p><strong>Prerequisites</strong> Expected utility, conditional probability and asset conservation.</p>
+      <p>Moral hazard concerns an action hidden after contracting. Adverse selection concerns a party's hidden type before contracting. Here the buyer sees delivery, which requires effort and successful transit. If effort has probability e and transit succeeds with probability q conditional on effort, delivery occurs with probability eq.</p>
+      <h3>Derive the effort threshold</h3>
+      <p>A risk-neutral seller receives price p only for delivery and pays cost c to exert effort. Under one-shot payment on delivery, the expected gain from effort is pq−c. If the buyer prepays and the seller keeps the payment regardless of delivery, the gain is −c. At p=100, q=0.8 and c=30, the gains are 50 and −30 respectively. A credible future trade opportunity adds the expected change in continuation utility to either calculation.</p>
+      <h3>Account for selective observation</h3>
+      <p>A buyer that stops offering after failures observes no later outcomes from that supplier. Treating the missing deliveries as failures confounds the offer rule with supplier reliability. An independent audit costs resources but can supply outcomes after exclusion. Its incremental value depends on the buyer's decision loss, audit accuracy and delay.</p>
+      <details><summary>Practice and worked solution</summary><p>Trust starts at 0.80 and the update puts weight 0.35 on each new outcome. After two failures, can a supplier pass a 0.60 offer threshold through passive observation? Compute trust after two independently observed successful audits.</p><p>Trust falls to 0.80×0.65²=0.338. Passive trust stays at 0.338 as long as exclusion supplies no outcome. Two successes raise it to 1−(1−0.338)×0.65²≈0.7203. Copying one success gives the same arithmetic with a higher effective weight, but supplies only one observation.</p></details>
+      <p><a href="./civilizations.html#reputation-recovery">Compare contracts and archived audit policies</a> · <a href="./research/institutional-trust-results.md">Read the conserved ledger and welfare analysis</a></p>
+    </article>
+    <article class="result-panel study-block lesson" id="portfolio-capacity">
+      <h2>Signal covariance and strategy capacity</h2>
+      <p><strong>Prerequisites</strong> Variance, covariance and an integer market ledger.</p>
+      <p>For correctness indicators Xᵢ with common probability q and pair correlation ρ, each diagonal variance is q(1−q) and each off-diagonal covariance is ρq(1−q). For weighted signals, summing the diagonal and off-diagonal terms gives q(1−q)[(1−ρ)Σwᵢ²+ρ(Σwᵢ)²]. Diversifying a fixed total weight lowers Σwᵢ². The common component remains proportional to the square of total weight. Matching these moments leaves the all-wrong probability undetermined.</p>
+      <h3>Derive a congestion cost in an integer market</h3>
+      <p>Suppose the ask for successive filled lots is 101+2j ticks, with j starting at zero. Four buys cost 101+103+105+107=416 ticks. Each extra lot costs more. A maker inventory bound or a buyer's price limit can prevent later fills. A strategy's deployed capital determines its intended size, while headcount determines who submits the orders.</p>
+      <details><summary>Practice and worked solution</summary><p>Compare one four-lot order with four one-lot orders under the stated quote rule, unchanged limits and enough cash and inventory. What changes if the maker has only three lots?</p><p>Both splits cost 416 ticks with all four fills. With three maker lots both splits cost 309 ticks and leave one lot unfilled. Competing orders, different limits or per-order fees can make headcount matter. This exercise holds those channels fixed.</p></details>
+      <p><a href="./reflex.html#market-dependence">Compare archived signal laws and controls</a> · <a href="./alpha-decay.html#capital-allocation">Inspect committed capital and returns</a></p>
     </article>
   </main>
 </body>

@@ -43,6 +43,17 @@
         <a class="quiet" href="./research/reflex-confirmatory.md">Frozen protocol</a><a class="quiet" href="./papers/reflex.md">Manuscript</a><a class="quiet" href="./docs/reflex-learning.md">Learning guide</a>
       </div>
     </article>
+    <article class="result-panel study-block" id="market-dependence">
+      <h2>Hold signal accuracy fixed and change dependence</h2>
+      <p>The registered deep-market comparison found 0.451 ticks more closing error under shared information than under independent signals.</p>
+      <label for="reflex-dependence-case">Execution or allocation control</label>
+      <select id="reflex-dependence-case" disabled><option value="deep">Deep maker, equal allocation</option><option value="thin">Thin maker, equal allocation</option><option value="zero">Zero impact</option><option value="concentrated">Concentrated trader allocation</option></select>
+      <p id="reflex-dependence-status" role="status">Loading the matched signal-law archive…</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Archived results by signal law">
+        <table><caption>Prices and execution across paired episodes</caption><thead><tr><th scope="col">Signal law</th><th scope="col">Closing error (ticks)</th><th scope="col">20-tick error event</th><th scope="col">Unfilled quantity</th></tr></thead><tbody id="reflex-dependence-outcomes"></tbody></table>
+      </div>
+      <div class="actions"><a class="quiet" href="./research/market-fragility-results.md">Findings and assumptions</a><a class="quiet" href="./research/market-fragility-protocol.md">Frozen protocol</a><a class="quiet" href="./alpha-decay.html#capital-allocation">Capital versus headcount</a></div>
+    </article>
   </main>
 </body>
 </html>

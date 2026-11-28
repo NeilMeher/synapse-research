@@ -119,6 +119,43 @@ function renderEvidence(){
       printed(s.lowestConsumption.estimate,1),printed(s.giniConsumed.estimate,3),formatted(s.shockSatisfaction))));
 }
 
+async function showTrustComparison(){
+  const scenario=byId("trust-scenario");
+  const contract=byId("trust-contract");
+  const status=byId("trust-comparison-status");
+  const output=byId("trust-comparison");
+  const labels={fixed:"Fixed trust",passive:"Passive",masked:"Masked probes",
+    audited:"Observed probes",duplicate:"Count probes twice",explore:"Exploration"};
+  try{
+    const response=await fetch("./research/evidence/institutional-trust-dynamics-001/summary.json");
+    if(!response.ok)throw new Error("Trust archive unavailable");
+    const {stats,worldsPerScenario}=await response.json();
+    const percent=value=>(value*100).toFixed(2)+"%";
+    function update(){
+      output.replaceChildren(...Object.entries(labels).map(([id,label])=>{
+        const result=stats[scenario.value][contract.value+"/"+id];
+        const record=node("tr");
+        const head=node("th",label);
+        head.scope="row";
+        record.append(head,node("td",printed(result.audits,0)),node("td",percent(result.recoveryShare)),
+          node("td",printed(result.welfare,2)),node("td",percent(result.individualLoss.buyerUtility)),
+          node("td",percent(result.individualLoss.supplier1)));
+        return record;
+      }));
+      status.textContent="Showing "+worldsPerScenario+" matched worlds. "+
+        scenario.selectedOptions[0].textContent+" · "+contract.selectedOptions[0].textContent+".";
+    }
+    update();
+    for(const control of [scenario,contract]){
+      control.disabled=false;
+      control.addEventListener("change",update);
+    }
+  }catch{
+    status.textContent="The archived table is unavailable. The findings and protocol remain linked below.";
+  }
+}
+showTrustComparison();
+
 function pause(){
   clearInterval(interval);interval=null;
   clock.setAttribute("aria-pressed","false");

@@ -21,6 +21,8 @@ export const curriculum=[
   ["response-distributions","Sampling and response distributions",["dependence","measurement-bias"],"mirage"],
   ["committee-optimization","Committee optimization and correlated errors",["dependence","testing"],"echo"],
   ["adaptive-trust","Audits and adaptive trust",["calibration","strategy"],"morpheus"],
+  ["contract-evidence","Contracts, reputation and audit evidence",["adaptive-trust","cooperation"],"civilizations"],
+  ["portfolio-capacity","Signal covariance and strategy capacity",["dependence","accounting"],"reflex"],
 ].map(([id,name,requires,study])=>({id,name,requires,study,route:"academy.html#"+id}));
 
 export const findings={
@@ -243,6 +245,12 @@ export function buildKnowledge(){
   connect("study/institutional-trust","study/morpheus-audit","uses corrected delayed verification",["B"]);
   connect("study/institutional-trust","study/axiom-strategic","applies effort and settlement incentives",["B"]);
   connect("study/institutional-trust","study/polis2","reuses the conserved settlement ledger",["B"]);
+  add("study/market-fragility","Study","Matched information dependence and market outcomes","reflex.html#market-dependence",
+    "Reconciles every synthetic fill while varying joint information and committed capital.",["B"]);
+  connect("study/market-fragility","study/echo2","transfers matched signal likelihoods",["B"]);
+  connect("study/market-fragility","study/alpha-decay","separates cohort size from capital",["B"]);
+  connect("study/market-fragility","study/morpheus-audit","uses delayed correctness feedback",["B"]);
+  connect("study/market-fragility","study/reflex","reuses the market ledger",["B"]);
   add("future/empirical","Proposed research","Empirical AI evaluations","research/future-empirical-programme.md","Proposed model benchmarks and external replication.");
   connect("lab/echo","future/empirical","proposed follow-up");
   for(const node of nodes){

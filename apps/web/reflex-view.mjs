@@ -1,8 +1,37 @@
-import {byId,pct} from "./view.mjs";
+import {byId,node,pct} from "./view.mjs";
 import {printed,row} from "./study-view.mjs";
 import {accountingRows,bindChart,priceChart,tradesRows} from "./market-view.mjs";
 
 const [impact,seek]=["reflex-impact","reflex-round"].map(byId);
+
+async function showSignalComparison(){
+  const choice=byId("reflex-dependence-case");
+  const output=byId("reflex-dependence-outcomes");
+  const status=byId("reflex-dependence-status");
+  try{
+    const response=await fetch("./research/evidence/market-information-fragility-001/summary.json");
+    if(!response.ok)throw new Error("Signal archive unavailable");
+    const result=await response.json();
+    function render(){
+      output.replaceChildren(...Object.entries({independent:"Independent",shared:"Shared shock",beta:"Beta mixture"}).map(([key,label])=>{
+        const stats=result.arms[choice.value+"/"+key];
+        const record=node("tr");
+        const head=node("th",label);
+        head.scope="row";
+        record.append(head,node("td",stats.closingError.toFixed(3)),node("td",(100*stats.tail).toFixed(2)+"%"),node("td",(100*stats.unfilledShare).toFixed(2)+"%"));
+        return record;
+      }));
+    }
+    render();
+    choice.disabled=false;
+    status.textContent="Showing "+result.n+" paired synthetic episodes.";
+    choice.addEventListener("change",render);
+  }catch{
+    status.textContent="The archived signal table is unavailable. The report and protocol remain linked below.";
+  }
+}
+
+showSignalComparison();
 let study;
 const selected=()=>study.arms.find(arm=>arm.impact===Number(impact.value)).replay;
 
