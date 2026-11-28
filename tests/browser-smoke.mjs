@@ -249,6 +249,10 @@ try {
           assert.match(await page.locator("#scientia-exact").textContent(),/18\.55%/);
         }
         if (route==="episteme"){
+          await page.locator("#multiclaim-counts tr").first().waitFor();
+          assert.match(await page.locator("#multiclaim-counts").textContent(),/2\.34%.*7\.29%/s);
+          await page.locator("#multiclaim-world").selectOption("copiedNull");
+          assert.match(await page.locator("#multiclaim-counts").textContent(),/85\.68%/);
           await page.locator("#selection-counts tr").first().waitFor();
           assert.match(await page.locator("#selection-counts").textContent(),/5\.08%/);
           await page.locator("#selection-world").selectOption("duplicateBoundary");

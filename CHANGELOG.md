@@ -134,3 +134,7 @@ Completed a registered, matched audit-channel and memory comparison. Corrected e
 ## Research checkpoint after v1.6.1
 
 Archived exact strategic settlement and integrated belief dynamics on the Phase B research branch. The Phase C branch adds coherent NOESIS acquisition, exact SCIENTIA sequential outcomes and an integrated EPISTEME selection and confirmation analysis. Existing workbenches display the results and the Academy exercises the difference between information and decision value.
+
+## v1.7.0 · Scientific discovery and multi-claim verification
+
+Publishes the Phase C discovery and verification dossier, exact belief and settlement fixtures inherited from the Phase B research branch, and registered multi-claim EPISTEME. Includes explicit shared and copied evidence, fixed-cost adequacy tests, independent replay, an updated twelve-laboratory transfer matrix and accessible workbench controls.

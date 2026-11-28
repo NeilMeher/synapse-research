@@ -29,6 +29,8 @@ models=discovery["models"]
 sites=cfg["claimSites"]
 sentinel=cfg["sentinel"]
 points=[discovery["initial"],*discovery["queries"]]
+# JavaScript enumerates canonical integer property names before other keys.
+archive_points=sorted((x for x in points if x.isdecimal()),key=int)+[x for x in points if not x.isdecimal()]
 
 
 def hashfile(p):
@@ -116,7 +118,9 @@ def simulate(s,random):
 def verify_programme(row,s,random):
     potential,model,sanity,series,rates=simulate(s,random)
     packed="".join(str(x) for panel in series for x in panel)
-    assert (potential,model,sanity,packed)==tuple(row[x] for x in ("potential","model","sentinel","panels"))
+    mapped=dict(zip(points,potential,strict=True))
+    archived_potential="".join(mapped[x] for x in archive_points)
+    assert (archived_potential,model,sanity,packed)==tuple(row[x] for x in ("potential","model","sentinel","panels")), (s["id"],row["index"])
     distinct=1 if s["law"]=="copied" else cfg["totalPanels"]
     assert row["sourcePanels"]==distinct
     used,selected=family_selection(potential)

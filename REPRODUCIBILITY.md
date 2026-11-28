@@ -219,3 +219,7 @@ Run `python -B research/axiom-strategic/run.py verify` and `python -B research/b
 ## Phase C exact discovery and verification
 
 Run `python -B research/noesis-finite/study.py verify` and `python -B research/scientia-adaptive/run.py verify`. Finite NOESIS independently checks six objective cases, 384 policy traces and 320 potential-observation cells with absolute tolerance \(10^{-12}\) for real-valued comparisons. The SCIENTIA and EPISTEME reference checks 1,024 browser paths and both finite search and stopping calculations. All probability, risk and loss aggregates are exact rational numbers except logarithmic information terms. The original Gaussian study artifacts are preserved.
+
+## Phase C multi-claim
+
+Run `node research/episteme-multiclaim/run.mjs verify` and `python -B research/episteme-multiclaim/reference.py`. The eight-round exact development calculation is available with `--development`. The full independent verifier reconstructs all 6,144 programmes, five arms and five paired contrasts using absolute tolerance \(10^{-12}\). The programme lines preserve the original JavaScript order of potential observations, with the integer key `1` first. Continued evidence and dependencies are indexed in the [audit](research/programme-dependency-audit.md).

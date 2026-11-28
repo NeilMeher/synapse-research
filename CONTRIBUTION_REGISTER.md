@@ -66,3 +66,7 @@ The strategic timing fixture changes an optimizing supplier's best response whil
 ## Phase C finite verification
 
 The comparison connects a coherent, exact discovery likelihood to separated evaluation domains, three verified objective-ranking reversals, a conditional-null stopping check and a discovery-confirmation budget. Established Bayesian design, Blackwell ordering and likelihood-ratio supermartingale theory underlie the tools. The distinctive contribution is their matched application and documented negative findings, including identical decision loss for two objectives and high posterior concentration under misspecification. Human review remains pending. [NOESIS](research/noesis-finite-results.md) · [SCIENTIA](research/scientia-adaptive-results.md)
+
+## Multi-claim scientific discovery
+
+The owner specified the confirmation, multiplicity, dependence and adequacy objectives. The implemented experiment isolates resource allocation and omnibus withholding with a same-validation split control. Holm, predictive criticism and nonnegative supermartingale methods are established. The new evidence is the controlled interaction between valid local claims and a failing library check, with reproducible negative controls. No human review or external replication is recorded.

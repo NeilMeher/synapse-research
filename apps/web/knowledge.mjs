@@ -234,6 +234,10 @@ export function buildKnowledge(){
   connect("study/episteme-split","study/noesis-finite","uses exact query selection",["A"]);
   connect("study/episteme-split","study/scientia-sequential","verifies selected claims",["A"]);
   connect("study/episteme-split","study/belief-dynamics","checks duplicated evidence",["A"]);
+  add("study/episteme-multiclaim","Study","EPISTEME dependent multi-claim verification","episteme.html#multi-claim",
+    "Confirms selected directions with explicit dependence and an independent model adequacy check.",["B"]);
+  connect("study/episteme-multiclaim","study/noesis-finite","selects signed claims from posterior forecasts",["B"]);
+  connect("study/episteme-multiclaim","study/scientia-sequential","uses valid family evidence thresholds",["B"]);
   add("future/empirical","Proposed research","Empirical AI evaluations","research/future-empirical-programme.md","Proposed model benchmarks and external replication.");
   connect("lab/echo","future/empirical","proposed follow-up");
   for(const node of nodes){

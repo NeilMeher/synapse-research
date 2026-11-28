@@ -25,6 +25,7 @@ FAMILIES = {
     "echo-public-predictions-v1": ("empirical/archives/echo-public-empirical-001/predictions.json",),
     "echo-hindi-paired-v1": ("empirical/archives/echo-hindi-economics-001/predictions.json",),
     "morpheus-audit-summary-v1": ("research/evidence/morpheus-adaptive-reliability-confirmatory-002/summary.json",),
+    "episteme-multiclaim-summary-v1": ("research/evidence/episteme-dependent-multiclaim-002/summary.json",),
 }
 
 for name, paths in FAMILIES.items():

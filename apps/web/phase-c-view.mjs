@@ -62,3 +62,10 @@ mount({body:"selection-counts",controls:["selection-world","selection-budget"],u
     ["trueReports",percent],["falseReports",percent],["observations",decimal],
     ["focalDecisionLoss",decimal],["totalLoss",decimal],
   ])});
+mount({
+  body:"multiclaim-counts",controls:["multiclaim-world"],url:archive("episteme-dependent-multiclaim-002","summary"),
+  paint:(body,data,[world])=>table(body,data.populations[world].estimates,{
+    fullHolm:"Full Holm",splitHolm:"Split Holm",gatedHolm:"Gated Holm",
+    unadjusted:"Unadjusted",eBonferroni:"Evidence process with Bonferroni",
+  },[["anyFalse",percent],["trueReports",decimal],["correctWithheld",decimal],["loss",decimal]])
+});

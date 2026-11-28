@@ -64,3 +64,7 @@ The exact fixtures assume known signal laws, two hidden regimes and the declared
 ## Phase C exact-model limits
 
 The discrete NOESIS model contains four hypothesis-amplitude pairs and one out-of-library generator. A correct directional claim does not identify a governing law. The finite stopping study permits one reported claim and freezes selection before fresh testing. The time-uniform guarantee assumes valid conditional likelihoods and fails under the duplicated-evidence stress. The integrated results depend on the declared loss and measurement cap. Neither computation supplies evidence from an external laboratory or language model.
+
+## Multi-claim inference limits
+
+The conditional null for each fresh signed panel is fixed after discovery. Shared factors within a fresh round retain validity across rounds. Copying a panel violates the base test assumptions, making both Holm and sequential family correction invalid. The model adequacy check is one-site and may miss a false global model. The declared loss values local true directions. The simulation does not estimate the scientific error rate of any real research institution.

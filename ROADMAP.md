@@ -92,3 +92,7 @@ The cognition checkpoint supports a finite acquisition and verification programm
 ## After the Phase C finite checkpoint
 
 The exact programme connects acquisition, a fixed scientific claim, fresh verification and downstream decisions. Next extend to multiple candidate claims and held-out stochastic programmes under independent and explicitly dependent measurement laws. Prespecify an adequacy decision for out-of-library generators and calibrate the null under each allowed conditional sampling rule. Begin an institutional research design only after choosing which verified decision and settlement mechanisms transfer and which assumptions need new evidence. [Finite programme results](research/scientia-adaptive-results.md)
+
+## Phase D entry
+
+The bounded Phase C checkpoint is complete. Start with exact effort-payoff and selective-learning counterexamples, then run a conserved, matched institutional recovery study. Keep trade-generated observations, independent audits and repeated copies distinct. Check buyer and supplier welfare separately before transferring verification to a broader institutional game. [Phase C findings](research/episteme-multiclaim-results.md)

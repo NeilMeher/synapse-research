@@ -196,3 +196,7 @@ The Phase B branch checkpoint is `2b5a9795ac39e6cf220bfe2e65f8b53f045eb7c8`. It 
 The first Phase C CI run (46173247811) passed the scientific gates but rejected an HTML link to a raw Markdown fragment. The follow-up links to the report itself. No scientific inputs or outputs changed.
 
 Expanded accessibility checks found keyboard-focus gaps in scrollable tables and low-contrast text in the NOESIS practice legend. The follow-up labels keyboard-scrollable regions and uses colored markers alongside theme-aware labels. Scientific outputs are unchanged.
+
+## Phase C completion · multi-claim confirmation
+
+Started from `223f39f384c8edfb8bf9599a2e7ba811e51ac00d` on `codex/epistemology-scientific-discovery`. Audit commit `e1440f7` verified 66 prior output hashes and reconciled the 12-laboratory inventory. Multi-claim protocol `c0bca1d3e03954d35d081bac6726d8337663ca26` generated 6,144 confirmatory programmes. Summary SHA-256 `559cd275e6b4af7e0dfa1ed9b24e76a479a0f6c4c534d468595a50aac54786d6`; programme SHA-256 `72dc51e233fa07a25377a664c7ca0572a3c77485db4ed62838654a0f4e09ef8a`. The independent checker first detected a JavaScript object key-order discrepancy in serialized potentials. The checker now verifies the serialized field order separately from the acquisition order. Original archive and estimates stay intact. Next advance Phase D on `codex/economics-of-trust` through a conserved trade and recovery comparison. Research-data allowance remains 59,334,795 bytes with no added spending or inference. [Dossier](research/episteme-multiclaim-results.md)

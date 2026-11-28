@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "evidence",
+    "stage",
+    "populations",
+    "contrasts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "const": "episteme-dependent-multiclaim-002"
+    },
+    "evidence": {
+      "const": "B"
+    },
+    "stage": {
+      "const": "confirmatory"
+    },
+    "populations": {
+      "type": "object",
+      "minProperties": 8,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "n",
+          "gated",
+          "uniquePanelsPerProgramme",
+          "estimates"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "gated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniquePanelsPerProgramme": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "estimates": {
+            "type": "object",
+            "required": [
+              "fullHolm",
+              "splitHolm",
+              "gatedHolm",
+              "unadjusted",
+              "eBonferroni"
+            ],
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "anyFalse",
+                "fdp",
+                "trueReports",
+                "falseReports",
+                "observedCost",
+                "correctWithheld",
+                "loss"
+              ],
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "type": "object",
+      "required": [
+        "primary"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "scenario",
+          "outcome",
+          "treatment",
+          "comparator",
+          "n",
+          "estimate",
+          "se",
+          "interval95"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "estimate": {
+            "type": "number"
+          },
+          "se": {
+            "type": "number",
+            "minimum": 0
+          },
+          "interval95": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}
