@@ -1,0 +1,120 @@
+{
+  "id": "episteme-dependent-multiclaim-002",
+  "evidence": "B",
+  "stage": "confirmatory",
+  "seed": 1827093531,
+  "programmes": 768,
+  "alpha": 0.05,
+  "critical": 1.959963984540054,
+  "tolerance": 1e-12,
+  "discovery": "registered NOESIS finite model, four acquisitions, family-information policy",
+  "claimSites": [
+    "-7/8",
+    "-5/8",
+    "3/8",
+    "5/8"
+  ],
+  "claimCount": 3,
+  "sentinel": "3/2",
+  "adequacyReads": 8,
+  "totalPanels": 32,
+  "declaredFalseCost": 2,
+  "strongForecast": 0.6,
+  "sharedChance": 0.65,
+  "eAlternative": 0.75,
+  "arms": [
+    "fullHolm",
+    "splitHolm",
+    "gatedHolm",
+    "unadjusted",
+    "eBonferroni"
+  ],
+  "scenarios": [
+    {
+      "id": "iidNull",
+      "world": "null",
+      "law": "independent"
+    },
+    {
+      "id": "sharedNull",
+      "world": "null",
+      "law": "shared"
+    },
+    {
+      "id": "copiedNull",
+      "world": "null",
+      "law": "copied"
+    },
+    {
+      "id": "iidLibrary",
+      "world": "library",
+      "law": "independent"
+    },
+    {
+      "id": "sharedLibrary",
+      "world": "library",
+      "law": "shared"
+    },
+    {
+      "id": "shiftedSentinel",
+      "world": "shift",
+      "law": "shared"
+    },
+    {
+      "id": "cubic",
+      "world": "cubic",
+      "law": "independent"
+    },
+    {
+      "id": "mixed",
+      "world": "mixed",
+      "law": "shared"
+    }
+  ],
+  "primary": {
+    "scenario": "shiftedSentinel",
+    "outcome": "trueReports",
+    "treatment": "gatedHolm",
+    "comparator": "fullHolm"
+  },
+  "secondary": [
+    {
+      "id": "withholdingMechanism",
+      "scenario": "shiftedSentinel",
+      "outcome": "trueReports",
+      "treatment": "gatedHolm",
+      "comparator": "splitHolm"
+    },
+    {
+      "id": "budgetTradeoff",
+      "scenario": "sharedLibrary",
+      "outcome": "trueReports",
+      "treatment": "splitHolm",
+      "comparator": "fullHolm"
+    },
+    {
+      "id": "falseReportsUnderValidDependence",
+      "scenario": "sharedNull",
+      "outcome": "anyFalse",
+      "treatment": "fullHolm",
+      "comparator": "unadjusted"
+    },
+    {
+      "id": "copiedValidationFailure",
+      "scenario": "copiedNull",
+      "outcome": "anyFalse",
+      "treatment": "fullHolm",
+      "comparator": "unadjusted"
+    }
+  ],
+  "development": {
+    "horizon": 8,
+    "rates": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "sharedChance": "1/2",
+    "deduplication": "each programme contains one reused source panel in copied control"
+  }
+}
