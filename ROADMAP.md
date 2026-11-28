@@ -104,3 +104,7 @@ Proceed from validated institutional settlement and audit timing. An integrated 
 ## Phase F entry
 
 Phase E's bounded synthetic confirmation, independent ledger reconciliation and financial-data eligibility check are complete. Freeze a facility-capacity and units control before running a new ENERGIA → NEXUS → ARTHA comparison. Verify physical output before applying the domestic purchasing and producer-value conversions. Document the eligible CHRONOS observation units and geography before assigning it any role in validation. Endogenous market making and procurement equilibrium remain open. [Research dossier](research/phase-cde-dossier.md)
+
+## After the bounded Phase F study
+
+The facility and supply-chain calculation now has independently checked limits and cash schedules. CHRONOS's existing public sources fail the proposed corridor causal join. Carry the class C scenario and class D historical findings into a claim-level audit. Keep infrastructure and historical results as technical evidence unless a candidate manuscript clears the novelty and identification checks. [Phase F dossier](research/infrastructure-capacity-results.md)

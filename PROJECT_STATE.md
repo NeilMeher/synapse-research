@@ -260,3 +260,7 @@ The institutional checkpoint separates effort, transit, transaction selection an
 ## Phase E market information and capacity
 
 The matched Phase E checkpoint compares 384 synthetic episodes with 23 arms. Shared signals increased mean absolute closing-price error by 0.451 ticks [0.285, 0.618]. At fixed headcount, increasing adopters' capital from 25% to 50% lowered net marked return by 166.84 basis points [145.95, 187.73 lower]. At fixed total capital, concentration reduced the incremental effect of dependence by 0.072 ticks [0.010, 0.134 lower]. Each ledger conserves inventory and cash including fees. Phase C is public as v1.7.0. Phases D and E are research checkpoints with evidence class B. Human review and external validation remain pending. [Market results](research/market-fragility-results.md) · [Public release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.7.0)
+
+## Phase F conditional infrastructure checkpoint
+
+Independently reproduced eight layouts and 56 rack candidates. The efficient design supports five whole racks with negative project NPV and positive modeled domestic value added. A grid upgrade leaves five racks because capital binds, and the domestic electrical procurement cap leaves two. Four replacement comparisons prefer keeping aged equipment under the registered assumptions. CHRONOS has matched national observations and zero eligible corridor treatment–outcome rows. [Results, limits and source audit](research/infrastructure-capacity-results.md)

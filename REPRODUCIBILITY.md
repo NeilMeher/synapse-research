@@ -231,3 +231,7 @@ Run `node research/institutional-trust/run.mjs verify` and `python -B research/i
 ## Phase E market fragility
 
 Run `node research/market-fragility/run.mjs verify` and `python -B research/market-fragility/reference.py` to reproduce all 384 episodes without touching the recorded results. The independent reference compares 23 arms, eleven paired contrasts and archived settlement and terminal balances at absolute tolerance \(10^{-10}\). The reconciliation uses a common terminal fundamental to mark cash and inventory. Use `python -B research/market-fragility/reference.py --fixtures` for the finite signal-law and settlement controls. The matched-study schema in `scripts/check_schemas.py` verifies both D and E summaries. [Protocol](research/market-fragility-protocol.md) · [Manifest](research/evidence/market-information-fragility-001/manifest.json)
+
+## Phase F physical infrastructure
+
+Run `node research/infrastructure-capacity/run.mjs verify` for the byte comparison and `python -B research/infrastructure-capacity/reference.py` for an independent production-round and cash-ledger replay of all 56 designs. The reference compares at absolute tolerance 5e−8 and relative tolerance 2e−12 for quantities with differing magnitudes. The `fixtures` and `--fixtures` options run the exact two-sector checks without the archive. [Frozen protocol](research/infrastructure-capacity/protocol.json) · [Manifest](research/evidence/nexus-ai-transition-002/manifest.json)
