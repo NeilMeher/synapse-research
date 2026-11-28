@@ -1,0 +1,45 @@
+{
+  "id": "nexus-ai-transition-002",
+  "phase": "deterministic-scenario",
+  "evidence": "C",
+  "inputCommit": "bc30023281180ea43df5bc7f73ee0d4ee958006d",
+  "inputs": {
+    "energia": "experiments/energia-scenario.json",
+    "artha": "data/processed/artha-india.json",
+    "nexus": "data/processed/nexus-capital-map.json",
+    "chronos": "data/processed/chronos-rail.json"
+  },
+  "limits": {
+    "spaceRacks": 7,
+    "availableDevices": 224,
+    "networkDevices": 192,
+    "gridKVA": 100,
+    "coolingKWEquivalent": 32,
+    "waterM3Year": 270,
+    "capitalUSD": 2700000
+  },
+  "equipment": {
+    "workFraction": 0.68,
+    "reservedUseFraction": 0.5,
+    "scaledFixedCosts": ["electrical", "cooling", "network", "workingCapital", "residual"],
+    "referenceDevices": 128
+  },
+  "designs": {
+    "baseline": {"pue": 1.42, "siteWue": 0.55},
+    "efficient": {"pue": 1.25, "siteWue": 0.25}
+  },
+  "cases": [
+    {"id": "base-low", "design": "baseline", "profile": 0},
+    {"id": "efficient-low", "design": "efficient", "profile": 0},
+    {"id": "efficient-high", "design": "efficient", "profile": 1},
+    {"id": "efficient-electrical-shortage", "design": "efficient", "profile": 1, "sector": {"c14": 0.28}},
+    {"id": "efficient-grid-upgrade", "design": "efficient", "profile": 1, "limits": {"gridKVA": 140}},
+    {"id": "efficient-capital-limit", "design": "efficient", "profile": 1, "limits": {"capitalUSD": 1670000}},
+    {"id": "efficient-equity", "design": "efficient", "profile": 1, "finance": {"debtShare": 0, "tenor": 0, "reserveUSD": 0}},
+    {"id": "efficient-downside", "design": "efficient", "profile": 1, "tariff": {"energyPerKWh": 0.15}, "operations": {"spotPerHour": 0.85, "annualPriceFactor": 0.89}}
+  ],
+  "procurementSensitivity": {"supplier": "c14", "customer": "c18", "replacedShare": 0.1, "localDerivativeStep": 0.00001},
+  "replacement": {"decisionOperatingYear": 5, "retainedWorkAndSpotShare": [0.7, 0.9], "annualPriceFactor": [0.89, 0.94]},
+  "chronosPeriods": [2024, 2025],
+  "tolerance": 0.00000005
+}
