@@ -70,3 +70,7 @@ The comparison connects a coherent, exact discovery likelihood to separated eval
 ## Multi-claim scientific discovery
 
 The owner specified the confirmation, multiplicity, dependence and adequacy objectives. The implemented experiment isolates resource allocation and omnibus withholding with a same-validation split control. Holm, predictive criticism and nonnegative supermartingale methods are established. The new evidence is the controlled interaction between valid local claims and a failing library check, with reproducible negative controls. No human review or external replication is recorded.
+
+## Phase D institutions
+
+The controlled contribution separates an equal-cost observation-access effect, conditional recovery and heterogeneous incidence while enforcing POLIS inventory conservation. The exact abandonment example makes the missing-data mechanism explicit. Established contract and reputation theory remains the attribution base. Academic review and evidence of real institutional transfer remain open.

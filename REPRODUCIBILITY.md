@@ -223,3 +223,7 @@ Run `python -B research/noesis-finite/study.py verify` and `python -B research/s
 ## Phase C multi-claim
 
 Run `node research/episteme-multiclaim/run.mjs verify` and `python -B research/episteme-multiclaim/reference.py`. The eight-round exact development calculation is available with `--development`. The full independent verifier reconstructs all 6,144 programmes, five arms and five paired contrasts using absolute tolerance \(10^{-12}\). The programme lines preserve the original JavaScript order of potential observations, with the integer key `1` first. Continued evidence and dependencies are indexed in the [audit](research/programme-dependency-audit.md).
+
+## Phase D institutions
+
+Run `node research/institutional-trust/run.mjs verify` and `python -B research/institutional-trust/reference.py`. The reference verifies every offer, delivery, recorded probe, settlement and conserved account under fixed thresholds and absolute tolerance \(10^{-12}\). The `development` mode and `--fixtures` option reproduce only the feasibility and exact algebra controls.

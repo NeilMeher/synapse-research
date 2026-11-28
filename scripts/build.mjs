@@ -182,6 +182,7 @@ const dynamicsId="belief-dynamics-001";
 const finiteId="noesis-corrected-discovery-002";
 const sequentialId="scientia-adaptive-verification-002";
 const multiId="episteme-dependent-multiclaim-002";
+const institutionId="institutional-trust-dynamics-001";
 for(const [id,evidence,directory] of [
   [hindiId,"F","empirical/archives/"+hindiId+"/"],
   [momentsId,"A","research/evidence/"+momentsId+"/"],
@@ -196,6 +197,7 @@ for(const [id,evidence,directory] of [
   [finiteId,"A","research/evidence/"+finiteId+"/"],
   [sequentialId,"A","research/evidence/"+sequentialId+"/"],
   [multiId,"B","research/evidence/"+multiId+"/"],
+  [institutionId,"B","research/evidence/"+institutionId+"/"],
 ]){
   const manifest=JSON.parse(text(directory+"manifest.json"));
   if(manifest.id!==id||manifest.evidence!==evidence||manifest.status!=="completed"){
@@ -227,6 +229,7 @@ for(const [id,evidence,directory] of [
     [finiteId]:"research/noesis-finite/protocol.json",
     [sequentialId]:"research/scientia-adaptive/protocol.json",
     [multiId]:"research/episteme-multiclaim/protocol.json",
+    [institutionId]:"research/institutional-trust/protocol.json",
   }[id];
   if(protocolPath){
     const data=readFileSync(from(protocolPath));
@@ -262,7 +265,8 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["belief-dynamics",["protocol.json","reference.py","engine-check.mjs"]],
   ["noesis-finite",["protocol.json","fixtures.json","reference.py","study.py","engine-check.mjs"]],
   ["scientia-adaptive",["protocol.json","run.py","engine-check.mjs"]],
-  ["episteme-multiclaim",["protocol.json","run.mjs","reference.py"]]]){
+  ["episteme-multiclaim",["protocol.json","run.mjs","reference.py"]],
+  ["institutional-trust",["protocol.json","run.mjs","reference.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
     copies.push([path,path]);
@@ -275,6 +279,7 @@ copies.push(["engine/belief-dynamics.mjs","engine/belief-dynamics.mjs"]);
 copies.push(["engine/noesis-finite.mjs","engine/noesis-finite.mjs"]);
 copies.push(["engine/scientia-sequential.mjs","engine/scientia-sequential.mjs"]);
 copies.push(["engine/episteme-multiclaim.mjs","engine/episteme-multiclaim.mjs"]);
+copies.push(["engine/institutional-trust.mjs","engine/institutional-trust.mjs"]);
 copies.push(["schemas/episteme-multiclaim-summary-v1.json","schemas/episteme-multiclaim-summary-v1.json"]);
 copies.push(["schemas/morpheus-audit-summary-v1.json","schemas/morpheus-audit-summary-v1.json"]);
 copies.push(["schemas/echo-hindi-paired-v1.json","schemas/echo-hindi-paired-v1.json"]);
@@ -337,6 +342,7 @@ writeFileSync(output("release.json"), JSON.stringify({
     {id:strategicId,evidence:"A"},{id:dynamicsId,evidence:"A"}],
   discoveryStudies:[{id:finiteId,evidence:"A"},{id:sequentialId,evidence:"A",companion:"episteme-split-discovery-001"},
     {id:multiId,evidence:"B",stage:"confirmatory"}],
+  institutionalStudies:[{id:institutionId,evidence:"B",stage:"confirmatory"}],
 })+"\n");
 const anchors = new Map();
 for (const [, file] of copies.filter(([, path]) => path.endsWith(".html"))) {

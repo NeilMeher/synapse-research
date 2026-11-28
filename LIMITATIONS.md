@@ -68,3 +68,7 @@ The discrete NOESIS model contains four hypothesis-amplitude pairs and one out-o
 ## Multi-claim inference limits
 
 The conditional null for each fresh signed panel is fixed after discovery. Shared factors within a fresh round retain validity across rounds. Copying a panel violates the base test assumptions, making both Holm and sequential family correction invalid. The model adequacy check is one-site and may miss a false global model. The declared loss values local true directions. The simulation does not estimate the scientific error rate of any real research institution.
+
+## Institutional mechanism limits
+
+The institution contains one buyer, two suppliers, myopic seller effort, fixed stock production and stated utility costs. The measured counterfactual audit is a simulator intervention. Real procurement validation would need an independent instrument for effort, transit and selection. The welfare calculation depends on an explicit outside benefit and observes all realized supplier costs.

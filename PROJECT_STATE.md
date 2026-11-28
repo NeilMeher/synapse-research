@@ -252,3 +252,7 @@ MO2, the AXIOM strategic commitment fixture and the registered exact belief-dyna
 ## Completed Phase C multi-claim checkpoint
 
 Five procedures compared 6,144 programmes with frozen discovery selection, explicit observation dependence and equal paid panels. Full Holm FWER was 2.34% under valid shared panels and 85.68% under copied panels. The omnibus gate detects the sentinel shift but loses valid local discoveries, and the cubic inadequacy escaped detection. The [dossier](research/episteme-multiclaim-results.md) and [scientific transfer matrix](research/programme-dependency-audit.md) record scope and reproducibility. Human review remains pending.
+
+## Phase D conserved institution
+
+The institutional checkpoint separates effort, transit, transaction selection and verification. Equal-cost independent audit access restored the damaged supplier's trade share by 40.38 points [37.68, 43.07]. Total modeled welfare rose with heterogeneous individual incidence. Repeated copies changed weighting without adding independent evidence. Full resource validation and exact abandonment controls are complete. [Results](research/institutional-trust-results.md)

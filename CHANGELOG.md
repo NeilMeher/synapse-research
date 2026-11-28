@@ -138,3 +138,7 @@ Archived exact strategic settlement and integrated belief dynamics on the Phase 
 ## v1.7.0 · Scientific discovery and multi-claim verification
 
 Publishes the Phase C discovery and verification dossier, exact belief and settlement fixtures inherited from the Phase B research branch, and registered multi-claim EPISTEME. Includes explicit shared and copied evidence, fixed-cost adequacy tests, independent replay, an updated twelve-laboratory transfer matrix and accessible workbench controls.
+
+## Institutional research checkpoint
+
+Adds a conserved two-supplier economy with exact effort and observation controls, a registered recovery comparison, individual welfare reporting and matched negative results.

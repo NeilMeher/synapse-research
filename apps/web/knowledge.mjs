@@ -238,6 +238,11 @@ export function buildKnowledge(){
     "Confirms selected directions with explicit dependence and an independent model adequacy check.",["B"]);
   connect("study/episteme-multiclaim","study/noesis-finite","selects signed claims from posterior forecasts",["B"]);
   connect("study/episteme-multiclaim","study/scientia-sequential","uses valid family evidence thresholds",["B"]);
+  add("study/institutional-trust","Study","Institutional trust and recovery","civilizations.html#reputation-recovery",
+    "Compares independently audited, copied and selective transaction histories in a conserved economy.",["B"]);
+  connect("study/institutional-trust","study/morpheus-audit","uses corrected delayed verification",["B"]);
+  connect("study/institutional-trust","study/axiom-strategic","applies effort and settlement incentives",["B"]);
+  connect("study/institutional-trust","study/polis2","reuses the conserved settlement ledger",["B"]);
   add("future/empirical","Proposed research","Empirical AI evaluations","research/future-empirical-programme.md","Proposed model benchmarks and external replication.");
   connect("lab/echo","future/empirical","proposed follow-up");
   for(const node of nodes){
