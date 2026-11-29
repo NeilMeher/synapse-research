@@ -239,3 +239,7 @@ Run `node research/infrastructure-capacity/run.mjs verify` for the byte comparis
 ## Provisional programme verification
 
 Run `node scripts/programme-evidence.mjs verify` to check each current manifest's listed outputs and resolve every registered claim value. Run `node scripts/programme-evidence.mjs checkpoint 45f086bd1ff1f39d29424ee583b05e7673483474` in a full Git clone to reconstruct the anchored [provisional manifest](research/programme-checkpoint.json). It confirms the committed archives and byte-pinned protocols independently of the website. Earlier manifests and archival numerical discrepancies retain their original formats and are documented in their own audits.
+
+## Programme III-A institutional recovery
+
+Run `node research/institutional-recovery/run.mjs verify` and `python -B research/institutional-recovery/reference.py` to verify the frozen comparison and exact fixtures independently. The Python reference solves forward probability masses with fractions and compares every world, policy trace and balance. Absolute output tolerance is 1e−10. The separate `development` runner and `reference.py --development` pipe compare planning calculations without reading the confirmation. [Protocol](research/institutional-recovery-protocol.md) · [Archive](research/evidence/institutional-selective-learning-003/manifest.json)

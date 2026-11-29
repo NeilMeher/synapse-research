@@ -82,3 +82,7 @@ The owner specified independent variation in signal dependence, capital and head
 ## Phase F and synthesis
 
 The owner requested a physical, economic and historical integration under existing budgets. Codex assisted the scenario freeze, numerical study, independent reference, interface, evidence audit and provisional synthesis. The new applied comparison combines a whole-rack resource frontier with fixed-composition supplier constraints and a replacement option. Leontief comparative statics, electricity accounting and Blackwell ordering are established. The historical aggregation counterexample is an educational construction. The manuscript shortlist and review questions are AI-assisted research-stage materials. [Synthesis](research/programme-synthesis.md) · [Owner defence](research/research-owner-defence.md)
+
+## Programme III-A inspection and strategic finance
+
+The owner requested stronger institutional theory, equal-resource comparisons and exact checks of strategic alternatives. Codex assisted the source review, design, implementations and dossier. The applied contribution tests flexibility against a best fixed reservation and the same trade-displacement control, independently of seller liquidity. The Bayesian recursion, schedule-nesting result, constrained best responses and volunteer equilibria are established structures. The programme records a candidate methods section. Originality and external validity remain subject to review. [Literature](research/institutional-v3-literature.md) · [Dossier](research/institutional-v3-results.md)

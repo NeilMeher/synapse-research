@@ -80,3 +80,7 @@ Maker depth, order limits, impact and trader signal laws are prescribed. The thi
 ## Physical, economic and historical limits
 
 Whole-rack enumeration uses an assumed engineering envelope, a cooling proxy including all non-IT peak overhead, annual service and hypothetical price and site limits. ADB coefficients describe attributed accounting tables. The spare-output cap and procurement shares are scenarios. Valuation omits taxes and post-default recovery, and the signed NPV says only what happens under the modeled private cash flows. The CHRONOS national series cannot reconstruct treated and comparison corridor trends. The programme evidence freeze is provisional. [Phase F report](research/infrastructure-capacity-results.md) · [Scope and objections](research/programme-synthesis.md)
+
+## Programme III-A exclusions and commitments
+
+The timing planner knows the transit and diagnostic channels. Both paid policies are required to use one full-slot inspection. The opportunity cost is tested by masking and by permitting zero inspections. A difference of reoptimized timing effects does not identify a mediated channel. The strategic calculation assumes credible renewal from a fixed menu, and the shared audit game holds downstream prices and actions fixed. None identifies real supplier effort, field adoption or the welfare of excluded groups. [Dossier and empirical requirements](research/institutional-v3-results.md)

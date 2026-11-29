@@ -112,3 +112,7 @@ The facility and supply-chain calculation now has independently checked limits a
 ## Provisional freeze and focused extensions
 
 The bounded D/E/F milestones and programme claim inventory are checkpointed. The highest-priority internal extension is the equal-budget, locally scoped EPISTEME adequacy comparison described in the handoff. A bilingual extraction validation and comparable site/corridor evidence have separate eligibility requirements. After these decisions, re-audit the manuscript claims and choose whether a full freeze is scientifically justified. [Review decisions](research/programme-synthesis.md)
+
+## Dedicated institutional research
+
+Programme III-A completed the bounded inspection timing, liquidity and public-information comparison. Continue this research only after specifying an exact shared-budget game with a verifiable separation of strategic effort from transit. Preserve the registered negative and unresolved findings. The larger programme freeze and the thematic investigations outside institutional economics remain separate. [Research results](research/institutional-v3-results.md) · [Deviations and proofs](research/institutional-v3-mathematics.md)

@@ -268,3 +268,7 @@ Independently reproduced eight layouts and 56 rack candidates. The efficient des
 ## Programme evidence and publication status
 
 The claim register covers all twelve laboratories and four integrations. The reproducibility audit checked all 74 archived outputs and 13 explicit newer protocol freezes. The monograph has an evidence-linked outline and a completed technical synthesis section. The proposed discovery, dynamic trust and empirical methodology drafts remain research-stage candidates. The programme checkpoint is provisional while claim-specific adequacy and measurement validity remain open. Historical causal effects and real site validation remain behind their own data gates. [Provisional manifest](research/programme-checkpoint.json) · [Claim ledger](research/claim-ledger.json) · [Monograph outline](research/monograph-outline.md)
+
+## Programme III-A institutional checkpoint
+
+A 4,096-world primary comparison found +0.0854 discounted buyer units [0.0473, 0.1235] for history-dependent placement against the best fixed slot at equal paid verification. The masked timing contrast and the four-policy timing interaction delimit the information claim, and the no-inspection planner beat mandatory inspection in recovering-regime buyer payoff and welfare. The companion exact grid separates working capital, continuation incentives and two-buyer public information. All 6,400 worlds and 1,248 commitment options were independently checked. The formal programme freeze remains provisional. [Dossier](research/institutional-v3-results.md)
