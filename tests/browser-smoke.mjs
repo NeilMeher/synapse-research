@@ -760,8 +760,8 @@ try {
     console.log("503 ECHO public archive fallback passed");
     if(process.env.AXE_SCRIPT){
       const violations=[];
-      const scoped={"reflex.html":"#endogenous-liquidity","alpha-decay.html":"#strategic-adoption","civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity, #institutional-continuation",
-        "reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation","nexus.html":"#capacity-study"};
+      const scoped={"civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity, #institutional-continuation",
+        "reflex.html":"#market-dependence, #endogenous-liquidity","alpha-decay.html":"#capital-allocation, #strategic-adoption","nexus.html":"#capacity-study"};
       const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","claims.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
       for(const width of [390,1440]){
         const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
