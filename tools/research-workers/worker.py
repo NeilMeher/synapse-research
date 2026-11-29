@@ -166,6 +166,8 @@ def provider_cooldown(provider="opencode"):
 
 
 def check_provider_cooldown(provider="opencode"):
+    if any(row.get("costViolation") is True for row in provider_history(provider)):
+        raise Blocked(f"{provider} returned a charge that needs owner review")
     until=provider_cooldown(provider)
     if until>time.time():
         stamp=datetime.fromtimestamp(until,UTC).isoformat(timespec="seconds")
@@ -180,11 +182,34 @@ def model_id(provider, role):
     return ROUTES.get(provider,{}).get(role,(None,))[0]
 
 
-def select_model(task, provider, override=None):
+def model_alias(provider, selection):
+    if selection is None:
+        return None
+    for alias in (MODELS if provider=="opencode" else ROUTES[provider]):
+        if selection in (alias,model_id(provider,alias)):
+            return alias
+    raise Blocked("Model is outside this provider's allowlist")
+
+
+def model_family(provider, alias):
+    model=model_id(provider,alias)
+    return ("nvidia" if provider=="opencode" else model.split("/",1)[0]) if model else None
+
+
+def select_model(task, provider, override=None, *, ready_tasks=None):
     allowed=task.get("models",[task["worker"]])
     if override is not None:
-        return override if override in allowed and model_id(provider,override) else None
-    return next((name for name in allowed if model_id(provider,name)),None)
+        allowed=[override] if override in allowed else []
+    if ready_tasks is None:
+        return next((alias for alias in allowed if model_id(provider,alias)),None)
+    counterpart=task.get("counterpart")
+    families=set()
+    if counterpart:
+        _,other=task_state(ready_tasks[counterpart])
+        families={run.get("modelFamily") or model_family(run.get("provider","opencode"),run.get("modelRole"))
+                  for run in other["runs"] if run.get("candidateChecked") is True}
+    return next((alias for alias in allowed if model_id(provider,alias) and has_smoke(alias,provider)
+                 and model_family(provider,alias) not in families),None)
 
 
 def launch_allowed(provider, role, trial_only):
@@ -198,7 +223,8 @@ def launch_allowed(provider, role, trial_only):
     if provider=="opencode":
         return
     now=time.time()
-    starts=[r["startedEpoch"] for r in provider_history(provider) if "startedEpoch" in r]
+    starts=[r.get("finishedEpoch",r["startedEpoch"]+r.get("seconds",0))
+            for r in provider_history(provider) if "startedEpoch" in r]
     if sum(s>now-86400 for s in starts)>=(12 if provider=="openrouter" else 4):
         raise Blocked("Local provider limit reached for the rolling 24-hour period")
     if sum(s>now-60 for s in starts)>=(4 if provider=="openrouter" else 1):
@@ -231,8 +257,9 @@ def hosted(role,prompt,timeout,provider="opencode",trial_only=False):
         if isinstance(error,ProviderError):
             receipt["httpStatus"]=[error.status]
             receipt["rateLimits"]=error.limits
-            if error.status==429 or error.retry_after:
-                receipt["retryUntil"]=retry_until({"retryAfter":error.retry_after})
+            if error.status in (402,429) or error.retry_after:
+                wait=error.retry_after or ("86400" if error.status==402 else "")
+                receipt["retryUntil"]=retry_until({"retryAfter":wait})
         return None,receipt
 
 
@@ -518,8 +545,9 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
         preserved=resume and safe_target(existing,task["allowed"]).is_file()
         if not preserved:
             launch_allowed(provider,model_role,trial_only)
-            if not has_smoke(model_role,provider):
-                raise Blocked("This provider and model need a passing synthetic smoke check")
+            model_role=select_model(task,provider,override,ready_tasks=tasks)
+            if model_role is None:
+                raise Blocked("No approved model with a passing smoke and a distinct counterpart family")
     state.update(owner_fields)
     state.update({"approvalSHA256":board_digest,"approvalRevision":git("rev-parse","HEAD"),"state":"in progress"})
     state.pop("blocker",None)
@@ -547,19 +575,13 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
             else:
                 if len(state["runs"])>=task["maxRuns"]:
                     raise Blocked("Per-task run budget exhausted")
-                counterpart={"iii-c-investment-engine":"iii-c-investment-reference",
-                             "iii-c-investment-reference":"iii-c-investment-engine"}.get(task["id"])
-                if counterpart in tasks:
-                    _,other=task_state(tasks[counterpart])
-                    if any(run.get("modelRole")==model_role and run.get("candidateChecked") is True
-                           for run in other["runs"]):
-                        raise Blocked("This model family already provided the counterpart proposal")
                 started={"kind":"assistant-development","provider":provider,"model":model_id(provider,model_role),
-                         "modelRole":model_role,"stage":"started","requests":"pending","startedEpoch":time.time()}
+                         "modelRole":model_role,"modelFamily":model_family(provider,model_role),
+                         "stage":"started","requests":"pending","startedEpoch":time.time()}
                 state["runs"].append(started)
                 put(path,state)
                 response,report=hosted(model_role,prompt,task["timeoutSeconds"],provider,trial_only)
-                state["runs"][-1]={**started,"stage":"returned",**report}
+                state["runs"][-1]={**started,"stage":"returned","finishedEpoch":time.time(),**report}
                 put(path,state)
                 if response is None:
                     raise Blocked(report["failure"])
@@ -607,12 +629,12 @@ def is_runnable(task,tasks,provider="opencode",trial_only=False,override=None):
         return False
     if task["worker"]=="local":
         return override is None
-    role=select_model(task,provider,override)
+    role=select_model(task,provider,override,ready_tasks=tasks)
     try:
         launch_allowed(provider,role,trial_only)
     except Blocked:
         return False
-    return has_smoke(role,provider)
+    return True
 
 
 def main():
@@ -620,18 +642,22 @@ def main():
     parser.add_argument("action",choices=("list","show","validate","smoke","next","queue","run","resume","verify","review","accept-pilot"))
     parser.add_argument("name",nargs="?")
     parser.add_argument("--provider",choices=("opencode","openrouter","nvidia"),default="opencode")
-    parser.add_argument("--model-role",choices=("ultra","super","lightning"))
+    parser.add_argument("--model","--model-role",dest="model",help="allowlisted alias or exact API model ID")
     parser.add_argument("--nvidia-trial-only",action="store_true")
     args=parser.parse_args()
     provider=args.provider
-    if args.nvidia_trial_only and (provider!="nvidia" or args.action not in ("smoke","run","resume")):
-        raise Blocked("Trial-only confirmation is for explicit NVIDIA smoke, run or resume")
-    if args.model_role and args.action not in ("run","resume","next","queue"):
+    if args.nvidia_trial_only and (provider!="nvidia" or args.action not in ("smoke","run","resume","next","queue")):
+        raise Blocked("Trial-only confirmation applies to an explicit NVIDIA command")
+    if args.model and args.action not in ("run","resume","next","queue"):
         raise Blocked("Use a model override only for task execution or selection")
+    override=model_alias(provider,args.model)
     rows=read(BOARD)["tasks"]
     tasks={row["id"]:row for row in rows}
     if len(rows)!=len(tasks) or any(dep not in tasks for t in rows for dep in t["depends"]):
         raise Blocked("Duplicate task ID or unknown dependency")
+    if any(tasks.get(row["counterpart"],{}).get("counterpart")!=row["id"]
+           for row in rows if "counterpart" in row):
+        raise Blocked("Each counterpart declaration must be reciprocal")
     if any(not ID.fullmatch(task) for task in tasks):
         raise Blocked("Invalid task identifier")
     action=args.action
@@ -650,24 +676,30 @@ def main():
             rows=catalogue()
             value=[{"role":role,"id":free_record(role,rows)["id"],"inputPrice":0,"outputPrice":0} for role in MODELS]
         else:
-            value={"routes":preflight(provider,args.name),
+            value={"routes":preflight(provider,model_alias(provider,args.name)),
                    "credentialConfigured":bool(os.environ.get(KEY[provider],"").strip())}
     elif action=="smoke":
+        role=model_alias(provider,args.name)
+        if role is None:
+            raise Blocked("Supply a model alias or exact API ID")
         with exclusive():
-            launch_allowed(provider,args.name,args.nvidia_trial_only)
-            path=smoke_path(provider,args.name)
+            launch_allowed(provider,role,args.nvidia_trial_only)
+            path=smoke_path(provider,role)
             history=read(path) if path.exists() else []
+            if has_smoke(role,provider):
+                raise Blocked("This model already has a passing smoke receipt in this checkout")
             if len(history)>=2:
                 raise Blocked("This smoke has used its two-launch budget")
-            started={"kind":"assistant-development","provider":provider,"model":model_id(provider,args.name),
+            started={"kind":"assistant-development","provider":provider,"model":model_id(provider,role),
+                     "modelRole":role,"modelFamily":model_family(provider,role),
                      "startedEpoch":time.time(),"requests":"pending","stage":"started"}
             history.append(started)
             put(path,history)
             try:
-                response,report=hosted(args.name,SYNTHETIC_SMOKE,75,provider,args.nvidia_trial_only)
+                response,report=hosted(role,SYNTHETIC_SMOKE,75,provider,args.nvidia_trial_only)
             except Blocked as issue:
                 response,report=None,{"requests":0,"failure":str(issue)}
-            value={**started,"stage":"returned",**report}
+            value={**started,"stage":"returned","finishedEpoch":time.time(),**report}
             try:
                 parsed=json.loads(response)
                 value["passed"]=parsed=={"product":42,"code":"public-fixture"} and value["requests"]==1
@@ -683,19 +715,19 @@ def main():
         with exclusive():
             value=[]
             for t in tasks.values():
-                if len(value)>=2:
+                if len(value)>=(1 if provider=="nvidia" else 2):
                     break
-                if not is_runnable(t,tasks,provider,override=args.model_role):
+                if not is_runnable(t,tasks,provider,args.nvidia_trial_only,override):
                     continue
-                result=execute(t,tasks,provider=provider,override=args.model_role)
-                value.append({"id":t["id"],"state":result["state"]})
+                result=execute(t,tasks,provider=provider,trial_only=args.nvidia_trial_only,override=override)
+                value.append({"id":t["id"],"state":result["state"],"runs":result["runs"]})
                 if result["state"]=="blocked":
                     print(json.dumps(value,indent=2))
                     return 1
     else:
         task=tasks.get(args.name) if args.name else None
         if action=="next":
-            task=next((t for t in tasks.values() if is_runnable(t,tasks,provider,override=args.model_role)),None)
+            task=next((t for t in tasks.values() if is_runnable(t,tasks,provider,args.nvidia_trial_only,override)),None)
         if task is None:
             raise Blocked("No matching approved task")
         if action=="show":
@@ -722,7 +754,7 @@ def main():
         else:
             with exclusive():
                 value=execute(task,tasks,resume=action=="resume",provider=provider,
-                              trial_only=args.nvidia_trial_only,override=args.model_role)
+                              trial_only=args.nvidia_trial_only,override=override)
     print(json.dumps(value,indent=2))
     if isinstance(value,dict) and (value.get("state")=="blocked" or value.get("passed") is False):
         return 1

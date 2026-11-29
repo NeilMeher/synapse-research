@@ -21,7 +21,7 @@ An approved task package is versioned in [the queue](../../research/task-board/q
 
 The local runner writes only an accepted, previously absent candidate into an isolated worktree starting from the pinned scientific revision. It rejects unrelated changes and does not publish anything. The worker leaves the scientific state at awaiting review. Resume preserves the prior candidate and its checksum. Hosted attempts and safe local receipts live under `.worker-local/reports`, which Git ignores. Historical archives and production are outside the worker's output boundary. [Constitution](../../RESEARCH_CONSTITUTION.md)
 
-Kimi remains disabled. NVIDIA describes K3.1 Pro as playground-only and the K3 free endpoint as deprecated. OpenCode lists paid Kimi variants. [K3.1 Pro build page](https://build.nvidia.com/moonshotai/kimi-k3_1-pro/build) · [K3 build page](https://build.nvidia.com/moonshotai/kimi-k3/build)
+Kimi K3.1 Pro is eligible for a direct NVIDIA trial smoke after reevaluation of the current Build instructions. The retired K3 endpoint and paid Kimi routes remain excluded. [Current route review](../../research/worker-reports/nvidia-worker-pool.md)
 
 ## OpenRouter free account
 
@@ -46,13 +46,28 @@ Each OpenRouter request checks live prices, exact model and endpoint, and remain
 Use a trial-only NVIDIA Build account with remaining free trial allowance, no commercial subscription or linked billing, and current trial terms accepted. With allowance and no billing confirmed, create a key, use a masked PowerShell 7 prompt, and confirm those conditions per command. [NVIDIA Build](https://build.nvidia.com/) · [NVIDIA trial terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)
 
 ```powershell
-$env:NVIDIA_API_KEY = Read-Host 'NVIDIA Build trial API key' -MaskInput
-python -B tools/research-workers/worker.py smoke lightning --provider nvidia --nvidia-trial-only
-Remove-Item Env:NVIDIA_API_KEY
+if (-not $env:NVIDIA_API_KEY) {
+    $env:NVIDIA_API_KEY = Read-Host 'NVIDIA Build trial API key' -MaskInput
+}
+$worker = 'tools/research-workers/worker.py'
+$trial = @('--provider', 'nvidia', '--nvidia-trial-only')
+python -B $worker smoke kimi @trial
 ```
 
-Use `smoke super` with the same provider and trial flags for the other direct route. The direct runner checks the free prototype page and authenticated model visibility before dispatch. The account holder verifies the remaining free entitlement. The local ceiling is one launch per minute and four per 24 hours. If Lightning passes there first, use `run iii-c-units-pilot --provider nvidia --nvidia-trial-only` for the approved pilot. Successful receipts record reported cost when the service returns it. An absent field stays null.
+Wait at least 61 seconds after each completed launch before starting another NVIDIA command that can send inference. Run `python -B $worker smoke glm @trial` to qualify the second family. Use `mistral` or `minimax` as alternatives if a priority model fails its content or model check. HTTP 402 or 429 applies to all NVIDIA models. Follow the recorded cooldown and remaining trial allowance. The local limit remains one per rolling minute and four per rolling 24 hours, shared by all NVIDIA models. A passing smoke does not need repeating. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
 
 ## Scientific handoff
 
-After inspecting the successful pilot's receipt and candidate, the operator can record acceptance with `python -B tools/research-workers/worker.py accept-pilot iii-c-units-pilot`. The command rechecks the exact output and candidate digest. The two investment tasks then need their own live smokes. Use `run iii-c-investment-engine --provider openrouter` for Ultra and `run iii-c-investment-reference --provider openrouter` for Super. The engine can also use Super with `--model-role super`. A matching model family on two providers does not count as an independent source, and the runner blocks reuse of that family for the counterpart. Proposals require source review and independent numerical verification before integration.
+The III-C units pilot is approved in this checkout. After two distinct families pass live smoke tests, run the queue from the authenticated PowerShell session when allowance is available.
+
+```powershell
+python -B $worker queue @trial
+# Run again when the next request is eligible.
+python -B $worker queue @trial
+python -B $worker review iii-c-investment-engine
+python -B $worker review iii-c-investment-reference
+```
+
+Each NVIDIA queue invocation selects at most one task from the committed board. An empty result means no approved task can launch at that moment. To select an explicit model, append `--model kimi` to `run iii-c-investment-engine @trial`, or `--model glm` to `run iii-c-investment-reference @trial`. Aliases and exact API IDs both work. Namespaces are the conservative family comparison for this registered pool. All Nemotron aliases count as one family across providers. Failed task attempts are preserved and another task attempt requires explicit resume. The queue leaves successful candidates awaiting scientific review.
+
+Review source in each assigned worktree. After trusted source review, collect the implementation and reference outputs for the checker’s `fixtures` inputs as two local JSON maps. For each fixture name record either `{"result": ...}` or `{"error": "ValueError"}`. Then run `python -B research/specifications/iii-c-investment-acceptance.py verify implementation.json reference.json`. This validates the recorded values and errors without executing either proposal. Clear the session key when finished with `Remove-Item Env:NVIDIA_API_KEY`.

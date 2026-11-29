@@ -95,6 +95,54 @@ class WorkerChecks(unittest.TestCase):
             with self.assertRaisesRegex(worker.Blocked,"free-tier"):
                 provider_routes.account("openrouter","fixture",False)
 
+    def test_nvidia_build_slug_and_documentation_gate(self):
+        model = worker.model_id("nvidia","kimi")
+        page = f"Start building with a free API endpoint {model} {provider_routes.BASE['nvidia']}"
+        with patch.object(provider_routes,"request",return_value=(page,200,{})) as request:
+            self.assertTrue(provider_routes.nvidia_route(model)["publicFreePrototype"])
+            url = "https://build.nvidia.com/moonshotai/kimi-k3_1-pro/build"
+            request.assert_called_once_with(url,as_text=True)
+            for marker in ("PLAYGROUND USE ONLY","stg/"+model):
+                request.return_value=(page+" "+marker,200,{})
+                with self.assertRaises(worker.Blocked):
+                    provider_routes.nvidia_route(model)
+        self.assertEqual(worker.model_alias("nvidia",model),"kimi")
+        with self.assertRaises(worker.Blocked):
+            worker.model_alias("nvidia","stg/nvidia/nemotron-3.5-bolt-e4b")
+
+    def test_nvidia_limits_are_shared_and_count_inflight_duration(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)), patch.object(
+            os,"environ",{"NVIDIA_API_KEY":"fixture"}
+        ):
+            now = time.time()
+            path = worker.smoke_path("nvidia","kimi")
+            receipt = {"provider":"nvidia","startedEpoch":now-80,"finishedEpoch":now-20}
+            worker.put(path,[receipt])
+            with self.assertRaisesRegex(worker.Blocked,"rolling minute"):
+                worker.launch_allowed("nvidia","glm",True)
+            receipt["finishedEpoch"]=now-61
+            worker.put(path,[receipt])
+            worker.launch_allowed("nvidia","glm",True)
+            worker.put(path,[receipt]*4)
+            with self.assertRaisesRegex(worker.Blocked,"rolling 24-hour"):
+                worker.launch_allowed("nvidia","mistral",True)
+
+    def test_model_selection_uses_smoke_and_cross_provider_family(self):
+        engine={"id":"engine","worker":"ultra","models":["ultra","mistral","glm"],"counterpart":"reference"}
+        reference={"id":"reference","worker":"super","state":"ready for worker"}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)):
+            worker.put(Path(tmp)/"reports/reference.json",{"runs":[{
+                "provider":"openrouter","modelRole":"super","candidateChecked":True
+            }]})
+            tasks={"engine":engine,"reference":reference}
+            for alias in ("ultra","glm"):
+                worker.put(worker.smoke_path("nvidia",alias),[{
+                    "provider":"nvidia","model":worker.model_id("nvidia",alias),"requests":1,"passed":True
+                }])
+            self.assertEqual(worker.select_model(engine,"nvidia",ready_tasks=tasks),"glm")
+            self.assertIsNone(worker.select_model(engine,"nvidia","ultra",ready_tasks=tasks))
+            self.assertIsNone(worker.select_model(engine,"nvidia","mistral",ready_tasks=tasks))
+
     def test_proposals_are_syntax_checked_without_execution(self):
         source="raise RuntimeError('would run at import')\n\ndef solve(data):\n    return {}\n"
         self.assertEqual(worker.proposal(source),source)

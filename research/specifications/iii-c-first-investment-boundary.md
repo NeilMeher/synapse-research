@@ -18,3 +18,9 @@ The [worker contract](iii-c-investment-worker-contract.md) freezes the input and
 - Reordering states can reorder the contingent map but leaves values and optimal lists unchanged. Reject invalid Boolean values, duplicate IDs, unexpected fields and nonnormalized probabilities.
 
 The separate worker prompt excludes these expected outputs. Keep the speculative extension to real grid, cost and sourcing ledgers under a later protocol.
+
+## Exact verification-fee boundary
+
+Let G be the probability-weighted sum of positive buy payoffs and L the probability-weighted magnitude of negative buy payoffs. Buying blind has value G − L. Perfect verification before its fee has value G, because the decision maker buys only in profitable states. The best value without verification is max(0, G − L). Their difference is min(G, L). Verification is strictly preferred below that fee, ties the best unverified action at the fee, and is inferior above the fee. If both profitable and loss-making states have positive probability, there is a strictly positive interval of fees for which verification is worth buying. Otherwise the threshold is zero.
+
+The [deterministic acceptance checker](iii-c-investment-acceptance.py) enumerates contingent policies for eight exact cases, checks this identity and registers nine malformed inputs. It compares recorded result JSON against the exact answers without loading proposal code. These inputs and expected results are outside the worker prompts. A passing source proposal still requires isolated review and agreement across the two implementations.

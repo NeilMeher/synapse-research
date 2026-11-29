@@ -14,9 +14,20 @@ ROUTES = {
         "lightning":("nvidia/nemotron-3.5-lightning:free","nvidia/nvfp4"),
     },
     "nvidia":{
+        "kimi":("moonshotai/kimi-k3.1-pro","nvidia"),
+        "mistral":("mistralai/mistral-large-4-1t-a52b","nvidia"),
+        "glm":("z-ai/glm-5.3-flash","nvidia"),
+        "minimax":("minimaxai/minimax-m3.1-flash","nvidia"),
+        "step":("stepfun-ai/step-5-preview","nvidia"),
+        "ultra":("nvidia/nemotron-3-ultra-550b-a55b","nvidia"),
         "super":("nvidia/nemotron-3.5-super-vl-120b-a12b","nvidia"),
         "lightning":("nvidia/nemotron-3.5-lightning-30b-a3b","nvidia"),
+        "laguna":("poolside/laguna-xs-2.1","nvidia"),
     },
+}
+NVIDIA_BUILD_SLUG = {
+    "moonshotai/kimi-k3.1-pro": "moonshotai/kimi-k3_1-pro",
+    "z-ai/glm-5.3-flash": "z-ai/glm-5-3-flash",
 }
 
 
@@ -92,12 +103,16 @@ def openrouter_route(model, tag, prices):
 
 
 def nvidia_route(model):
-    page,_,_=request("https://build.nvidia.com/"+model+"/build",as_text=True)
+    slug=NVIDIA_BUILD_SLUG.get(model,model)
+    url=f"https://build.nvidia.com/{slug}/build"
+    page,_,_=request(url,as_text=True)
+    denied=("api access for this model is not available","playground use only",
+            "no api key will authorize","stg/"+model)
     if ("Start building with a free API endpoint" not in page or model not in page
-        or BASE["nvidia"] not in page or "API access for this model is not available" in page):
-        raise Blocked("NVIDIA no longer advertises this free programmatic prototype")
+        or BASE["nvidia"] not in page or any(marker in page.lower() for marker in denied)):
+        raise Blocked("NVIDIA Build does not verify this model for the public free prototype")
     return {"provider":"nvidia","model":model,"upstream":"Nvidia","publicFreePrototype":True,
-            "accountEligibility":"requires an eligible trial-only Build key"}
+            "buildURL":url,"accountEligibility":"requires an eligible trial-only Build key"}
 
 
 def preflight(provider, role=None):
@@ -148,6 +163,8 @@ def completion(provider, route, key, prompt, timeout):
     receipt["tokens"]={k:usage[k] for k in ("prompt_tokens","completion_tokens","total_tokens")
                        if type(usage.get(k)) is int}
     receipt["reportedCost"]=usage.get("cost") if type(usage.get("cost")) in (int,float) else None
+    if usage.get("cost") is not None and not zero(usage["cost"]):
+        return None,{**receipt,"failure":"Provider reported a nonzero or unverified charge","costViolation":True}
     if provider=="openrouter" and (
         result.get("provider")!="Nvidia" or not zero(receipt["reportedCost"]) or usage.get("is_byok") is True
     ):

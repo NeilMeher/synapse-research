@@ -55,7 +55,7 @@
       "id": "iii-c-investment-engine",
       "state": "ready for worker",
       "class": "B",
-      "worker": "ultra",
+      "worker": "kimi",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
       "depends": [
         "iii-c-investment-contract",
@@ -70,7 +70,12 @@
       "timeoutSeconds": 75,
       "handoff": "Await source review, exact boundary cases and independent comparison before execution or integration.",
       "assignment": "implementation",
+      "counterpart": "iii-c-investment-reference",
       "models": [
+        "kimi",
+        "mistral",
+        "glm",
+        "minimax",
         "ultra",
         "super"
       ],
@@ -80,7 +85,7 @@
       "id": "iii-c-investment-reference",
       "state": "ready for worker",
       "class": "B",
-      "worker": "super",
+      "worker": "glm",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
       "depends": [
         "iii-c-investment-contract",
@@ -95,7 +100,13 @@
       "timeoutSeconds": 75,
       "handoff": "Await source review, exact boundary cases and independent comparison before execution or integration.",
       "assignment": "independent-reference",
+      "counterpart": "iii-c-investment-engine",
       "models": [
+        "glm",
+        "minimax",
+        "mistral",
+        "kimi",
+        "laguna",
         "super"
       ],
       "prompt": "Independently implement the specification below by explicitly enumerating complete contingent policies. Select all tied optimal actions. Write only raw Python source."
