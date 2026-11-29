@@ -1,0 +1,15 @@
+{
+  "id": "iii-c-import-accounts-001",
+  "inheritedRevision": "164c9c3c9bdc81421700bff98d30e1daa28373ee",
+  "coefficientBump": "1/10",
+  "intermediateImports": {
+    "closed": [
+      "0",
+      "0"
+    ],
+    "imported": [
+      "1/10",
+      "1/5"
+    ]
+  }
+}
