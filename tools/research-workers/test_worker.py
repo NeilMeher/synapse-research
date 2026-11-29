@@ -212,19 +212,28 @@ class WorkerChecks(unittest.TestCase):
     def test_nvidia_limits_are_shared_and_count_inflight_duration(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)), patch.object(
             os,"environ",{"NVIDIA_API_KEY":"fixture"}
-        ):
-            now = time.time()
+        ), patch.object(worker.time,"time",return_value=100_000):
             path = worker.smoke_path("nvidia","kimi")
-            receipt = {"provider":"nvidia","startedEpoch":now-80,"finishedEpoch":now-20}
-            worker.put(path,[receipt])
+            recent = {"provider":"nvidia","startedEpoch":99_920,"finishedEpoch":99_980,"requests":1}
+            earlier = {**recent,"startedEpoch":13_500,"finishedEpoch":13_601}
+            worker.put(path,[recent]*4 + [earlier]*25)
+            worker.launch_allowed("nvidia","glm",True)
+            worker.put(path,[recent]*5)
             with self.assertRaisesRegex(worker.Blocked,"rolling minute"):
                 worker.launch_allowed("nvidia","glm",True)
-            receipt["finishedEpoch"]=now-61
-            worker.put(path,[receipt])
+            worker.put(path,[{**recent,"finishedEpoch":99_940}]*5)
             worker.launch_allowed("nvidia","glm",True)
-            worker.put(path,[receipt]*4)
+            worker.put(path,[earlier]*30)
             with self.assertRaisesRegex(worker.Blocked,"rolling 24-hour"):
                 worker.launch_allowed("nvidia","mistral",True)
+            worker.put(path,[earlier]*29 + [{**earlier,"finishedEpoch":13_600}])
+            worker.launch_allowed("nvidia","mistral",True)
+
+    def test_worker_lock_rejects_a_second_worker(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)):
+            with worker.exclusive(), self.assertRaisesRegex(worker.Blocked,"Another local worker"):
+                with worker.exclusive():
+                    self.fail("Concurrent worker acquired the lock")
 
     def test_nvidia_budget_skips_only_confirmed_zero_request_preflights(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)), patch.object(
@@ -234,13 +243,14 @@ class WorkerChecks(unittest.TestCase):
             earlier = {"provider":"nvidia","startedEpoch":99_000,"finishedEpoch":99_050,"requests":1}
             preflight = {**earlier,"startedEpoch":99_990,"finishedEpoch":99_999,"requests":0}
             failures = [{**preflight,"stage":stage} for stage in ("catalogue","account")]
-            worker.put(path,[earlier]*3 + failures)
+            worker.put(path,[earlier]*29 + failures)
             worker.launch_allowed("nvidia","mistral",True)
 
             for unresolved in ({**preflight,"requests":"pending","stage":"started"},
                                {**preflight,"requests":False,"stage":"account"},
                                {**preflight,"stage":"completion"}):
-                worker.put(path,failures + [unresolved])
+                recent = {**earlier,"finishedEpoch":99_995}
+                worker.put(path,[recent]*4 + failures + [unresolved])
                 with self.assertRaisesRegex(worker.Blocked,"rolling minute"):
                     worker.launch_allowed("nvidia","mistral",True)
 

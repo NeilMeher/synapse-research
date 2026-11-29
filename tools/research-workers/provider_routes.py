@@ -242,7 +242,9 @@ def payload(provider, model, tag, prompt, output_limit, *, task_kind="smoke"):
         effort,ceiling=profile
         if type(output_limit) is not int or not 1<=output_limit<=ceiling:
             raise Blocked("Mistral output limit exceeds the approved task profile")
-        body["reasoning_effort"]=effort
+        body["messages"][0]["content"]=[{"type":"text","text":prompt}]
+        if effort!="none":
+            body["reasoning_effort"]=effort
     if provider=="openrouter":
         body["provider"]={"only":[tag],"order":[tag],"allow_fallbacks":False,
                          "max_price":{"prompt":0,"completion":0,"request":0,"image":0}}
@@ -264,7 +266,10 @@ def completion(provider, route, key, prompt, timeout, output_limit, *, task_kind
     stream_diagnostics={}
     if body["stream"]:
         from kimi_stream import request_kimi
-        result,status,limits,stream_diagnostics=request_kimi(body,timeout)
+        if task_kind=="kimi-retest":
+            result,status,limits,stream_diagnostics=request_kimi(body,timeout,header_limit=timeout)
+        else:
+            result,status,limits,stream_diagnostics=request_kimi(body,timeout)
     else:
         result,status,limits=request(BASE[provider]+"/chat/completions",key=key,payload=body,timeout=timeout)
     receipt={"httpStatus":[status],"rateLimits":limits,"reportedCost":None,**stream_diagnostics,

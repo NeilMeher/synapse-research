@@ -185,6 +185,27 @@ class KimiStreamChecks(unittest.TestCase):
             hosted.assert_not_called()
             self.assertEqual(worker.read(log), previous)
 
+    def test_explicit_kimi_retest_appends_once_and_preserves_prior_attempts(self):
+        argv = ["worker.py", "smoke", "kimi", "--provider", "nvidia", "--nvidia-trial-only",
+                "--kimi-streaming-retest"]
+        previous = [{"requests":1,"passed":False},
+                    {"requests":1,"passed":False,"timeoutCategory":"response-header-timeout"}]
+        with (TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)),
+              patch.object(worker,"launch_allowed"), patch.object(worker,"hosted",return_value=(
+                  None,{"requests":1,"failure":"test header timeout"})) as hosted,
+              patch.object(sys,"argv",argv), redirect_stdout(io.StringIO())):
+            log=worker.smoke_path("nvidia","kimi")
+            worker.put(log,previous)
+            self.assertEqual(worker.main(),1)
+            self.assertEqual(worker.read(log)[:2],previous)
+            self.assertTrue(worker.read(log)[2]["authorizedKimiStreamingRetest"])
+            self.assertEqual(hosted.call_args.args[2],85)
+            self.assertEqual(hosted.call_args.kwargs["task_kind"],"kimi-retest")
+            self.assertEqual(worker.read(log)[2]["headerTimeoutSeconds"],85)
+            with self.assertRaisesRegex(worker.Blocked,"single Kimi retest"):
+                worker.main()
+            hosted.assert_called_once()
+
     def test_http_rate_limit_is_preserved_across_process(self):
         with patch.object(kimi_stream, "_receive_stream", fake_http_error):
             with self.assertRaises(provider_routes.ProviderError) as error:

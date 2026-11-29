@@ -261,6 +261,31 @@
       "handoff": "Verify the isolated proposal against the independently derived two-buyer equilibrium and exact cash closure.",
       "localEvidence": "research/iii-b2-strategic-dossier.md",
       "completionMethod": "verified hosted implementation"
+    },
+    {
+      "id": "iii-b2-cap-cash",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "kimi",
+      "revision": "e6d62db04f4a5d8ad16e02c7ecb446b75644a062",
+      "depends": [],
+      "purpose": "Independently implement a bounded synthetic symmetric hard-collateral cash reconciliation.",
+      "specification": "research/iii-b2-hard-collateral/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-cap-cash.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 75,
+      "outputTokens": 2048,
+      "models": [
+        "kimi",
+        "mistral",
+        "minimax",
+        "super"
+      ],
+      "assignment": "implementation",
+      "prompt": "Implement the approved pure synthetic exact interface. Return raw Python source only, no fences.",
+      "handoff": "Keep direct NVIDIA trial output in the internal isolated worktree. Independently check the cash accounts before any acceptance."
     }
   ]
 }

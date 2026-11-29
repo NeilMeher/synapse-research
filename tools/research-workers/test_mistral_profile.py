@@ -28,8 +28,11 @@ class MistralProfileChecks(unittest.TestCase):
         for task_kind, reason, cap in (("smoke","none",1024),("units","none",2048),("proposal","high",4096)):
             self.assertEqual(worker.output_budget("nvidia",task_kind,"mistral"),cap)
             body = provider_routes.payload("nvidia",MODEL,None,worker.SYNTHETIC_SMOKE,cap,task_kind=task_kind)
-            self.assertEqual(body,{"model":MODEL,"messages":[{"role":"user","content":worker.SYNTHETIC_SMOKE}],
-                                   "stream":False,"max_tokens":cap,"reasoning_effort":reason})
+            expected={"model":MODEL,"messages":[{"role":"user","content":[
+                {"type":"text","text":worker.SYNTHETIC_SMOKE}]}],"stream":False,"max_tokens":cap}
+            if reason!="none":
+                expected["reasoning_effort"]=reason
+            self.assertEqual(body,expected)
             with self.assertRaisesRegex(provider_routes.Blocked,"approved task profile"):
                 provider_routes.payload("nvidia",MODEL,None,"synthetic",cap+1,task_kind=task_kind)
 

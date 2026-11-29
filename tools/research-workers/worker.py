@@ -40,6 +40,8 @@ SYNTHETIC_SMOKE = (
     '{"width":7,"height":6,"code":"public-fixture"}'
 )
 TOKEN_BUDGET = {"smoke":1024,"units":4096,"proposal":8192}
+ROLLING_LIMITS = {"openrouter": (12,4), "nvidia": (30,5)}  # (24-hour, minute), local checkout limits.
+KIMI_RETEST_TIMEOUT = 85
 BASELINE = (
     ("node", "research/infrastructure-capacity/run.mjs", "verify"),
     ("python", "-B", "research/infrastructure-capacity/reference.py"),
@@ -237,9 +239,10 @@ def launch_allowed(provider, role, trial_only):
             and type(requests) is int and requests==0):
             continue
         starts.append(receipt.get("finishedEpoch",receipt["startedEpoch"]+receipt.get("seconds",0)))
-    if sum(s>now-86400 for s in starts)>=(12 if provider=="openrouter" else 4):
+    daily_limit, minute_limit = ROLLING_LIMITS[provider]
+    if sum(s>now-86400 for s in starts)>=daily_limit:
         raise Blocked("Local provider limit reached for the rolling 24-hour period")
-    if sum(s>now-60 for s in starts)>=(4 if provider=="openrouter" else 1):
+    if sum(s>now-60 for s in starts)>=minute_limit:
         raise Blocked("Local provider limit reached for the rolling minute")
 
 
@@ -259,7 +262,8 @@ def request_profile(provider, role, prompt, output_limit, timeout, *, task_kind=
     if options:
         from kimi_stream import HEADER_LIMIT, OVERALL_MARGIN, READ_TIMEOUT
         transport={"responseMode":"sse","connectTimeoutSeconds":min(10,timeout),
-                   "headerTimeoutSeconds":min(HEADER_LIMIT,timeout),"readTimeoutSeconds":READ_TIMEOUT,
+                   "headerTimeoutSeconds":timeout if task_kind=="kimi-retest" else min(HEADER_LIMIT,timeout),
+                   "readTimeoutSeconds":READ_TIMEOUT,
                    "overallTimeoutSeconds":timeout+OVERALL_MARGIN}
         fields.extend((options,transport))
     super_options=super_proposal_options(provider,model,task_kind)
@@ -268,7 +272,8 @@ def request_profile(provider, role, prompt, output_limit, timeout, *, task_kind=
         transport["reasoningEnabled"]=False
     mistral=mistral_profile(provider,model,task_kind)
     if mistral:
-        transport={"responseMode":"json","reasoningEffort":mistral[0],"connectTimeoutSeconds":min(10,timeout),
+        transport={"responseMode":"json","messageFormat":"text-parts","reasoningEffort":mistral[0],
+                   "connectTimeoutSeconds":min(10,timeout),
                    "headerTimeoutSeconds":timeout,"readTimeoutSeconds":timeout}
         fields.append(transport)
     return {"requestProfileSHA256":digest(json.dumps(fields).encode("utf-8")),
@@ -577,6 +582,7 @@ def candidate_contract(task):
         "iii-c-evsi-kernel":"research/iii-c-information/worker-contract.md",
         "iii-c-temporal-cuts":"research/iii-c-temporal/worker-contract.md",
         "iii-b2-symmetric-call":"research/iii-b2-strategic-call/worker-contract.md",
+        "iii-b2-cap-cash":"research/iii-b2-hard-collateral/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path
@@ -754,8 +760,15 @@ def main():
     parser.add_argument("--provider",choices=("opencode","openrouter","nvidia"),default="opencode")
     parser.add_argument("--model","--model-role",dest="model",help="allowlisted alias or exact API model ID")
     parser.add_argument("--nvidia-trial-only",action="store_true")
+    parser.add_argument("--kimi-streaming-retest",action="store_true",
+                        help="Use the one approved additional NVIDIA Kimi streaming smoke")
     args=parser.parse_args()
     provider=args.provider
+    if args.kimi_streaming_retest and not (
+        provider=="nvidia" and args.action=="smoke" and args.nvidia_trial_only
+        and model_alias(provider,args.name)=="kimi"
+    ):
+        raise Blocked("The streaming retest applies only to the NVIDIA trial Kimi smoke")
     if args.nvidia_trial_only and (provider!="nvidia" or args.action not in ("smoke","run","resume","next","queue")):
         raise Blocked("Trial-only confirmation applies to an explicit NVIDIA command")
     if args.model and args.action not in ("run","resume","next","queue"):
@@ -799,19 +812,28 @@ def main():
             history=read(path) if path.exists() else []
             if has_smoke(role,provider):
                 raise Blocked("This model already has a passing smoke receipt in this checkout")
-            if len(history)>=2:
+            if args.kimi_streaming_retest:
+                if (len(history)!=2 or any(run.get("requests")!=1 or run.get("passed") is not False
+                                           for run in history)
+                    or history[-1].get("timeoutCategory")!="response-header-timeout"):
+                    raise Blocked("The single Kimi retest requires the two recorded failed smokes")
+            elif len(history)>=2:
                 raise Blocked("This smoke has used its two-launch budget")
-            deadline=60
+            deadline=KIMI_RETEST_TIMEOUT if args.kimi_streaming_retest else 60
             output_limit=output_budget(provider,"smoke",role)
-            profile=request_profile(provider,role,SYNTHETIC_SMOKE,output_limit,deadline)
+            task_kind="kimi-retest" if args.kimi_streaming_retest else "smoke"
+            profile=request_profile(provider,role,SYNTHETIC_SMOKE,output_limit,deadline,task_kind=task_kind)
             check_retry(history,provider,model_id(provider,role),profile)
             started={"kind":"assistant-development","provider":provider,"model":model_id(provider,role),
                      "modelRole":role,"modelFamily":model_family(provider,role),**profile,
                      "startedEpoch":time.time(),"requests":"pending","stage":"started"}
+            if args.kimi_streaming_retest:
+                started["authorizedKimiStreamingRetest"]=True
             history.append(started)
             put(path,history)
             try:
-                response,report=hosted(role,SYNTHETIC_SMOKE,deadline,provider,args.nvidia_trial_only,output_limit)
+                response,report=hosted(role,SYNTHETIC_SMOKE,deadline,provider,args.nvidia_trial_only,output_limit,
+                                       task_kind=task_kind)
             except Blocked as issue:
                 response,report=None,{"requests":0,"failure":str(issue)}
             value={**started,"stage":"returned","finishedEpoch":time.time(),**report}

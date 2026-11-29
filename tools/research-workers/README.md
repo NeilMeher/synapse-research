@@ -50,7 +50,7 @@ $trial = @('--provider', 'nvidia', '--nvidia-trial-only')
 python -B $worker list --provider nvidia
 ```
 
-Wait at least 61 seconds after a completed launch before starting another NVIDIA inference. HTTP 402 or 429 applies to all NVIDIA models. The local limit is one per rolling minute and four per rolling 24 hours, shared by all NVIDIA models. Qualify a model only for a pending task that needs it. Confirmed zero-request NVIDIA catalogue and account failures stay in the ledger without using inference slots. Dispatched and unresolved attempts use slots. Provider cooldowns apply even when a preflight sent zero inference requests. A passing smoke stays on record. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
+HTTP 402 or 429 applies to all NVIDIA models. The checkout allows up to 5 launches per rolling minute and 30 per rolling 24 hours, shared by all NVIDIA models, with one concurrent worker enforced by the existing lock. These are local ceilings. Use only confirmed trial credit and observe any lower provider or model limit. Qualify a model only for a pending task that needs it. Confirmed zero-request NVIDIA catalogue and account failures stay in the ledger without using inference slots. Dispatched and unresolved attempts use slots. Provider cooldowns apply even when a preflight sent zero inference requests. A passing smoke stays on record. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
 
 ## Scientific handoff
 
@@ -71,7 +71,7 @@ The Super VL capacity kernel is complete and prospectively verified. Run `python
 
 ## Kimi streaming profile
 
-The Kimi route supports the documented NVIDIA SSE format with low reasoning effort, seed 0 and the existing text-only smoke cap. It requires a complete terminal event and the exact smoke JSON. Its receipt exposes timeout phases and usage counters, while reasoning text is discarded. The shared NVIDIA quota and the two-launch Kimi smoke cap still apply. [Profile comparison and verification](../../research/worker-reports/kimi-streaming.md)
+The Kimi route supports the documented NVIDIA SSE format with low reasoning effort, seed 0 and the existing text-only smoke cap. It requires a complete terminal event and the exact smoke JSON. Its receipt exposes timeout phases and usage counters, while reasoning text is discarded. The ordinary two-launch Kimi smoke cap applies. The owner authorized one additional streaming smoke with `--kimi-streaming-retest`, an 85-second response-header allowance, and no change to the token budget. The flag requires the two preserved failed attempts and cannot be reused after the third receipt. [Profile comparison and verification](../../research/worker-reports/kimi-streaming.md)
 
 ## Mistral JSON profile
 

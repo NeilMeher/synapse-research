@@ -191,7 +191,7 @@ def _receive_stream(pipe, body, header_timeout):
         pipe.send(("failure", "invalid-stream-json"))
 
 
-def request_kimi(body, timeout):
+def request_kimi(body, timeout, *, header_limit=HEADER_LIMIT):
     """Bound the entire SSE POST, including a stalled connection or trickling stream."""
     deadline = time.monotonic() + timeout + OVERALL_MARGIN
     context = get_context("spawn")
@@ -199,7 +199,7 @@ def request_kimi(body, timeout):
     reader, writer = context.Pipe(duplex=False)
     with reader, writer:
         process = context.Process(target=_receive_stream,
-                                  args=(writer, body, min(HEADER_LIMIT, timeout)), daemon=True)
+                                  args=(writer, body, min(header_limit, timeout)), daemon=True)
         try:
             process.start()
         except OSError:
