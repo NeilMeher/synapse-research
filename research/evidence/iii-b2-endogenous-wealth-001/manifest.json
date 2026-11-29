@@ -1,0 +1,28 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "82b952bd7213d4ffae9c695881dba35aa9d17d2e",
+    "sha256": {
+      "protocol.json": "1835eb97c29ffc5a02ef33fdd4f81efa78a217e3e114dca7b24b7f4fd5860a61",
+      "protocol.md": "f0b9602dd42522c56f118210504892e4750bfba29835eb3104380a371bb9c21a",
+      "worker-contract.md": "8848f84676ceab01f0107d980d69d44506c13b6820ef7a3e60a42613e57aa2ed"
+    }
+  },
+  "id": "iii-b2-endogenous-wealth-001",
+  "inherited": {
+    "revision": "d2cf102df071ef27f1de2aa66cdfc7ec1f44fe59",
+    "sha256": {
+      "research/iii-b2-strategic-call/reference.py": "220fdf2c6fb4ab5962955b891dff74b796965dac81a04b320a2d90ff42a9d01b"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 4371655,
+      "sha256": "7c6c3fe0c7ba59873835a94ee2f78d4d9f22d58602d199b895f0a4279f40489d"
+    }
+  },
+  "sourceSha256": {
+    "market.py": "9cecf14eb55b3ed7e3f6325ba2944586b4cedd40d920f9b261339472db5822c4",
+    "run.py": "d661366ffc84dc3f6d07158cfd1af3ba6c50a231a5db4ea109a3d88c942dc3c4"
+  }
+}
