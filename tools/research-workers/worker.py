@@ -587,6 +587,7 @@ def candidate_contract(task):
         "iii-b2-rights-settlement-reference":"research/iii-b2-transferable-rights/worker-contract.md",
         "iii-b2-dealer-quote-cash":"research/iii-b2-dealer-quote/worker-contract.md",
         "iii-b2-adoption-equilibria":"research/iii-b2-technology-adoption/worker-contract.md",
+        "iii-b2-quote-posterior":"research/iii-b2-price-inference/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path

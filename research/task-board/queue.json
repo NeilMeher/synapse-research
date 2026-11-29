@@ -380,6 +380,28 @@
       "assignment": "independent-reference",
       "prompt": "Implement the approved tiny pure Python contract. Return raw source only without fences.",
       "handoff": "Keep the direct NVIDIA trial response internal. Check both experimental and malformed inputs against exact best responses."
+    },
+    {
+      "id": "iii-b2-quote-posterior",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "glm",
+      "revision": "76525873d174c34b1dd3f08e49f8c3c8463380c1",
+      "depends": [],
+      "purpose": "Independently reconstruct price-only posteriors from prefixed weighted histories.",
+      "specification": "research/iii-b2-price-inference/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-quote-posterior.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 2048,
+      "models": [
+        "glm"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Implement the tiny approved synthetic routine. Return raw Python source only, no fences.",
+      "handoff": "Use only internally. Review scope and compare to exact weighted histories and repeated quote fixtures."
     }
   ]
 }
