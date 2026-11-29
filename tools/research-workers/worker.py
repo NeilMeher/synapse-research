@@ -228,8 +228,15 @@ def launch_allowed(provider, role, trial_only):
     if provider=="opencode":
         return
     now=time.time()
-    starts=[r.get("finishedEpoch",r["startedEpoch"]+r.get("seconds",0))
-            for r in provider_history(provider) if "startedEpoch" in r]
+    starts=[]
+    for receipt in provider_history(provider):
+        if "startedEpoch" not in receipt:
+            continue
+        requests=receipt.get("requests")
+        if (provider=="nvidia" and receipt.get("stage") in ("catalogue","account")
+            and type(requests) is int and requests==0):
+            continue
+        starts.append(receipt.get("finishedEpoch",receipt["startedEpoch"]+receipt.get("seconds",0)))
     if sum(s>now-86400 for s in starts)>=(12 if provider=="openrouter" else 4):
         raise Blocked("Local provider limit reached for the rolling 24-hour period")
     if sum(s>now-60 for s in starts)>=(4 if provider=="openrouter" else 1):

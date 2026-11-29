@@ -50,7 +50,7 @@ $trial = @('--provider', 'nvidia', '--nvidia-trial-only')
 python -B $worker list --provider nvidia
 ```
 
-Wait at least 61 seconds after a completed launch before starting another NVIDIA inference. HTTP 402 or 429 applies to all NVIDIA models. The local limit is one per rolling minute and four per rolling 24 hours, shared by all NVIDIA models. Qualify a model only for a pending task that needs it. A passing smoke stays on record. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
+Wait at least 61 seconds after a completed launch before starting another NVIDIA inference. HTTP 402 or 429 applies to all NVIDIA models. The local limit is one per rolling minute and four per rolling 24 hours, shared by all NVIDIA models. Qualify a model only for a pending task that needs it. Confirmed zero-request NVIDIA catalogue and account failures stay in the ledger without using inference slots. Dispatched and unresolved attempts use slots. Provider cooldowns apply even when a preflight sent zero inference requests. A passing smoke stays on record. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
 
 ## Scientific handoff
 

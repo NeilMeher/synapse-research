@@ -318,3 +318,7 @@ Protocol `ed87fcf` and the independent verifier reconcile 48 schedules and 72 in
 ## Verified release and first III-B.2 tranche
 
 v1.11.0 is published and Pages serves the exact release commit. The separately branched III-B.2 exact call finds local multipliers 1/2, 1 and 3/2 under matched legacy exposure changes, and 1/2 in the high-exposure fixed-depth control. Independent active sets and quotient series agree, and accepted Super VL code is used for the symmetric cash subroutine. [Dossier](research/iii-b2-strategic-dossier.md) | [Master roadmap](research/master-roadmap.md)
+
+## NVIDIA credential and inference accounting
+
+On 29 November 2026 the worker inherited an NVIDIA credential. The read-only authenticated catalogue returned HTTP 200 and listed Mistral, GLM and MiniMax. Their free prototype listings passed the public route check. Catalogue visibility records no live model qualification. The rolling guards now exclude only NVIDIA catalogue or account failures whose receipt confirms zero inference requests. Dispatched and unresolved attempts remain counted and provider cooldowns still apply. All 34 worker tests passed. Four actual inference attempts filled the rolling day, so no inference ran and incremental expenditure was zero. The first local slot opens at 17:03:46 IST on 30 November, barring a cooldown or intervening use. Mistral remains the first candidate for the approved domestic ledger.

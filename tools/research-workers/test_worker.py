@@ -226,6 +226,28 @@ class WorkerChecks(unittest.TestCase):
             with self.assertRaisesRegex(worker.Blocked,"rolling 24-hour"):
                 worker.launch_allowed("nvidia","mistral",True)
 
+    def test_nvidia_budget_skips_only_confirmed_zero_request_preflights(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)), patch.object(
+            os,"environ",{"NVIDIA_API_KEY":"fixture"}
+        ), patch.object(worker.time,"time",return_value=100_000):
+            path = worker.smoke_path("nvidia","kimi")
+            earlier = {"provider":"nvidia","startedEpoch":99_000,"finishedEpoch":99_050,"requests":1}
+            preflight = {**earlier,"startedEpoch":99_990,"finishedEpoch":99_999,"requests":0}
+            failures = [{**preflight,"stage":stage} for stage in ("catalogue","account")]
+            worker.put(path,[earlier]*3 + failures)
+            worker.launch_allowed("nvidia","mistral",True)
+
+            for unresolved in ({**preflight,"requests":"pending","stage":"started"},
+                               {**preflight,"requests":False,"stage":"account"},
+                               {**preflight,"stage":"completion"}):
+                worker.put(path,failures + [unresolved])
+                with self.assertRaisesRegex(worker.Blocked,"rolling minute"):
+                    worker.launch_allowed("nvidia","mistral",True)
+
+            worker.put(path,failures + [{**preflight,"stage":"account","retryUntil":100_005}])
+            with self.assertRaisesRegex(worker.Blocked,"cooldown"):
+                worker.launch_allowed("nvidia","mistral",True)
+
     def test_model_selection_uses_smoke_and_cross_provider_family(self):
         engine={"id":"engine","worker":"ultra","models":["ultra","mistral","glm"],"counterpart":"reference"}
         reference={"id":"reference","worker":"super","state":"ready for worker"}
