@@ -1,0 +1,25 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "63e9e91fc63935bc6a35cb95ff0bb2fb2c9620cd",
+    "sha256": {
+      "protocol.json": "79104c046647844faef9ffc2537229ee0615f9f717caf896bb1a9f59ebe11540",
+      "protocol.md": "f221c151f6470d991e5d383c720e4f31695aa5743bd29fd95a0c883d9314c265",
+      "worker-contract.md": "97297bcc8252a0d983db3a2ce769c308a9ff55d8cc17e55aaceb7d00ab86b62d"
+    }
+  },
+  "id": "iii-b2-technology-adoption-001",
+  "inherited": {
+    "revision": "9c44582c11860ab07377fb3960f5789bdadc3cb5",
+    "sha256": {
+      "research/iii-b2-dealer-quote/run.py": "872fe05046ffcf75fc1aa365e023bcd8bdd845c59a028089b4c87a7a20e1b46a"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 740318,
+      "sha256": "224425ccf63ad29f3d5ae2da72925ed0ccd01a2038d6c2fa836b33f526baf72a"
+    }
+  },
+  "sourceSha256": "050ed5e46eacc7df2782c28a97af2a22720a61e8c4e17970a6201b95fe1e2bfd"
+}
