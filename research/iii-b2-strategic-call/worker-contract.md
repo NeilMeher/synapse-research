@@ -1,0 +1,3 @@
+Return only Python source defining one pure solve(data). No files, network, examples, globals with side effects or markdown. The only permitted import is fractions.Fraction.
+
+data has keys capital, edge, risk, eta. Each value is a positive rational string. Return {"lots": string, "concession": string, "dealerCash": string} with reduced fractions or integers as strings. For two identical unconstrained buyers, beta=eta/capital, each buyer orders q=edge/(risk+3*beta), total=2*q, concession=beta*total, and dealer cash=beta*total*total/2. Exact rational computation and no input mutation. Reject a missing or extra key or nonpositive value with ValueError. Output plain source only.
