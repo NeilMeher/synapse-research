@@ -41,43 +41,68 @@
     },
     {
       "id": "iii-c-investment-contract",
-      "state": "needs scientific specification",
+      "state": "approved",
       "class": "A",
       "worker": "codex",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
       "depends": [
         "iii-c-baseline-replay"
       ],
-      "purpose": "Approve the typed finite action and capacity contract and separate sourcing bounds.",
-      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+      "purpose": "Approve the finite one-rack action and payoff contract in synthetic date-zero units.",
+      "specification": "research/specifications/iii-c-investment-worker-contract.md"
     },
     {
       "id": "iii-c-investment-engine",
-      "state": "blocked",
+      "state": "ready for worker",
       "class": "B",
-      "worker": "kimi",
+      "worker": "ultra",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
       "depends": [
-        "iii-c-investment-contract"
+        "iii-c-investment-contract",
+        "iii-c-units-pilot"
       ],
       "purpose": "Implement the approved action-value recursion in an assigned candidate file.",
-      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+      "specification": "research/specifications/iii-c-investment-worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-investment-engine.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "handoff": "Await source review, exact boundary cases and independent comparison before execution or integration.",
+      "assignment": "implementation",
+      "models": [
+        "ultra",
+        "super"
+      ],
+      "prompt": "Implement the specification below by backward induction over the two decision stages. Write only raw Python source."
     },
     {
       "id": "iii-c-investment-reference",
-      "state": "needs scientific specification",
+      "state": "ready for worker",
       "class": "B",
       "worker": "super",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
       "depends": [
-        "iii-c-investment-contract"
+        "iii-c-investment-contract",
+        "iii-c-units-pilot"
       ],
       "purpose": "Independently enumerate exact state paths from the approved typed contract.",
-      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+      "specification": "research/specifications/iii-c-investment-worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-investment-reference.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "handoff": "Await source review, exact boundary cases and independent comparison before execution or integration.",
+      "assignment": "independent-reference",
+      "models": [
+        "super"
+      ],
+      "prompt": "Independently implement the specification below by explicitly enumerating complete contingent policies. Select all tied optimal actions. Write only raw Python source."
     },
     {
       "id": "iii-c-investment-review",
-      "state": "needs scientific specification",
+      "state": "awaiting worker proposals",
       "class": "G",
       "worker": "codex",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",

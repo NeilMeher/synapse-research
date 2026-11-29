@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -6,6 +7,7 @@ import time
 import unittest
 from unittest.mock import patch
 
+import provider_routes
 import worker
 
 
@@ -30,6 +32,77 @@ class WorkerChecks(unittest.TestCase):
                     worker.hosted("super","synthetic",5)
                 lookup.assert_not_called()
 
+    def test_route_payload_pins_zero_price_and_upstream(self):
+        model, endpoint = provider_routes.ROUTES["openrouter"]["lightning"]
+        route = {"model":model,"endpoint":endpoint}
+        body = provider_routes.payload("openrouter",model,endpoint,"synthetic")
+        self.assertEqual(body["model"],model)
+        self.assertEqual(body["provider"]["only"],["nvidia/nvfp4"])
+        self.assertFalse(body["provider"]["allow_fallbacks"])
+        self.assertEqual(set(body["provider"]["max_price"].values()),{0})
+        self.assertNotIn("tools",body)
+        reply={"model":model,"provider":"Nvidia","usage":{"cost":0},
+               "choices":[{"finish_reason":"stop","message":{"content":"{}"}}]}
+        with patch.object(provider_routes,"request",return_value=(reply,200,{})):
+            answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5)
+            self.assertEqual((answer,receipt["reportedCost"]),("{}",0))
+            for invalid in ({"cost":0.01},{"cost":0,"is_byok":True},{}):
+                reply["usage"]=invalid
+                answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5)
+                self.assertIsNone(answer)
+                self.assertIn("failure",receipt)
+
+    def test_openrouter_rejects_new_charges_and_wrong_endpoint(self):
+        model, endpoint = provider_routes.ROUTES["openrouter"]["lightning"]
+        prices=[{"id":model,"pricing":{"prompt":"0","completion":"0"}}]
+        matching={"tag":endpoint,"provider_name":"Nvidia","status":0,
+                  "pricing":{"prompt":"0","completion":"0","discount":0}}
+        with patch.object(provider_routes,"request",return_value=({"data":{"endpoints":[matching]}},200,{})):
+            self.assertTrue(provider_routes.openrouter_route(model,endpoint,prices)["catalogueEligible"])
+            matching["pricing"]["input_cache_read"]="0.1"
+            with self.assertRaises(worker.Blocked):
+                provider_routes.openrouter_route(model,endpoint,prices)
+            del matching["pricing"]["input_cache_read"]
+            matching["tag"]="nvidia"
+            with self.assertRaises(worker.Blocked):
+                provider_routes.openrouter_route(model,endpoint,prices)
+
+    def test_cooldown_and_receipts_are_provider_specific(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)):
+            worker.put(worker.smoke_path("opencode","lightning"),[
+                {"model":worker.MODELS["lightning"],"passed":True,"requests":1},
+                {"retryUntil":time.time()+600},
+            ])
+            self.assertTrue(worker.has_smoke("lightning"))
+            self.assertFalse(worker.has_smoke("lightning","openrouter"))
+            self.assertEqual(worker.provider_cooldown("openrouter"),0)
+            worker.put(worker.smoke_path("nvidia","super"),[{"provider":"nvidia","retryUntil":time.time()+900}])
+            self.assertGreater(worker.provider_cooldown("nvidia"),worker.provider_cooldown("opencode"))
+
+    def test_auth_and_trial_checks_fail_before_transport(self):
+        with patch.object(os,"environ",{"OPENROUTER_API_KEY":"","NVIDIA_API_KEY":"fixture"}), patch.object(
+            provider_routes,"request"
+        ) as transport:
+            with self.assertRaisesRegex(worker.Blocked,"OPENROUTER_API_KEY is missing"):
+                provider_routes.account("openrouter","fixture",False)
+            with self.assertRaisesRegex(worker.Blocked,"trial-only"):
+                provider_routes.account("nvidia","fixture",False)
+            transport.assert_not_called()
+        with patch.object(os,"environ",{"OPENROUTER_API_KEY":"fixture"}), patch.object(
+            provider_routes,"request",return_value=({"data":{"is_free_tier":False,
+                "free_model_daily_requests":{"remaining":1},"byok_usage":0}},200,{})
+        ):
+            with self.assertRaisesRegex(worker.Blocked,"free-tier"):
+                provider_routes.account("openrouter","fixture",False)
+
+    def test_proposals_are_syntax_checked_without_execution(self):
+        source="raise RuntimeError('would run at import')\n\ndef solve(data):\n    return {}\n"
+        self.assertEqual(worker.proposal(source),source)
+        for invalid in ("unexpected!!!","def irrelevant():\n    pass","def solve(data=None):\n    pass",
+                        "async def solve(data):\n    pass"):
+            with self.assertRaises(worker.Blocked):
+                worker.proposal(invalid)
+
     def test_rejected_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             for path in ("research/evidence/result.json","tests/fixtures/../guard.json","tests/fixtures/w.env",
@@ -49,13 +122,15 @@ class WorkerChecks(unittest.TestCase):
             local=repo/".worker-local"
             board=repo/"research/task-board/queue.json"
             def git(*args):
-                return subprocess.check_output(["git",*args],cwd=repo,text=True,stderr=subprocess.STDOUT).strip()
+                result=subprocess.run(["git",*args],cwd=repo,text=True,capture_output=True)
+                self.assertEqual(result.returncode,0,result.stderr)
+                return result.stdout.strip()
             git("init","-q")
             (repo/".gitignore").write_text("/.worker-local/\n",encoding="utf-8")
             git("add",".gitignore")
             git("-c","user.name=Fixture","-c","user.email=fixture@example.test","commit","-qm","Base")
             task={
-                "revision":git("rev-parse","HEAD"),"id":"test-units","state":"ready for worker","class":"E",
+                "revision":git("rev-parse","HEAD"),"id":"iii-c-units-pilot","state":"ready for worker","class":"E",
                 "worker":"lightning","depends":[],"purpose":"synthetic mock","specification":"local-test",
                 "input":"research/specifications/iii-c-units-input.json","external":"synthetic","check":"units",
                 "allowed":"tests/fixtures/test-units.json","prompt":"public synthetic test","maxRuns":2,
@@ -68,7 +143,7 @@ class WorkerChecks(unittest.TestCase):
             git("-c","user.name=Fixture","-c","user.email=fixture@example.test","commit","-qm","Approve")
             fake='{"rows":[{"id":"a","facilityMWh":"1/1000"},{"id":"b","facilityMWh":"1/500"},{"id":"c","facilityMWh":"3/1000"}]}'
             with patch.multiple(worker,ROOT=repo,LOCAL=local,BOARD=board), patch.object(
-                worker,"hosted",return_value=(fake,{"model":"test-double","requests":0})
+                worker,"hosted",return_value=(fake,{"model":worker.MODELS["lightning"],"requests":1})
             ) as call:
                 worker.put(local/"reports/smoke-lightning.json",[
                     {"passed":True,"model":worker.MODELS["lightning"],"requests":1}
@@ -85,6 +160,7 @@ class WorkerChecks(unittest.TestCase):
                 checked=worker.execute(task,{task["id"]:task},resume=True)
                 self.assertEqual(checked["candidateSHA256"],result["candidateSHA256"])
                 call.assert_called_once()
+                self.assertEqual(worker.accept_pilot(task)["state"],"approved")
 
 
 if __name__=="__main__":

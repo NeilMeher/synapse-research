@@ -1,5 +1,6 @@
 """Bounded, patch-only worker runner for the SYNAPSE repository."""
 import argparse
+import ast
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -15,6 +16,8 @@ import sys
 import tempfile
 import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from provider_routes import Blocked, KEY, ROUTES, ProviderError, account, completion, preflight
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / ".worker-local"
@@ -40,10 +43,6 @@ BASELINE = (
 )
 SAFE_PATH = re.compile(r"(?:tests/fixtures|research/worker-proposals)/[a-z0-9-]+\.(?:json|md|py|mjs)")
 ID = re.compile(r"[a-z0-9][a-z0-9-]{2,63}")
-
-
-class Blocked(Exception):
-    pass
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -150,8 +149,7 @@ def retry_until(event):
         return now+60
 
 
-def provider_cooldown():
-    until = 0
+def provider_history(provider):
     for path in (LOCAL/"reports").glob("*.json"):
         obj = read(path)
         if path.name.startswith("smoke-"):
@@ -159,18 +157,86 @@ def provider_cooldown():
         else:
             runs = obj.get("runs",[])
         for attempt in runs:
-            until=max(until,attempt.get("retryUntil",0))
-    return until
+            if attempt.get("provider", "opencode") == provider:
+                yield attempt
 
 
-def check_provider_cooldown():
-    until=provider_cooldown()
+def provider_cooldown(provider="opencode"):
+    return max((r.get("retryUntil",0) for r in provider_history(provider)),default=0)
+
+
+def check_provider_cooldown(provider="opencode"):
+    until=provider_cooldown(provider)
     if until>time.time():
         stamp=datetime.fromtimestamp(until,UTC).isoformat(timespec="seconds")
-        raise Blocked("OpenCode provider cooldown until "+stamp)
+        raise Blocked(f"{provider} provider cooldown until {stamp}")
 
 
-def hosted(role,prompt,timeout):
+def model_id(provider, role):
+    if role is None:
+        return None
+    if provider=="opencode":
+        return MODELS.get(role)
+    return ROUTES.get(provider,{}).get(role,(None,))[0]
+
+
+def select_model(task, provider, override=None):
+    allowed=task.get("models",[task["worker"]])
+    if override is not None:
+        return override if override in allowed and model_id(provider,override) else None
+    return next((name for name in allowed if model_id(provider,name)),None)
+
+
+def launch_allowed(provider, role, trial_only):
+    if not model_id(provider,role):
+        raise Blocked("No allowlisted model for this provider and role")
+    check_provider_cooldown(provider)
+    if provider in KEY and not os.environ.get(KEY[provider],"").strip():
+        raise Blocked(f"{KEY[provider]} is missing")
+    if provider=="nvidia" and not trial_only:
+        raise Blocked("Direct NVIDIA requires trial-only confirmation for this invocation")
+    if provider=="opencode":
+        return
+    now=time.time()
+    starts=[r["startedEpoch"] for r in provider_history(provider) if "startedEpoch" in r]
+    if sum(s>now-86400 for s in starts)>=(12 if provider=="openrouter" else 4):
+        raise Blocked("Local provider limit reached for the rolling 24-hour period")
+    if sum(s>now-60 for s in starts)>=(4 if provider=="openrouter" else 1):
+        raise Blocked("Local provider limit reached for the rolling minute")
+
+
+def hosted(role,prompt,timeout,provider="opencode",trial_only=False):
+    if provider=="opencode":
+        return opencode_hosted(role,prompt,timeout)
+    model=model_id(provider,role)
+    receipt={"provider":provider,"model":model,"requests":0,"reportedCost":None,
+             "httpStatus":[],"rateLimits":{}}
+    started=time.monotonic()
+    stage="catalogue"
+    try:
+        check_provider_cooldown(provider)
+        route=preflight(provider,role)[role]
+        receipt.update({"upstream":route["upstream"],"endpoint":route.get("endpoint")})
+        stage="account"
+        key,entitlement=account(provider,model,trial_only)
+        receipt["entitlement"]=entitlement
+        stage="completion"
+        receipt["requests"]=1
+        response,details=completion(provider,route,key,prompt,timeout)
+        return response,{**receipt,**details,"seconds":round(time.monotonic()-started,2)}
+    except (Blocked,KeyError,TypeError,ValueError,AttributeError) as error:
+        receipt["stage"]=stage
+        receipt["failure"]=str(error) if isinstance(error,Blocked) else "Unrecognized provider response"
+        receipt["seconds"]=round(time.monotonic()-started,2)
+        if isinstance(error,ProviderError):
+            receipt["httpStatus"]=[error.status]
+            receipt["rateLimits"]=error.limits
+            if error.status==429 or error.retry_after:
+                receipt["retryUntil"]=retry_until({"retryAfter":error.retry_after})
+        return None,receipt
+
+
+def opencode_hosted(role,prompt,timeout):
     check_provider_cooldown()
     installed()
     row = free_record(role, catalogue())
@@ -207,7 +273,7 @@ def hosted(role,prompt,timeout):
         responses = [e for e in audit if e["event"] == "response"]
         requests = sum(e["event"] == "request" for e in audit)
         receipt = {"model":model,"seconds":round(time.monotonic()-start,2),"exit":result.returncode,
-                   "requests":requests,"httpStatus":[e["status"] for e in responses]}
+                   "requests":requests,"httpStatus":[e["status"] for e in responses],"reportedCost":None}
         if any(e["status"]==429 for e in responses):
             receipt["retryUntil"] = max(retry_until(e) for e in responses if e["status"]==429)
             receipt["failure"] = "provider rate limit"
@@ -270,11 +336,15 @@ def task_state(task):
     return path, read(path) if path.exists() else {"id":task["id"],"state":task["state"],"runs":[]}
 
 
+def local_process_env():
+    return {name:value for name,value in os.environ.items() if name.upper() not in KEY.values()}
+
+
 def git(*args,cwd=None):
     result = subprocess.run(
         ["git","-c","core.hooksPath="+str(LOCAL/"no-hooks"),*args],
         cwd=ROOT if cwd is None else cwd,capture_output=True,timeout=60,
-        env={**os.environ,"GIT_TERMINAL_PROMPT":"0"},
+        env={**local_process_env(),"GIT_TERMINAL_PROMPT":"0"},
     )
     if result.returncode:
         raise Blocked("Git could not safely perform: "+args[0])
@@ -285,7 +355,7 @@ def worktree(task):
     path = LOCAL/"worktrees"/task["id"]
     if not path.resolve().is_relative_to(LOCAL.resolve()) or path.is_symlink() or path.is_junction():
         raise Blocked("Worktree path escaped the worker state directory")
-    owner = "local" if task["worker"] == "local" else "nemotron-"+task["worker"]
+    owner = task.get("assignment") or ("local" if task["worker"]=="local" else "nemotron-"+task["worker"])
     branch = f"worker/{owner}/{task['id']}"
     if not path.exists():
         path.parent.mkdir(parents=True,exist_ok=True)
@@ -323,7 +393,8 @@ def run_baseline(task):
         raise Blocked("Deterministic worktree has local modifications")
     tests = []
     for command in BASELINE:
-        result = subprocess.run(command,cwd=folder,capture_output=True,timeout=task["timeoutSeconds"])
+        result = subprocess.run(command,cwd=folder,capture_output=True,env=local_process_env(),
+                                timeout=task["timeoutSeconds"])
         tests.append({"command":" ".join(command),"exit":result.returncode,
                       "summary":result.stdout.decode("utf-8",errors="replace")[-250:].strip()})
         if result.returncode:
@@ -336,7 +407,7 @@ def approved(relative):
     if candidate.resolve()!=candidate or not candidate.resolve().is_relative_to(ROOT):
         raise Blocked("Approval or input path is outside the checkout")
     committed = subprocess.run(
-        ["git","show","HEAD:"+relative],cwd=ROOT,capture_output=True,timeout=6,check=True,
+        ["git","show","HEAD:"+relative],cwd=ROOT,capture_output=True,env=local_process_env(),timeout=6,check=True,
     ).stdout
     current = candidate.read_bytes().replace(b"\r\n",b"\n")
     if current!=committed.replace(b"\r\n",b"\n"):
@@ -359,7 +430,66 @@ def units_source(task):
     return source
 
 
-def execute(task, tasks, resume=False):
+def proposal(candidate):
+    if len(candidate.encode("utf-8"))>8192:
+        raise Blocked("Proposal exceeded the byte budget")
+    try:
+        tree=ast.parse(candidate)
+    except SyntaxError as error:
+        raise Blocked("Proposal is not valid Python source") from error
+    entries=[node for node in tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))
+             and node.name=="solve"]
+    if len(entries)!=1 or not isinstance(entries[0],ast.FunctionDef) or entries[0].decorator_list:
+        raise Blocked("Proposal must have one undecorated top-level solve function")
+    args=entries[0].args
+    positional=args.posonlyargs+args.args
+    if (len(positional)!=1 or positional[0].arg!="data" or args.defaults or args.kwonlyargs
+        or args.vararg or args.kwarg):
+        raise Blocked("The solve function must take only the required data input")
+    return candidate.rstrip()+"\n"
+
+
+def candidate_contract(task):
+    if task.get("external")!="synthetic":
+        raise Blocked("No approval to send external input")
+    if task["check"]=="units":
+        source=units_source(task)
+        def check_units(candidate):
+            return json.dumps(verify_units(source,candidate),indent=2)+"\n"
+        return task["prompt"]+"\n"+json.dumps(source),check_units,["exact unit conversion, input IDs and order"]
+    path="research/specifications/iii-c-investment-worker-contract.md"
+    if (task["check"]!="proposal" or task["id"] not in ("iii-c-investment-engine","iii-c-investment-reference")
+        or task["specification"]!=path or task["allowed"]!=f"research/worker-proposals/{task['id']}.py"):
+        raise Blocked("No authorization to send this specification or stage that proposal")
+    source=approved(path)
+    if len(source)>5600:
+        raise Blocked("Approved worker contract exceeded the prompt byte budget")
+    return task["prompt"]+"\n"+source.decode("utf-8"),proposal,["Python syntax and solve(data) signature only"]
+
+
+def accept_pilot(task):
+    if task["id"]!="iii-c-units-pilot":
+        raise Blocked("Independently review the scientific proposals outside the runner")
+    path,state=task_state(task)
+    approval=digest(approved("research/task-board/queue.json"))
+    if state["state"]!="awaiting scientific review" or state.get("approvalSHA256")!=approval:
+        raise Blocked("No matching pilot candidate is awaiting review")
+    if not any(run.get("candidateChecked") is True and run.get("requests")==1
+               and run.get("model")==model_id(run.get("provider","opencode"),"lightning") for run in state["runs"]):
+        raise Blocked("Pilot candidate has no verified hosted receipt")
+    work,_=worktree(task)
+    target=safe_target(work,task["allowed"])
+    if (git("status","--porcelain","--untracked-files=all",cwd=work).splitlines()!=["?? "+task["allowed"]]
+        or digest(target.read_bytes())!=state["candidateSHA256"]):
+        raise Blocked("Pilot candidate or worktree changed after validation")
+    _,check,_=candidate_contract(task)
+    check(target.read_text(encoding="utf-8"))
+    state.update({"state":"approved","reviewRecordedUTC":datetime.now(UTC).isoformat(timespec="seconds")})
+    put(path,state)
+    return state
+
+
+def execute(task, tasks, resume=False, provider="opencode", trial_only=False, override=None):
     path, state = task_state(task)
     board_digest = digest(approved("research/task-board/queue.json"))
     if state.get("approvalSHA256",board_digest)!=board_digest:
@@ -378,6 +508,18 @@ def execute(task, tasks, resume=False):
         raise Blocked("Task is outside the execution budget")
     if git("rev-parse",task["revision"]+"^{commit}") != task["revision"]:
         raise Blocked("Starting commit is not pinned")
+    model_role=None
+    if task["worker"]!="local":
+        model_role=select_model(task,provider,override)
+        if model_role is None:
+            raise Blocked("This task has no matching allowlisted model on the selected provider")
+    if model_role is not None:
+        existing=LOCAL/"worktrees"/task["id"]
+        preserved=resume and safe_target(existing,task["allowed"]).is_file()
+        if not preserved:
+            launch_allowed(provider,model_role,trial_only)
+            if not has_smoke(model_role,provider):
+                raise Blocked("This provider and model need a passing synthetic smoke check")
     state.update(owner_fields)
     state.update({"approvalSHA256":board_digest,"approvalRevision":git("rev-parse","HEAD"),"state":"in progress"})
     state.pop("blocker",None)
@@ -392,45 +534,49 @@ def execute(task, tasks, resume=False):
             state["runs"][-1]={"kind":"deterministic","requests":0,"tests":tests}
             state["state"]="completed" if len(tests)==len(BASELINE) and all(x["exit"]==0 for x in tests) else "blocked"
         else:
-            if task.get("external")!="synthetic" or task["worker"] not in MODELS or task["check"]!="units":
-                raise Blocked("This trial runner only approves the exact synthetic data fixture")
+            prompt,check,checks=candidate_contract(task)
             work, branch = worktree(task)
             target = safe_target(work,task["allowed"])
             actual=git("status","--porcelain","--untracked-files=all",cwd=work).splitlines()
             if actual and actual!=["?? "+task["allowed"]]:
                 raise Blocked("Unrelated worktree modifications detected")
-            source=units_source(task)
             if target.exists():
                 if not resume:
                     raise Blocked("A candidate already exists")
-                verify_units(source,target.read_text(encoding="utf-8"))
+                check(target.read_text(encoding="utf-8"))
             else:
-                check_provider_cooldown()
-                if not has_smoke(task["worker"]):
-                    raise Blocked("This model needs a passing synthetic smoke check")
                 if len(state["runs"])>=task["maxRuns"]:
                     raise Blocked("Per-task run budget exhausted")
-                state["runs"].append({"kind":"assistant-development","stage":"started","requests":"pending"})
+                counterpart={"iii-c-investment-engine":"iii-c-investment-reference",
+                             "iii-c-investment-reference":"iii-c-investment-engine"}.get(task["id"])
+                if counterpart in tasks:
+                    _,other=task_state(tasks[counterpart])
+                    if any(run.get("modelRole")==model_role and run.get("candidateChecked") is True
+                           for run in other["runs"]):
+                        raise Blocked("This model family already provided the counterpart proposal")
+                started={"kind":"assistant-development","provider":provider,"model":model_id(provider,model_role),
+                         "modelRole":model_role,"stage":"started","requests":"pending","startedEpoch":time.time()}
+                state["runs"].append(started)
                 put(path,state)
-                response, report = hosted(task["worker"],task["prompt"]+"\n"+json.dumps(source),task["timeoutSeconds"])
-                state["runs"][-1] = {"kind":"assistant-development",**report}
+                response,report=hosted(model_role,prompt,task["timeoutSeconds"],provider,trial_only)
+                state["runs"][-1]={**started,"stage":"returned",**report}
                 put(path,state)
                 if response is None:
                     raise Blocked(report["failure"])
-                candidate=verify_units(source,response)
+                candidate=check(response)
+                state["runs"][-1]["candidateChecked"]=True
                 state["state"]="automated checks pending"
                 put(path,state)
                 target.parent.mkdir(parents=True,exist_ok=True)
                 with target.open("x",encoding="utf-8",newline="\n") as handle:
-                    json.dump(candidate,handle,indent=2)
-                    handle.write("\n")
-                verify_units(source,target.read_text(encoding="utf-8"))
+                    handle.write(candidate)
+                check(target.read_text(encoding="utf-8"))
                 if git("status","--porcelain","--untracked-files=all",cwd=work).splitlines()!=["?? "+task["allowed"]]:
                     raise Blocked("Candidate modified unrelated worktree paths")
             state.update({
                 "state":"awaiting scientific review","finalRevision":git("rev-parse","HEAD",cwd=work),
                 "branch":branch,"changedFiles":[task["allowed"]],"candidateSHA256":digest(target.read_bytes()),
-                "checks":["exact unit conversion, input IDs and order","candidate-only worktree scope"],
+                "checks":[*checks,"candidate-only worktree scope"],
                 "scientificIssues":[],"handoff":task["handoff"],
             })
     except (Blocked,ValueError,OSError,TypeError,KeyError,subprocess.SubprocessError) as error:
@@ -440,29 +586,48 @@ def execute(task, tasks, resume=False):
     return state
 
 
-def has_smoke(role):
-    path=LOCAL/"reports"/f"smoke-{role}.json"
+def smoke_path(provider, role):
+    suffix=role if provider=="opencode" else f"{provider}-{role}"
+    return LOCAL/"reports"/f"smoke-{suffix}.json"
+
+
+def has_smoke(role,provider="opencode"):
+    path=smoke_path(provider,role)
     return path.exists() and any(
-        run.get("passed") is True and isinstance(run.get("model"),str)
-        and run["model"]==MODELS.get(role) and run.get("requests")==1
+        run.get("passed") is True and run.get("provider","opencode")==provider
+        and run.get("model")==model_id(provider,role) and run.get("requests")==1
         for run in read(path)
     )
 
 
-def is_runnable(task,tasks):
-    return (
-        task_state(task)[1]["state"]=="ready for worker"
-        and all(task_state(tasks[x])[1]["state"] in ("approved","completed") for x in task["depends"])
-        and (task["worker"]=="local" or task["worker"] in MODELS
-             and provider_cooldown()<=time.time() and has_smoke(task["worker"]))
-    )
+def is_runnable(task,tasks,provider="opencode",trial_only=False,override=None):
+    if task_state(task)[1]["state"]!="ready for worker" or any(
+        task_state(tasks[x])[1]["state"] not in ("approved","completed") for x in task["depends"]
+    ):
+        return False
+    if task["worker"]=="local":
+        return override is None
+    role=select_model(task,provider,override)
+    try:
+        launch_allowed(provider,role,trial_only)
+    except Blocked:
+        return False
+    return has_smoke(role,provider)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("list","show","validate","smoke","next","queue","run","resume","verify","review"))
+    parser.add_argument("action",choices=("list","show","validate","smoke","next","queue","run","resume","verify","review","accept-pilot"))
     parser.add_argument("name",nargs="?")
+    parser.add_argument("--provider",choices=("opencode","openrouter","nvidia"),default="opencode")
+    parser.add_argument("--model-role",choices=("ultra","super","lightning"))
+    parser.add_argument("--nvidia-trial-only",action="store_true")
     args=parser.parse_args()
+    provider=args.provider
+    if args.nvidia_trial_only and (provider!="nvidia" or args.action not in ("smoke","run","resume")):
+        raise Blocked("Trial-only confirmation is for explicit NVIDIA smoke, run or resume")
+    if args.model_role and args.action not in ("run","resume","next","queue"):
+        raise Blocked("Use a model override only for task execution or selection")
     rows=read(BOARD)["tasks"]
     tasks={row["id"]:row for row in rows}
     if len(rows)!=len(tasks) or any(dep not in tasks for t in rows for dep in t["depends"]):
@@ -471,38 +636,47 @@ def main():
         raise Blocked("Invalid task identifier")
     action=args.action
     if action=="list":
-        until=provider_cooldown()
+        until=provider_cooldown(provider)
         value=[{"id":t["id"],"worker":t["worker"],"class":t["class"],
                 "state":task_state(t)[1]["state"],
+                "pendingDependencies":[d for d in t["depends"]
+                                       if task_state(tasks[d])[1]["state"] not in ("approved","completed")],
                 **({"providerCooldownUTC":datetime.fromtimestamp(until,UTC).isoformat(timespec="seconds")}
-                   if t["worker"] in MODELS and until>time.time() else {})}
+                   if select_model(t,provider) and until>time.time() else {})}
                for t in tasks.values()]
     elif action=="validate":
-        installed()
-        rows=catalogue()
-        value=[{"role":role,"id":free_record(role,rows)["id"],"inputPrice":0,"outputPrice":0} for role in MODELS]
+        if provider=="opencode":
+            installed()
+            rows=catalogue()
+            value=[{"role":role,"id":free_record(role,rows)["id"],"inputPrice":0,"outputPrice":0} for role in MODELS]
+        else:
+            value={"routes":preflight(provider,args.name),
+                   "credentialConfigured":bool(os.environ.get(KEY[provider],"").strip())}
     elif action=="smoke":
-        if args.name not in MODELS:
-            raise Blocked("Choose lightning or super")
         with exclusive():
-            check_provider_cooldown()
-            path=LOCAL/"reports"/f"smoke-{args.name}.json"
+            launch_allowed(provider,args.name,args.nvidia_trial_only)
+            path=smoke_path(provider,args.name)
             history=read(path) if path.exists() else []
             if len(history)>=2:
                 raise Blocked("This smoke has used its two-launch budget")
-            if history and history[-1].get("retryUntil",0)>time.time():
-                raise Blocked("Provider cooldown is still in effect")
-            history.append({"kind":"assistant-development","started":datetime.now(UTC).isoformat()})
+            started={"kind":"assistant-development","provider":provider,"model":model_id(provider,args.name),
+                     "startedEpoch":time.time(),"requests":"pending","stage":"started"}
+            history.append(started)
             put(path,history)
             try:
-                response,value=hosted(args.name,SYNTHETIC_SMOKE,75)
+                response,report=hosted(args.name,SYNTHETIC_SMOKE,75,provider,args.nvidia_trial_only)
             except Blocked as issue:
-                response,value=None,{"requests":0,"failure":str(issue)}
-            value["kind"]="assistant-development"
+                response,report=None,{"requests":0,"failure":str(issue)}
+            value={**started,"stage":"returned",**report}
             try:
-                value["passed"]=json.loads(response)=={"product":42,"code":"public-fixture"}
+                parsed=json.loads(response)
+                value["passed"]=parsed=={"product":42,"code":"public-fixture"} and value["requests"]==1
             except (ValueError,TypeError):
                 value["passed"]=False
+            if value["passed"]:
+                value["completion"]=parsed
+            else:
+                value.setdefault("failure","Synthetic completion did not match the expected JSON")
             history[-1]=value
             put(path,history)
     elif action=="queue":
@@ -511,9 +685,9 @@ def main():
             for t in tasks.values():
                 if len(value)>=2:
                     break
-                if not is_runnable(t,tasks):
+                if not is_runnable(t,tasks,provider,override=args.model_role):
                     continue
-                result=execute(t,tasks)
+                result=execute(t,tasks,provider=provider,override=args.model_role)
                 value.append({"id":t["id"],"state":result["state"]})
                 if result["state"]=="blocked":
                     print(json.dumps(value,indent=2))
@@ -521,13 +695,16 @@ def main():
     else:
         task=tasks.get(args.name) if args.name else None
         if action=="next":
-            task=next((t for t in tasks.values() if is_runnable(t,tasks)),None)
+            task=next((t for t in tasks.values() if is_runnable(t,tasks,provider,override=args.model_role)),None)
         if task is None:
             raise Blocked("No matching approved task")
         if action=="show":
             value=task
         elif action=="review":
             value=task_state(task)[1]
+        elif action=="accept-pilot":
+            with exclusive():
+                value=accept_pilot(task)
         elif action=="verify":
             with exclusive():
                 approved("research/task-board/queue.json")
@@ -539,10 +716,13 @@ def main():
                 else:
                     work,_=worktree(task)
                     target=safe_target(work,task["allowed"])
-                    value={"passed":bool(verify_units(units_source(task),target.read_text(encoding="utf-8")))}
+                    _,check,checks=candidate_contract(task)
+                    check(target.read_text(encoding="utf-8"))
+                    value={"passed":True,"checks":checks}
         else:
             with exclusive():
-                value=execute(task,tasks,resume=action=="resume")
+                value=execute(task,tasks,resume=action=="resume",provider=provider,
+                              trial_only=args.nvidia_trial_only,override=args.model_role)
     print(json.dumps(value,indent=2))
     if isinstance(value,dict) and (value.get("state")=="blocked" or value.get("passed") is False):
         return 1

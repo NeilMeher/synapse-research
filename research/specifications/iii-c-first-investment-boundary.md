@@ -7,3 +7,14 @@ At date zero choose among hold, purchase an irreversible one-rack project, or pu
 Before implementing a scenario extension, define each state's capacity predicate from the power, device and sourcing ledger supplied in the existing case. Require a complete prospective definition of spare domestic supply, timing and dollar basis. Keep private project NPV distinct from domestic value added and avoid dividing rack counts into fractional deliveries. The two-state fixture is approved for local reasoning and bounded prototyping. Real site parameters, sourcing substitution, cost decomposition and a confirmatory estimand remain scientific review tasks.
 
 When the reference and implementation workers can operate, assign the same approved input/output contract in separate worktrees, with the reference writer blind to implementation and expected computed reports. Use explicit path enumeration in the reference and action-value recursion in the implementation. Approve generated source before executing it. No infrastructure result has been produced by this design document.
+
+## Exact verification cases
+
+The [worker contract](iii-c-investment-worker-contract.md) freezes the input and output for this bounded prototype. The engine works backward from the last decision. In each state `s`, buying pays `b[s] = (receipt[s] if feasible[s] else 0) − purchase_cost`. At the final decision the best value is `max(0, b[s])`. With state weights `p[s]`, the initial values are `0`, `Σ p[s] b[s]`, and `Σ p[s] max(0, b[s]) − verification_cost`. Explicitly enumerating binary hold and buy decisions across the finite states yields the same maximum because state payoffs are additive and the weights are nonnegative. For a zero-weight state the final policy still follows its own conditional comparison.
+
+- In the illustrated two-state case, at fees 0, 3/2 and 2 the verified value is respectively 5/2, 1 and 1/2. Verification is uniquely optimal at fee 0. Blind buying and verification tie at fee 3/2. Blind buying is uniquely optimal at fee 2. Hold appears first in any tie that includes hold.
+- If purchase cost equals receipt in a feasible state, hold and buy both maximize the conditional value. If all states earn zero and both costs are zero, all initial and contingent choices tie.
+- With purchase cost 3, verification fee 0 and a feasible state of weight zero with receipt 8, that state's optimal contingent action is buy. If the only positive weight is on an infeasible state, blind buying is worth −3 and hold ties verification at zero.
+- Reordering states can reorder the contingent map but leaves values and optimal lists unchanged. Reject invalid Boolean values, duplicate IDs, unexpected fields and nonnormalized probabilities.
+
+The separate worker prompt excludes these expected outputs. Keep the speculative extension to real grid, cost and sourcing ledgers under a later protocol.
