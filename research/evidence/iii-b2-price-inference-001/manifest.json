@@ -1,0 +1,24 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "76525873d174c34b1dd3f08e49f8c3c8463380c1",
+    "sha256": {
+      "protocol.json": "33ea5c36cddc82071435ff5d2b13c82ff2a563500b60899e6729aeb5aeb9df0b",
+      "protocol.md": "d740dcbe1fd45cf2f4b1e3f0c717b822693b0c881526a97ab5c55826ba10f472"
+    }
+  },
+  "id": "iii-b2-price-inference-001",
+  "inherited": {
+    "revision": "e87a03de299a453f5769a35b405c5aa6adcfeecf",
+    "sha256": {
+      "research/iii-b2-technology-adoption/run.py": "050ed5e46eacc7df2782c28a97af2a22720a61e8c4e17970a6201b95fe1e2bfd"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 144583,
+      "sha256": "fc5f9d08ba666629c7e027dd205e3e3ac8b344e2726d4ebed3debc25d5355659"
+    }
+  },
+  "sourceSha256": "5b4903edf6d0766f2fdec9fd0b9b2b2a2d566fae802f0e846f11ec87aada0510"
+}

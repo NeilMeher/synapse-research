@@ -285,3 +285,7 @@ Freeze `e6d62db04f4a5d8ad16e02c7ecb446b75644a062`. Replay with `python -B resear
 ## III-B.2 rights and endogenous liquidity
 
 The rights freeze is `0e937b5321aed6bbcbedc673b38ce0b9f5f2b804`. Archive SHA-256 `9dde916498bb478d7eaaa994ff9a8f2ae310174497cf0c489e025215d4def39e`. The dealer freeze is `2a989ada10addc40dfd8a212939b2562f928636a` and archive SHA-256 `02848eee24fbf04f3ee5978934c3faa78fc06422e8841c6f3b1ddb0a7baeb435`. Start the next adoption tranche from the [master roadmap](research/master-roadmap.md). Public v1.11.0 and the earlier market archives remain unchanged.
+
+## III-B.2 technology adoption and sequential quotes
+
+The adoption freeze is `63e9e91fc63935bc6a35cb95ff0bb2fb2c9620cd` and archive SHA-256 `224425ccf63ad29f3d5ae2da72925ed0ccd01a2038d6c2fa836b33f526baf72a`. The sequence freeze is `76525873d174c34b1dd3f08e49f8c3c8463380c1` and archive SHA-256 `fc5f9d08ba666629c7e027dd205e3e3ac8b344e2726d4ebed3debc25d5355659`. Continue with acquisition under persistent trader wealth and a concentrated funding exposure. Both tests are exact, synthetic and local. [Research dossier](research/iii-b2-adoption-and-inference-dossier.md)

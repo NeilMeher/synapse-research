@@ -332,3 +332,9 @@ The [hard-collateral comparison](research/iii-b2-hard-collateral-dossier.md) is 
 ## III-B.2 negotiated rights and dealer pricing
 
 The registered asymmetric bargain at capital 3 restores half a credit of welfare. Rights-price pass-through 16/81 gives the neutral binding-region threshold, with a 5/9 multiplier at zero and 101/36 at full pass-through. At capital 4 and no pass-through the below and above multipliers are 5/9 and 40/27. The new exact dealer-led quote experiment holds quantity and welfare fixed at its binding anchor and raises the multiplier from 5/9 to 61/9. See the [research dossier](research/iii-b2-rights-and-liquidity-dossier.md) and [worker record](research/worker-reports/iii-b2-rights-workers.md). The next tractable gate is a costly technology entry-and-withdrawal game under matched dealer pricing. No public release was made.
+
+## III-B.2 adoption and sequential quote inference
+
+The adoption study uses binary renewal under matched funding-price and dealer-led rules. At fee 1/16 one adopter is privately stable while two maximize welfare. At fee 5/128 the equilibrium selection crosses a jump of -35/32 at the B=18 anchor. The B=36 adverse path ends at nonpositive capital. The sequential price experiment holds capital fixed and checks 384 latent tape histories with heterogeneous precision and higher-order dependence. Naive quote independence increases error in all six cases. See the [dossier](research/iii-b2-adoption-and-inference-dossier.md) and [master roadmap](research/master-roadmap.md). No public release was made.
+
+MiniMax and GLM passed their trial-only smokes. Both assigned reference tasks timed out awaiting response headers. The local deterministic references completed verification, and provider receipts were preserved. [Worker record](research/worker-reports/iii-b2-adoption-workers.md)

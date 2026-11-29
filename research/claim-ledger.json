@@ -559,6 +559,65 @@
       "assumption": "Committed quote, one active buyer, hard cap, and a prescribed legacy mark on the concession.",
       "objection": "Competing dealers or different margin contracts could change the quote and mark sensitivities.",
       "boundary": "Synthetic local feedback, with no claim about real market spreads or empirical stability."
+    },
+    {
+      "id": "reflex-technology-withdrawal-jump",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-technology-adoption-001",
+      "archive": "research/evidence/iii-b2-technology-adoption-001/results.json",
+      "report": "research/iii-b2-adoption-and-inference-dossier.md",
+      "protocol": "research/iii-b2-technology-adoption/protocol.md",
+      "claim": "Under the registered selection, costly information entry changes the stability of a centered dealer capital map and creates a discontinuity at an adoption threshold.",
+      "metrics": [
+        [
+          "One-adopter upper multiplier",
+          "/summary/oneAdopterUpperMultiplier",
+          "scalar"
+        ],
+        [
+          "Two-adopter upper multiplier",
+          "/summary/twoAdopterUpperMultiplier",
+          "scalar"
+        ],
+        [
+          "Discrete adoption jump",
+          "/summary/discreteSwitchJump",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-technology-adoption/run.py verify",
+      "assumption": "Public certified tape, binary renewal, exact symmetric equilibrium and deterministic expected-cash update.",
+      "objection": "A different equilibrium selection or market information design can change regime transitions.",
+      "boundary": "Synthetic local feedback, with nonpositive capital terminating the registered recursion."
+    },
+    {
+      "id": "reflex-sequential-price-double-counting",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-price-inference-001",
+      "archive": "research/evidence/iii-b2-price-inference-001/results.json",
+      "report": "research/iii-b2-adoption-and-inference-dossier.md",
+      "protocol": "research/iii-b2-price-inference/protocol.md",
+      "claim": "Treating the second endogenous quote as independent of the first increases squared error in all six registered heterogeneous-signal comparisons.",
+      "metrics": [
+        [
+          "Naive penalty cases",
+          "/summary/casesWithNaivePenalty",
+          "count"
+        ],
+        [
+          "Latent histories",
+          "/summary/latentHistories",
+          "count"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-price-inference/run.py verify",
+      "assumption": "Two conditionally independent raw tapes, dealers use both, observer knows the law and observes prices only.",
+      "objection": "Earlier quotes carry different information if the dealer resets its information between dates.",
+      "boundary": "Binary fundamental and exact synthetic price histories with fixed capital and technology access."
     }
   ]
 }

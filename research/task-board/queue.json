@@ -362,7 +362,7 @@
     {
       "id": "iii-b2-adoption-equilibria",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "minimax",
       "revision": "63e9e91fc63935bc6a35cb95ff0bb2fb2c9620cd",
       "depends": [],
@@ -379,12 +379,14 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Implement the approved tiny pure Python contract. Return raw source only without fences.",
-      "handoff": "Keep the direct NVIDIA trial response internal. Check both experimental and malformed inputs against exact best responses."
+      "handoff": "Keep the direct NVIDIA trial response internal. Check both experimental and malformed inputs against exact best responses.",
+      "localEvidence": "research/iii-b2-adoption-and-inference-dossier.md",
+      "completionMethod": "verified local best-response reference after MiniMax header timeout"
     },
     {
       "id": "iii-b2-quote-posterior",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "glm",
       "revision": "76525873d174c34b1dd3f08e49f8c3c8463380c1",
       "depends": [],
@@ -401,7 +403,9 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Implement the tiny approved synthetic routine. Return raw Python source only, no fences.",
-      "handoff": "Use only internally. Review scope and compare to exact weighted histories and repeated quote fixtures."
+      "handoff": "Use only internally. Review scope and compare to exact weighted histories and repeated quote fixtures.",
+      "localEvidence": "research/iii-b2-adoption-and-inference-dossier.md",
+      "completionMethod": "verified local joint-likelihood reference after GLM header timeout"
     }
   ]
 }

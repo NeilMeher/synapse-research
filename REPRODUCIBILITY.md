@@ -300,3 +300,7 @@ Run `python -B research/iii-b2-hard-collateral/run.py verify` from a checkout co
 ## III-B.2 negotiated rights and dealer quotes
 
 Run `python -B research/iii-b2-transferable-rights/run.py verify` and `python -B research/iii-b2-dealer-quote/run.py verify`. These read checked-in freeze revisions, compare exact analytical cases and independent reference conditions, and reproduce the two archives without provider output. [Dossier](research/iii-b2-rights-and-liquidity-dossier.md)
+
+## III-B.2 costly adoption and overlapping quotes
+
+Run `python -B research/iii-b2-technology-adoption/run.py verify` and `python -B research/iii-b2-price-inference/run.py verify`. The first checks conditional correctness enumeration, order best responses, adoption deviations, supplier fees, capital branches and byte replay. The second independently checks sequential odds and exact squared-risk decompositions of the normalised latent price histories. Both rely only on checked-in freeze and source revisions. [Dossier](research/iii-b2-adoption-and-inference-dossier.md)
