@@ -538,9 +538,15 @@ def candidate_contract(task):
         def check_units(candidate):
             return json.dumps(verify_units(source,candidate),indent=2)+"\n"
         return task["prompt"]+"\n"+json.dumps(source),check_units,["exact unit conversion, input IDs and order"]
-    path="research/specifications/iii-c-investment-worker-contract.md"
-    if (task["check"]!="proposal" or task["id"] not in ("iii-c-investment-engine","iii-c-investment-reference")
-        or task["specification"]!=path or task["allowed"]!=f"research/worker-proposals/{task['id']}.py"):
+    specs={
+        "iii-c-investment-engine":"research/specifications/iii-c-investment-worker-contract.md",
+        "iii-c-investment-reference":"research/specifications/iii-c-investment-worker-contract.md",
+        "iii-c-cap-kernel":"research/iii-c-integrated/capacity-worker-contract.md",
+        "iii-c-domestic-ledger":"research/iii-c-integrated/domestic-worker-contract.md",
+    }
+    path=specs.get(task["id"])
+    if (task["check"]!="proposal" or path is None or task["specification"]!=path
+        or task["allowed"]!=f"research/worker-proposals/{task['id']}.py"):
         raise Blocked("No authorization to send this specification or stage that proposal")
     source=approved(path)
     if len(source)>5600:
@@ -605,6 +611,10 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
     if model_role is not None:
         prompt,check,checks=candidate_contract(task)
         output_limit=output_budget(provider,task["check"])
+        requested=task.get("outputTokens",output_limit)
+        if type(requested) is not int or not 1024<=requested<=8192:
+            raise Blocked("Invalid output budget in the approved task board")
+        output_limit=min(output_limit,requested)
         timeout=min(task["timeoutSeconds"],60) if task["check"]=="units" else task["timeoutSeconds"]
         profile=request_profile(provider,model_role,prompt,output_limit,timeout)
         if not preserved:

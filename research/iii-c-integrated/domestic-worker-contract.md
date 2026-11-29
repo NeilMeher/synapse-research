@@ -1,0 +1,5 @@
+# III-C domestic value-added decomposition
+
+Implement a pure Python function solve(data) returning exact rational strings. Return Python source only. You can use fractions.Fraction. Files, networking, tool calls and external packages are outside scope.
+
+The input is a dict with keys A and d. A is a 2-by-2 array of nonnegative rational strings, d is a length-two array of nonnegative rational strings. Each string is a nonnegative canonical integer or a fraction with unsigned decimal numerator and positive denominator, with components at most nine digits. Parse exactly and raise ValueError on invalid inputs or if either column sum of A is at least one. Lists only. The convention is x = d + A x with rows denoting suppliers. Return {"gross_output": [str, str], "domestic_value_added": [str, str]} with component value added x[j] times one minus column j's sum. Reduce fractions, using integers without /1. Use exact simultaneous equations, preserve input, handle zero demand and asymmetry, and define only pure numerical code. The verifier uses a separate column/accounting check. Do not produce expected output or policy claims.
