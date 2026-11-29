@@ -277,3 +277,8 @@ A 4,096-world primary comparison found +0.0854 discounted buyer units [0.0473, 0
 ## Programme III-A.2 · Exact institutional continuation
 
 At matched cost 0.25, buyer 1 prefers enforceable effort verification (4.6000 vs 4.5000 with none and 4.2500 with transit). Transit gives greater welfare (11.7250 vs 10.9750 effort and 10.0625 none). An announcement alone did not change effort. Discretion does not support the report-contingent renewal. No delivery/transit renewal map induces work at the registered price. A higher installment and a biased prior are explicit boundaries. The Class A institutional milestone is complete, with a research-stage manuscript outline. No III-B investigation has begun. [Results](research/institutional-continuation-results.md)
+
+
+## Programme III-B · Matched-moment execution and strategic adoption
+
+REFLEX 003 is Class A exact. Tight dealer inventory rejects 2.16105 versus 2.14516 lots under the two matched joint laws, with zero under deep liquidity and a ranking reversal across centered widths. ALPHA DECAY 003 computes all unilateral access deviations and shows different pure equilibria when the cap or revelation changes. CONVERGENCE's bounded second-call game checks price-conditioned belief, duplicated evidence and net dealer execution. Field validation and human scientific review remain pending. [Financial results](research/reflex-endogenous-liquidity-results.md) · [Synthesis](research/financial-v3-dossier.md)

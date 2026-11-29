@@ -204,6 +204,38 @@
       "boundary": "Exact restricted game and discretionary counterfactuals. No field estimate or renegotiation-proof equilibrium."
     },
     {
+      "id": "reflex-active-inventory",
+      "lab": "REFLEX",
+      "class": "A",
+      "status": "Exact financial transmission",
+      "study": "reflex-endogenous-liquidity-003",
+      "archive": "research/evidence/reflex-endogenous-liquidity-003/study.json",
+      "report": "research/reflex-endogenous-liquidity-results.md",
+      "protocol": "research/reflex-endogenous-liquidity-protocol.md",
+      "claim": "The band was active under both moment-matched laws. The expected unfilled-lot ranking reverses across centered inventory limits.",
+      "metrics": [
+        [
+          "Primary interaction, lots",
+          "/contrast",
+          "scalar"
+        ],
+        [
+          "Shared band binds",
+          "/markets/shared/bandInventory/binding",
+          "fraction"
+        ],
+        [
+          "Beta band binds",
+          "/markets/beta/bandInventory/binding",
+          "fraction"
+        ]
+      ],
+      "verification": "python -B research/financial-v3/reference.py",
+      "assumption": "Exogenous fully funded requests and public opening inventory, fixed conditional signal laws.",
+      "objection": "Strategic order revision or dealer capacity concealed from observers could alter the comparison.",
+      "boundary": "Exact market accounting and prediction scores for this market. No observed financial or AI adoption effect."
+    },
+    {
       "id": "convergence-primary", "lab": "CONVERGENCE", "class": "B", "status": "Archived inconclusive comparison",
       "study": "convergence-confirmatory-001", "archive": "results/convergence-confirmatory.json",
       "report": "papers/convergence.md", "protocol": "research/convergence-confirmatory.md",

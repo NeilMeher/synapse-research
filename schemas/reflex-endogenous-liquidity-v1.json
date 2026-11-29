@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact financial market study",
+  "type": "object",
+  "required": [
+    "id",
+    "evidence",
+    "stage",
+    "moments",
+    "markets",
+    "contrast",
+    "cognition"
+  ],
+  "properties": {
+    "id": {
+      "const": "reflex-endogenous-liquidity-003"
+    },
+    "evidence": {
+      "const": "A"
+    },
+    "stage": {
+      "const": "exact"
+    },
+    "moments": {
+      "type": "object",
+      "required": [
+        "independent",
+        "shared",
+        "beta"
+      ],
+      "properties": {
+        "independent": {"$ref":"#/$defs/moments"},
+        "shared": {"$ref":"#/$defs/moments"},
+        "beta": {"$ref":"#/$defs/moments"}
+      },
+      "additionalProperties": false
+    },
+    "markets": {
+      "type": "object",
+      "required": [
+        "independent",
+        "shared",
+        "beta"
+      ],
+      "properties": {
+        "independent": {
+          "type": "object",
+          "required": [
+            "deepBayes",
+            "bandBayes",
+            "deepInventory",
+            "bandInventory",
+            "bandPrescribed",
+            "centerTight",
+            "centerWide"
+          ],
+          "properties": {
+            "deepBayes": {"$ref":"#/$defs/market"},
+            "bandBayes": {"$ref":"#/$defs/market"},
+            "deepInventory": {"$ref":"#/$defs/market"},
+            "bandInventory": {"$ref":"#/$defs/market"},
+            "bandPrescribed": {"$ref":"#/$defs/market"},
+            "centerTight": {"$ref":"#/$defs/market"},
+            "centerWide": {"$ref":"#/$defs/market"}
+          },
+          "additionalProperties": false
+        },
+        "shared": {
+          "type": "object",
+          "required": [
+            "deepBayes",
+            "bandBayes",
+            "deepInventory",
+            "bandInventory",
+            "bandPrescribed",
+            "centerTight",
+            "centerWide"
+          ],
+          "properties": {
+            "deepBayes": {"$ref":"#/$defs/market"},
+            "bandBayes": {"$ref":"#/$defs/market"},
+            "deepInventory": {"$ref":"#/$defs/market"},
+            "bandInventory": {"$ref":"#/$defs/market"},
+            "bandPrescribed": {"$ref":"#/$defs/market"},
+            "centerTight": {"$ref":"#/$defs/market"},
+            "centerWide": {"$ref":"#/$defs/market"}
+          },
+          "additionalProperties": false
+        },
+        "beta": {
+          "type": "object",
+          "required": [
+            "deepBayes",
+            "bandBayes",
+            "deepInventory",
+            "bandInventory",
+            "bandPrescribed",
+            "centerTight",
+            "centerWide"
+          ],
+          "properties": {
+            "deepBayes": {"$ref":"#/$defs/market"},
+            "bandBayes": {"$ref":"#/$defs/market"},
+            "deepInventory": {"$ref":"#/$defs/market"},
+            "bandInventory": {"$ref":"#/$defs/market"},
+            "bandPrescribed": {"$ref":"#/$defs/market"},
+            "centerTight": {"$ref":"#/$defs/market"},
+            "centerWide": {"$ref":"#/$defs/market"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "contrast": {"type":"number"},
+    "cognition": {
+      "type": "object",
+      "required": [
+        "independent",
+        "shared",
+        "beta"
+      ],
+      "properties": {
+        "independent": {"$ref":"#/$defs/feedback"},
+        "shared": {"$ref":"#/$defs/feedback"},
+        "beta": {"$ref":"#/$defs/feedback"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "moments": {
+      "type": "object",
+      "required": [
+        "mass",
+        "meanReliability",
+        "correlation",
+        "majority",
+        "unanimousError",
+        "unanimousCorrect",
+        "variance",
+        "third",
+        "exposure"
+      ],
+      "properties": {
+        "mass": {
+          "type": "array",
+          "items": {"type":"number","minimum":0,"maximum":1},
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "meanReliability": {"type":"number","minimum":0,"maximum":1},
+        "correlation": {"type":"number"},
+        "majority": {"type":"number","minimum":0,"maximum":1},
+        "unanimousError": {"type":"number","minimum":0,"maximum":1},
+        "unanimousCorrect": {"type":"number","minimum":0,"maximum":1},
+        "variance": {"type":"number","minimum":0},
+        "third": {"type":"number","minimum":0,"maximum":1},
+        "exposure": {
+          "type": "array",
+          "items": {"type":"number","minimum":0},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "market": {
+      "type": "object",
+      "required": [
+        "states",
+        "unfilled",
+        "binding",
+        "requestedNet",
+        "dealerLots",
+        "grossFilled",
+        "closingInventory",
+        "markMSE",
+        "priceMSE",
+        "quoteWedgeSquared",
+        "tailProbability",
+        "expectedShortfall",
+        "fees",
+        "ledger"
+      ],
+      "properties": {
+        "states": {
+          "enum": [
+            18,
+            36
+          ]
+        },
+        "unfilled": {"type":"number","minimum":0},
+        "binding": {"type":"number","minimum":0,"maximum":1},
+        "requestedNet": {"type":"number","minimum":0},
+        "dealerLots": {"type":"number","minimum":0},
+        "grossFilled": {"type":"number","minimum":0},
+        "closingInventory": {"type":"number","minimum":0},
+        "markMSE": {"type":"number","minimum":0},
+        "priceMSE": {"type":"number","minimum":0},
+        "quoteWedgeSquared": {"type":"number","minimum":0},
+        "tailProbability": {"type":"number","minimum":0,"maximum":1},
+        "expectedShortfall": {"type":"number","minimum":0},
+        "fees": {"type":"number","minimum":0},
+        "ledger": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/ledger"},
+          "minItems": 18,
+          "maxItems": 36
+        }
+      },
+      "additionalProperties": false
+    },
+    "ledger": {
+      "type": "object",
+      "required": [
+        "state",
+        "ones",
+        "skew",
+        "mass",
+        "requested",
+        "executed",
+        "unfilled",
+        "mark",
+        "price",
+        "nextSkew",
+        "cash",
+        "assets"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ones": {"type":"integer"},
+        "skew": {"type":"number"},
+        "mass": {"type":"number","minimum":0,"maximum":1},
+        "requested": {"type":"number"},
+        "executed": {"type":"number"},
+        "unfilled": {"type":"number","minimum":0},
+        "mark": {"type":"number"},
+        "price": {"type":"number"},
+        "nextSkew": {"type":"number"},
+        "cash": {
+          "type": "array",
+          "items": {"type":"number"},
+          "minItems": 10,
+          "maxItems": 10
+        },
+        "assets": {
+          "type": "array",
+          "items": {"type":"number"},
+          "minItems": 10,
+          "maxItems": 10
+        }
+      },
+      "additionalProperties": false
+    },
+    "feedback": {
+      "type": "object",
+      "required": [
+        "histories",
+        "metrics"
+      ],
+      "properties": {
+        "histories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "skew",
+              "report",
+              "mass",
+              "forecast"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 6
+        },
+        "metrics": {
+          "type": "object",
+          "required": [
+            "ignore",
+            "conditional",
+            "naive",
+            "distorted"
+          ],
+          "properties": {
+            "ignore": {"$ref":"#/$defs/metrics"},
+            "conditional": {"$ref":"#/$defs/metrics"},
+            "naive": {"$ref":"#/$defs/metrics"},
+            "distorted": {"$ref":"#/$defs/metrics"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "brier",
+        "exposure",
+        "unfilled",
+        "priceMSE",
+        "dealerLots"
+      ],
+      "properties": {
+        "brier": {"type":"number","minimum":0},
+        "exposure": {"type":"number","minimum":0},
+        "unfilled": {"type":"number","minimum":0},
+        "priceMSE": {"type":"number","minimum":0},
+        "dealerLots": {"type":"number","minimum":0}
+      },
+      "additionalProperties": false
+    }
+  }
+}

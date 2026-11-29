@@ -6,6 +6,7 @@
   <title>ALPHA DECAY · SYNAPSE</title>
   <link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./studies.css">
   <script type="module" src="./alpha-decay-view.mjs"></script>
+  <script type="module" src="./financial-v3-view.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -48,6 +49,18 @@
       <h2>Separate adopter count from deployed capital</h2>
       <p>At fixed 25% committed capital, two and four adopters produced the same marked return in every matched impact-2 episode. At two adopters, raising committed capital to 50% lowered the mean marked return by 166.84 basis points.</p>
       <div class="actions"><a class="quiet" href="./research/market-fragility-results.md">Matched allocation findings</a><a class="quiet" href="./reflex.html#market-dependence">Compare information laws</a><a class="quiet" href="./research/evidence/market-information-fragility-001/summary.json">Archived estimates</a></div>
+    </article>
+    <article class="result-panel study-block" id="strategic-adoption">
+      <h2>How much capital enters when fills are limited?</h2>
+      <p>Compare the pure equilibria of the verified access game. Each fund chooses whether to buy the same report and places a fixed, funded order if it enters.</p>
+      <div class="study-controls">
+        <label>Archived adoption regime <select id="adoption-regime" disabled><option value="deep" selected>Deep, benchmark quote</option><option value="band">Constrained inventory</option><option value="concentrated">Unequal lot capacities</option><option value="revealed">Dealer infers the report</option><option value="partition">Two four-lot accounts</option></select></label>
+      </div>
+      <p id="adoption-evidence" role="status">Loading the exact adoption comparison…</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Pure equilibrium outcomes">
+        <table><caption>Pure equilibria and incremental expected profits</caption><thead><tr><th scope="col">Adopting funds</th><th scope="col">Requested lots</th><th scope="col">Filled lots</th><th scope="col">Adopter profit, ticks</th><th scope="col">Price MSE, ticks²</th></tr></thead><tbody id="adoption-outcomes"></tbody></table>
+      </div>
+      <p><a href="./research/alpha-decay-strategic-adoption.md">Best responses and capacity</a> · <a href="./research/evidence/reflex-endogenous-liquidity-003/adoption.json">All strategic profiles</a></p>
     </article>
   </main>
 </body>

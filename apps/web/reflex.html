@@ -6,6 +6,7 @@
   <title>REFLEX · SYNAPSE</title>
   <link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./studies.css">
   <script type="module" src="./reflex-view.mjs"></script>
+  <script type="module" src="./financial-v3-view.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -53,6 +54,22 @@
         <table><caption>Prices and execution across paired episodes</caption><thead><tr><th scope="col">Signal law</th><th scope="col">Closing error (ticks)</th><th scope="col">20-tick error event</th><th scope="col">Unfilled quantity</th></tr></thead><tbody id="reflex-dependence-outcomes"></tbody></table>
       </div>
       <div class="actions"><a class="quiet" href="./research/market-fragility-results.md">Findings and assumptions</a><a class="quiet" href="./research/market-fragility-protocol.md">Frozen protocol</a><a class="quiet" href="./alpha-decay.html#capital-allocation">Capital versus headcount</a></div>
+    </article>
+    <article class="result-panel study-block" id="endogenous-liquidity">
+      <h2>When does the dealer’s inventory limit cut fills?</h2>
+      <p>Compare exact fills, pricing error and feedback. The shared and beta-mixture laws have the same accuracy and pair correlation.</p>
+      <div class="study-controls">
+        <label>Signal law <select id="liquidity-law" disabled><option value="independent">Independent</option><option value="shared" selected>Shared shock</option><option value="beta">Beta mixture</option></select></label>
+        <label>Archived mechanism <select id="liquidity-regime" disabled><option value="deepBayes">Deep accounting, Bayesian mark</option><option value="bandBayes">Active band, Bayesian mark</option><option value="deepInventory">Deep inventory reservation</option><option value="bandInventory" selected>Active inventory band</option><option value="bandPrescribed">Active band, preset price</option><option value="centerTight">Centered inventory, width 2</option><option value="centerWide">Centered inventory, width 6</option></select></label>
+      </div>
+      <p id="liquidity-evidence" role="status">Loading the exact financial results…</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Exact market outcomes">
+        <table><caption>Exact quantities and pricing errors per call</caption><thead><tr><th scope="col">Measurement</th><th scope="col">Archived value</th></tr></thead><tbody id="liquidity-outcomes"></tbody></table>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="How the first quote affects the second call">
+        <table><caption>Second call under the active inventory band</caption><thead><tr><th scope="col">Forecast rule</th><th scope="col">Brier score</th><th scope="col">Requested lots</th><th scope="col">Unfilled lots</th></tr></thead><tbody id="liquidity-feedback"></tbody></table>
+      </div>
+      <p><a href="./research/reflex-endogenous-liquidity-results.md">Exact results</a> · <a href="./research/financial-dependence-mathematics.md">Proof and worked bounds</a> · <a href="./research/financial-v3-dossier.md">Research dossier</a></p>
     </article>
   </main>
 </body>

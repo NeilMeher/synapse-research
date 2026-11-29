@@ -163,6 +163,12 @@ try {
           assert.equal(await page.locator("#mirage-risk-table tr").count(),5);
         }
         if (route==="reflex"){
+          await page.locator("#liquidity-evidence").filter({hasText:"58.62%"}).waitFor();
+          await page.locator("#liquidity-law").selectOption("beta");
+          assert.match(await page.locator("#liquidity-outcomes tr").first().textContent(),/2\.1452/);
+          await page.locator("#liquidity-regime").selectOption("deepBayes");
+          assert.match(await page.locator("#liquidity-outcomes tr").first().textContent(),/0\.0000/);
+          assert.equal(await page.locator("#liquidity-feedback tr").count(),4);
           await page.locator("#reflex-dependence-outcomes tr").first().waitFor();
           assert.match(await page.locator("#reflex-dependence-outcomes").textContent(),/23\.96%.*64\.06%/s);
           await page.locator("#reflex-dependence-case").selectOption("zero");
@@ -202,6 +208,11 @@ try {
           assert.equal(await page.getByRole("row",{name:/demo-injection/}).count(),0);
         }
         if (route==="alpha-decay"){
+          await page.locator("#adoption-evidence").filter({hasText:"4 pure equilibria"}).waitFor();
+          await page.locator("#adoption-regime").selectOption("band");
+          assert.match(await page.locator("#adoption-outcomes").textContent(),/1, 2, 3, 4.*8\.00.*4\.00/);
+          await page.locator("#adoption-regime").selectOption("revealed");
+          assert.match(await page.locator("#adoption-outcomes").textContent(),/None/);
           assert.match(await page.locator("#capital-allocation").textContent(),/166\.84 basis points/);
           await page.getByLabel("Scenario arm").selectOption("impact4-adopters-9");
           await page.getByLabel("Episode round").press("End");
@@ -542,7 +553,7 @@ try {
       await page.locator("#catalogue-direction").selectOption("Inconclusive");
       assert.deepEqual(await page.locator("#studies article:not([hidden]) h2").allTextContents(),["CONVERGENCE","NOESIS"]);
       await page.getByRole("link",{name:"Explore the claim ledger"}).click();
-      await page.locator("#claims-count").filter({hasText:"19 claims"}).waitFor();
+      await page.locator("#claims-count").filter({hasText:"20 claims"}).waitFor();
       await page.locator("#claim-lab option[value='ARTHA']").waitFor({state:"attached"});
       await page.locator("#claim-lab").selectOption("ARTHA");
       assert.match(await page.locator("#claim-results article:not([hidden])").textContent(),/59\.59%/);
@@ -749,7 +760,7 @@ try {
     console.log("503 ECHO public archive fallback passed");
     if(process.env.AXE_SCRIPT){
       const violations=[];
-      const scoped={"civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity, #institutional-continuation",
+      const scoped={"reflex.html":"#endogenous-liquidity","alpha-decay.html":"#strategic-adoption","civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity, #institutional-continuation",
         "reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation","nexus.html":"#capacity-study"};
       const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","claims.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
       for(const width of [390,1440]){

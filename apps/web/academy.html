@@ -415,6 +415,13 @@
       <details><summary>Practice and worked solution</summary><p>Compare one four-lot order with four one-lot orders under the stated quote rule, unchanged limits and enough cash and inventory. What changes if the maker has only three lots?</p><p>Both splits cost 416 ticks with all four fills. With three maker lots both splits cost 309 ticks and leave one lot unfilled. Competing orders, different limits or per-order fees can make headcount matter. This exercise holds those channels fixed.</p></details>
       <p><a href="./reflex.html#market-dependence">Compare archived signal laws and controls</a> · <a href="./alpha-decay.html#capital-allocation">Inspect committed capital and returns</a></p>
     </article>
+    <article class="result-panel study-block" id="financial-inventory-practice">
+      <h2>Inventory headroom, matched moments and strategic entry</h2>
+      <p>A dealer starting at skew j can supply signed net lots between j−h and j+h. Once opposing orders cross, the remaining net request Q can only fill inside this interval. The excess is a nonlinear loss, so matching means and covariance need not match the loss.</p>
+      <details><summary>Practice · Find headroom and the reservation price</summary><p>Let j=−2, h=4 and the residual buy request be eight lots. If the conditional mark is 100 and the squared-skew cost is C(j)=j², how many lots clear, and what price recovers the inventory cost?</p><p>At most two lots clear and six are unfilled. The dealer moves to j−e=−4. The cost increases by 16−4=12 ticks. The average reservation price is 100+12/2=106. A balanced book would cross without changing dealer inventory.</p></details>
+      <details><summary>Practice · Test a deviation before calling it an equilibrium</summary><p>In the deep access model an adopter with two lots earns 2(8−Q)−2 when aggregate requested lots are Q. Would a fourth fund enter when three are already trading?</p><p>Entering would make Q=8, with an expected gain of −2. The fund holds. An existing adopter that stays faces Q=6 and earns +2, so it stays. With a four-lot band and pro-rata allocations, the fourth fund fills one lot and earns 1(8−4)−2=2, so the conclusion changes.</p></details>
+      <p><a href="./reflex.html#endogenous-liquidity">Compare exact fills</a> · <a href="./research/financial-dependence-mathematics.md">Stop-loss proof and discrete tail risk</a></p>
+    </article>
   </main>
 </body>
 </html>

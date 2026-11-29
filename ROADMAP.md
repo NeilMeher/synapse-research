@@ -121,3 +121,8 @@ Programme III-A completed the bounded inspection timing, liquidity and public-in
 ## Programme III-A completed at its bounded milestone
 
 The exact continuation separates latent transit, hidden effort and credible incentives under a shared slot. Existing recovery archives remain intact. Competing capacity, financing and repeated self-enforcement are optional extensions. Field and manuscript claims need identification and human review. Await the dedicated Programme III-B directive before any execution. [Synthesis and handoff](research/institutional-continuation-dossier.md)
+
+
+## Financial focus closed at its bounded milestone
+
+Programme III-B completed a funded exact call market, active capacity experiment, strategic adoption game and one second-call feedback check. Endogenous funding cycles and unrestricted trading strategies are optional extensions. Public data do not identify the required order, inventory and forecast links. The next Programme III-C investigation awaits its own directive. [Handoff](research/financial-v3-dossier.md)

@@ -161,3 +161,10 @@ Adds the registered inspection timing experiment, matched masked and zero-inspec
 - Archive the independently verified one-slot game with distinct transit and effort channels and actual continuation choices under discretionary and binding renewal.
 - Publish matched private and social rankings, the 20 competing renewal maps and the announcement, capacity, commitment and belief controls.
 - Extend AXIOM to inspect archived decision histories and publish the institutional synthesis and owner defence.
+
+
+## v1.10.0 · Programme III-B financial complexity
+
+- Publish the exact matched-moment REFLEX call market with active dealer inventory, alternative quote rules and checked settlement.
+- Archive the ALPHA DECAY strategic-entry game, price feedback checks and negative results.
+- Extend the existing financial workbenches and Mathematical Academy. Preserve all earlier market and institutional archives.

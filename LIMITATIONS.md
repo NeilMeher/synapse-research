@@ -89,3 +89,8 @@ The timing planner knows the transit and diagnostic channels. Both paid policies
 ## Exact institution with two buyers and one shared slot
 
 Separate supply capacity and buyer 2's zero supplier margin remove a strategic back channel. The effort arm depends on an external covenant and fixed renewal margin. Discretionary choices are strict in the evaluated cases. Mixed supplier effort changes the likelihood at the tie. A larger current installment or biased buyer prior reverses specific comparisons. The work supports an exact restricted model. Field effects, bargaining, repeated renegotiation and language-model behavior remain outside its evidence. [Adversarial audit](research/institutional-continuation-audit.md)
+
+
+## Exact call market boundary
+
+Compulsory funded first orders, public inventory, a stated inventory disutility, pro-rata calls and a common prior jointly make the comparison tractable. A correct mark differs from an inventory-conditioned price and actual execution. No general trading equilibrium, leverage, liquidation, strategic first-round quotes, causal AI exposure, or real market risk was inferred. The adoption equilibrium is limited to fixed lot sizes and binary access. [Method and counterexamples](research/reflex-endogenous-liquidity-model.md)

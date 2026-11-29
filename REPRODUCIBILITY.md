@@ -257,3 +257,17 @@ node scripts/programme-evidence.mjs verify
 ```
 
 The Node replay checks both archived files byte for byte. A full checkout also matches the frozen configuration in Git. The historical checkpoint command confirms the declared freezes. The Python referee enumerates continuation strategies and checks rational joint state masses, both efforts, utilities and ledgers. Absolute tolerance is 1e-10 for the archived decimals. [Protocol](research/institutional-continuation-protocol.md) · [Exact results](research/institutional-continuation-results.md)
+
+
+## REFLEX 003 and ALPHA DECAY 003
+
+Protocol freeze `f2a623c4a0ce29d38b46bb9153f83990f15294a4`. Run the byte replay and independent rational checker:
+
+```sh
+node research/financial-v3/run.mjs verify
+python -B research/financial-v3/reference.py --details
+python -B scripts/check_schemas.py
+node scripts/programme-evidence.mjs verify
+```
+
+The archive uses exact finite support and no sampling. The Node runner uses the shared ECHO count law and computes posted ledgers. The independent Python implementation rebuilds closed-form probabilities and balances at 1e-10 absolute decimal tolerance. Both output SHA-256 digests are in the [manifest](research/evidence/reflex-endogenous-liquidity-003/manifest.json). [Protocol](research/reflex-endogenous-liquidity-protocol.md)

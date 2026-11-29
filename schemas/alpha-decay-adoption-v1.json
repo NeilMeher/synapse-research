@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact four-fund adoption cases",
+  "type": "object",
+  "required": [
+    "id",
+    "deep",
+    "band",
+    "concentrated",
+    "revealed",
+    "partition"
+  ],
+  "properties": {
+    "id": {
+      "const": "alpha-decay-strategic-adoption-003"
+    },
+    "deep": {"$ref":"#/$defs/game"},
+    "band": {"$ref":"#/$defs/game"},
+    "concentrated": {"$ref":"#/$defs/game"},
+    "revealed": {"$ref":"#/$defs/game"},
+    "partition": {"$ref":"#/$defs/game"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "game": {
+      "type": "object",
+      "required": [
+        "lots",
+        "limit",
+        "revealed",
+        "equilibria",
+        "maxProfit",
+        "profiles"
+      ],
+      "properties": {
+        "lots": {
+          "type": "array",
+          "items": {"type":"integer"},
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "limit": {"type":"integer"},
+        "revealed": {"type":"boolean"},
+        "equilibria": {
+          "type": "array",
+          "items": {"type":"integer"},
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "maxProfit": {
+          "type": "array",
+          "items": {"type":"integer"},
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "profiles": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/profile"},
+          "minItems": 4,
+          "maxItems": 16
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "mask",
+        "intended",
+        "executed",
+        "payoff",
+        "aggregate",
+        "priceMSE",
+        "flows"
+      ],
+      "properties": {
+        "mask": {"type":"integer"},
+        "intended": {"type":"integer"},
+        "executed": {"type":"number","minimum":0},
+        "payoff": {
+          "type": "array",
+          "items": {"type":"number"},
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "aggregate": {"type":"number"},
+        "priceMSE": {"type":"number","minimum":0},
+        "flows": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/cashFlow"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "cashFlow": {
+      "type": "object",
+      "required": [
+        "signal",
+        "price",
+        "executed",
+        "cash",
+        "assets"
+      ],
+      "properties": {
+        "signal": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "price": {"type":"number"},
+        "executed": {
+          "type": "array",
+          "items": {"type":"number"},
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "cash": {
+          "type": "array",
+          "items": {"type":"number"},
+          "minItems": 4,
+          "maxItems": 6
+        },
+        "assets": {
+          "type": "array",
+          "items": {"type":"number"},
+          "minItems": 4,
+          "maxItems": 6
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

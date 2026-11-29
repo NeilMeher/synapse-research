@@ -187,6 +187,7 @@ const institutionId="institutional-trust-dynamics-001";
 const recoveryId="institutional-selective-learning-003";
 const continuationId="institutional-continuation-game-001";
 const marketId="market-information-fragility-001";
+const financialId="reflex-endogenous-liquidity-003";
 const infrastructureId="nexus-ai-transition-002";
 for(const [id,evidence,directory] of [
   [hindiId,"F","empirical/archives/"+hindiId+"/"],
@@ -206,6 +207,7 @@ for(const [id,evidence,directory] of [
   [recoveryId,"B","research/evidence/"+recoveryId+"/"],
   [continuationId,"A","research/evidence/"+continuationId+"/"],
   [marketId,"B","research/evidence/"+marketId+"/"],
+  [financialId,"A","research/evidence/"+financialId+"/"],
   [infrastructureId,"C","research/evidence/"+infrastructureId+"/"],
 ]){
   const manifest=JSON.parse(text(directory+"manifest.json"));
@@ -242,6 +244,7 @@ for(const [id,evidence,directory] of [
     [recoveryId]:"research/institutional-recovery/protocol.json",
     [continuationId]:"research/institutional-continuation/protocol.json",
     [marketId]:"research/market-fragility/protocol.json",
+    [financialId]:"research/financial-v3/protocol.json",
     [infrastructureId]:"research/infrastructure-capacity/protocol.json",
   }[id];
   if(protocolPath){
@@ -285,6 +288,7 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["institutional-recovery",["protocol.json","development.json","development-summary.json","contracts.json","run.mjs","reference.py"]],
   ["institutional-continuation",["protocol.json","run.mjs","reference.py"]],
   ["market-fragility",["protocol.json","run.mjs","reference.py"]],
+  ["financial-v3",["protocol.json","development.json","run.mjs","reference.py"]],
   ["infrastructure-capacity",["protocol.json","run.mjs","reference.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
@@ -303,12 +307,16 @@ copies.push(["engine/institutional-recovery.mjs","engine/institutional-recovery.
 copies.push(["engine/institutional-contracts.mjs","engine/institutional-contracts.mjs"]);
 copies.push(["engine/institutional-continuation.mjs","engine/institutional-continuation.mjs"]);
 copies.push(["engine/market-fragility.mjs","engine/market-fragility.mjs"]);
+copies.push(["engine/endogenous-liquidity.mjs","engine/endogenous-liquidity.mjs"]);
 copies.push(["engine/infrastructure-capacity.mjs","engine/infrastructure-capacity.mjs"]);
 for(const name of ["reference_artha.py","reference_energia.py"])copies.push(["scripts/"+name,"scripts/"+name]);
 copies.push(["schemas/episteme-multiclaim-summary-v1.json","schemas/episteme-multiclaim-summary-v1.json"]);
 copies.push(["schemas/matched-synthetic-summary-v1.json","schemas/matched-synthetic-summary-v1.json"]);
 copies.push(["schemas/institutional-recovery-v1.json","schemas/institutional-recovery-v1.json"]);
 copies.push(["schemas/institutional-continuation-v1.json","schemas/institutional-continuation-v1.json"]);
+for(const name of ["reflex-endogenous-liquidity-v1","alpha-decay-adoption-v1"]){
+  copies.push(["schemas/"+name+".json","schemas/"+name+".json"]);
+}
 copies.push(["schemas/infrastructure-capacity-v1.json","schemas/infrastructure-capacity-v1.json"]);
 copies.push(["schemas/morpheus-audit-summary-v1.json","schemas/morpheus-audit-summary-v1.json"]);
 copies.push(["schemas/echo-hindi-paired-v1.json","schemas/echo-hindi-paired-v1.json"]);
@@ -397,7 +405,8 @@ writeFileSync(output("release.json"), JSON.stringify({
     {id:recoveryId,evidence:"B",stage:"confirmatory",
       companions:[{id:"axiom-institutional-contracts-003",evidence:"A"},{id:"institutional-information-externalities-001",evidence:"A"}]},
     {id:continuationId,evidence:"A",stage:"exact"}],
-  marketStudies:[{id:marketId,evidence:"B",stage:"confirmatory"}],
+  marketStudies:[{id:marketId,evidence:"B",stage:"confirmatory"},
+    {id:financialId,evidence:"A",stage:"exact",companions:[{id:"alpha-decay-strategic-adoption-003",evidence:"A"}]}],
   infrastructureStudies:[{id:infrastructureId,evidence:"C",stage:"deterministic-scenario"}],
   claimLedger:{version:ledger.version,claims:ledger.claims.length,humanReview:ledger.humanReview},
 })+"\n");

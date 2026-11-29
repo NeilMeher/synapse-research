@@ -91,3 +91,8 @@ The owner requested stronger institutional theory, equal-resource comparisons an
 ## Programme III-A.2 · Strategic information
 
 Bayesian observation design, incentive compatibility, self-enforcement and private versus social value are established. The exact application combines a delivery-affecting covenant and a separate diagnostic under a single slot. Under an additive delivery increment, even randomized renewal rules that use both transit and delivery are insufficient at the registered terms. The checks include stronger current rewards, biased beliefs and promises subject to actual discretion. Candidate institutional methods section. Standalone originality and field validity remain open. [Literature](research/institutional-continuation-literature.md) · [Audit](research/institutional-continuation-audit.md)
+
+
+## Programme III-B · Financial transmission and adoption
+
+The covariance and conditional valuation results are established. The exact application identifies a capacity-dependent ranking reversal under matched first and second moments, a change in strategic entry under actually binding inventory, and a null on fills despite stronger feedback-induced demand. The result supports a technical report or monograph chapter. A standalone manuscript requires specialist originality and strategic-model review. [Closest literature](research/financial-v3-literature.md) · [Adversarial assessment](research/financial-v3-scientific-audit.md)

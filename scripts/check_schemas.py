@@ -33,6 +33,8 @@ FAMILIES = {
     "infrastructure-capacity-v1": ("research/evidence/nexus-ai-transition-002/summary.json",),
     "institutional-recovery-v1": ("research/evidence/institutional-selective-learning-003/summary.json",),
     "institutional-continuation-v1": ("research/evidence/institutional-continuation-game-001/game.json",),
+    "reflex-endogenous-liquidity-v1": ("research/evidence/reflex-endogenous-liquidity-003/study.json",),
+    "alpha-decay-adoption-v1": ("research/evidence/reflex-endogenous-liquidity-003/adoption.json",),
 }
 
 for name, paths in FAMILIES.items():
