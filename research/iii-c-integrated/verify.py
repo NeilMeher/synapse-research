@@ -5,7 +5,7 @@ from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 from capacity import solve as capacity
 from reference import evaluate as reference
@@ -89,12 +89,18 @@ def main():
     if args.record:
         if archive.exists():
             raise SystemExit("Archive already exists")
-        with TemporaryDirectory(prefix=".record-",dir=ROOT) as tmp:
-            prepared = Path(tmp)/"archive"
-            prepared.mkdir()
+        prepared = ROOT/f".record-{uuid4().hex}"
+        # A normal directory inherits the workspace ACL on Windows.
+        prepared.mkdir()
+        try:
             (prepared/"results.json").write_bytes(results)
             (prepared/"manifest.json").write_bytes(manifest)
             prepared.rename(archive)
+        finally:
+            if prepared.exists():
+                (prepared/"results.json").unlink(missing_ok=True)
+                (prepared/"manifest.json").unlink(missing_ok=True)
+                prepared.rmdir()
     elif (archive/"results.json").read_bytes()!=results or (archive/"manifest.json").read_bytes()!=manifest:
         raise AssertionError("Integrated archive differs from independent replay")
     print(json.dumps({"kernel_checks":counts,"reference_policies":policies,
