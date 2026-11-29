@@ -5,7 +5,7 @@ import {posix} from "node:path";
 import {validateResults} from "../engine/contracts.mjs";
 import {journeys,laboratories,researchStudies,registryVersion} from "../apps/web/research-registry.mjs";
 import {buildKnowledge,evidenceClass,findings,keyMeasurements} from "../apps/web/knowledge.mjs";
-import {verifiedClaims} from "./programme-evidence.mjs";
+import {archiveInventory,verifiedClaims} from "./programme-evidence.mjs";
 
 const root = new URL("../", import.meta.url);
 const from = path => new URL(path, root);
@@ -289,7 +289,12 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["institutional-continuation",["protocol.json","run.mjs","reference.py"]],
   ["market-fragility",["protocol.json","run.mjs","reference.py"]],
   ["financial-v3",["protocol.json","development.json","run.mjs","reference.py"]],
-  ["infrastructure-capacity",["protocol.json","run.mjs","reference.py"]]]){
+  ["infrastructure-capacity",["protocol.json","run.mjs","reference.py"]],
+  ["iii-c-integrated",["protocol.md","protocol.json","domestic-worker-contract.md","review.md",
+    "capacity.py","study.py","reference.py","verify.py","verify_domestic.py","archive/results.json","archive/manifest.json"]],
+  ["iii-c-information",["protocol.md","protocol.json","worker-contract.md","kernel.py","reference.py","study.py","verify.py"]],
+  ["iii-c-supplier",["protocol.md","protocol.json","run.py"]],
+  ["iii-c-ledger",["protocol.md","protocol.json","run.py","solver.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
     copies.push([path,path]);
@@ -327,6 +332,13 @@ for (const file of ["REPRODUCIBILITY.md", "PORTFOLIO_AUDIT.md", "CONTRIBUTION_RE
   copies.push([file, "docs/" + file], [file, file]);
 }
 copies.push(["LICENSE","LICENSE"]);
+const iiiCStudies = ["iii-c-imperfect-information-001","iii-c-supplier-dependence-001","iii-c-import-accounts-001"];
+const inventory = archiveInventory();
+for(const id of iiiCStudies){
+  const entry=inventory.research.find(item=>item.id===id);
+  if(!entry)throw new Error("Missing verified III-C evidence "+id);
+  for(const path of [entry.manifest,...entry.outputs.map(output=>output.path)])copies.push([path,path]);
+}
 for (const [source, target] of copies) {
   const directory = posix.dirname(target);
   mkdirSync(output(directory === "." ? "" : directory + "/"), {recursive:true});
@@ -334,7 +346,7 @@ for (const [source, target] of copies) {
 }
 const escape=value=>value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const link=(label,path)=>'<a href="./'+escape(path)+'">'+escape(label)+'</a>';
-const ledger=verifiedClaims();
+const ledger=verifiedClaims(inventory);
 const formatValue=(value,format)=>{
   if(typeof value==="string")return value;
   const options=format==="usd"?{style:"currency",currency:"USD",maximumFractionDigits:0}:
@@ -407,7 +419,8 @@ writeFileSync(output("release.json"), JSON.stringify({
     {id:continuationId,evidence:"A",stage:"exact"}],
   marketStudies:[{id:marketId,evidence:"B",stage:"confirmatory"},
     {id:financialId,evidence:"A",stage:"exact",companions:[{id:"alpha-decay-strategic-adoption-003",evidence:"A"}]}],
-  infrastructureStudies:[{id:infrastructureId,evidence:"C",stage:"deterministic-scenario"}],
+  infrastructureStudies:[{id:infrastructureId,evidence:"C",stage:"deterministic-scenario"},
+    ...iiiCStudies.map(id=>({id,evidence:"C",stage:"exact-scenario"}))],
   claimLedger:{version:ledger.version,claims:ledger.claims.length,humanReview:ledger.humanReview},
 })+"\n");
 const anchors = new Map();

@@ -1,0 +1,1256 @@
+{
+  "acceptance": {
+    "malformedInputs": 9,
+    "zeroMassSignal": 1
+  },
+  "independentEnumeration": {
+    "distinctScoreCombinations": 534934,
+    "purePolicies": 5831147
+  },
+  "menus": {
+    "both_sources": {
+      "1": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "1/2",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1/2"
+          },
+          "1/2": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "1/4"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "3/8"
+          },
+          "3/8": {
+            "decision": "buy-signal",
+            "surplus": "1/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "9/2"
+      },
+      "1/2": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "11/12": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "1/48",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1/48"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-23/48"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-11/48"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-5/48"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-17/48"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "193/48"
+      },
+      "19/20": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "17/80",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "17/80"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-23/80"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-3/80"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "7/80"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-13/80"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "337/80"
+      },
+      "21/23": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2",
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "22/23": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "1/4",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1/4"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/4": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "17/4"
+      },
+      "24/25": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "27/100",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "27/100"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-23/100"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "1/50"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "29/200"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-21/200"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "427/100"
+      },
+      "3/4": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "39/40": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "57/160",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "57/160"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-23/160"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "17/160"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "37/160"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/160"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "697/160"
+      },
+      "49/50": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "77/200",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "77/200"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-23/200"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "27/200"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "13/50"
+          },
+          "3/8": {
+            "decision": "buy-signal",
+            "surplus": "1/100"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "alternative:2"
+          ]
+        },
+        "signalValue": "877/200"
+      },
+      "9/10": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "concurrency": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "full_revelation": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "1/2",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1/2"
+          },
+          "1/2": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "1/4"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "3/8"
+          },
+          "3/8": {
+            "decision": "buy-signal",
+            "surplus": "1/8"
+          }
+        },
+        "signalActions": {
+          "ample/ample/high": [
+            "alternative:2"
+          ],
+          "ample/ample/low": [
+            "alternative:2",
+            "local:1"
+          ],
+          "ample/tight/high": [
+            "local:1"
+          ],
+          "ample/tight/low": [
+            "local:1"
+          ],
+          "scarce/ample/high": [
+            "local:1"
+          ],
+          "scarce/ample/low": [
+            "alternative:2",
+            "local:1"
+          ],
+          "scarce/tight/high": [
+            "local:1"
+          ],
+          "scarce/tight/low": [
+            "local:1"
+          ]
+        },
+        "signalValue": "9/2"
+      }
+    },
+    "local_only": {
+      "1": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "1/2": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "11/12": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "19/20": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "21/23": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "22/23": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "24/25": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "3/4": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "39/40": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "49/50": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "9/10": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "concurrency": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "local:1"
+          ],
+          "positive": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      },
+      "full_revelation": {
+        "blindActions": [
+          "local:1"
+        ],
+        "blindValue": "4",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "ample/ample/high": [
+            "local:1"
+          ],
+          "ample/ample/low": [
+            "local:1"
+          ],
+          "ample/tight/high": [
+            "local:1"
+          ],
+          "ample/tight/low": [
+            "local:1"
+          ],
+          "scarce/ample/high": [
+            "local:1"
+          ],
+          "scarce/ample/low": [
+            "local:1"
+          ],
+          "scarce/tight/high": [
+            "local:1"
+          ],
+          "scarce/tight/low": [
+            "local:1"
+          ]
+        },
+        "signalValue": "4"
+      }
+    },
+    "negative_investment": {
+      "full_revelation": {
+        "blindActions": [
+          "hold"
+        ],
+        "blindValue": "0",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "high": [
+            "hold"
+          ],
+          "low": [
+            "hold"
+          ]
+        },
+        "signalValue": "0"
+      }
+    },
+    "outside_after": {
+      "3/4": {
+        "blindActions": [
+          "sure"
+        ],
+        "blindValue": "3",
+        "evsi": "0",
+        "fees": {
+          "0": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/2"
+          },
+          "1/4": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-3/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "sure"
+          ],
+          "positive": [
+            "sure"
+          ]
+        },
+        "signalValue": "3"
+      },
+      "full_revelation": {
+        "blindActions": [
+          "sure"
+        ],
+        "blindValue": "3",
+        "evsi": "1/2",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1/2"
+          },
+          "1/2": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "1/4"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "3/8"
+          },
+          "3/8": {
+            "decision": "buy-signal",
+            "surplus": "1/8"
+          }
+        },
+        "signalActions": {
+          "high": [
+            "risky"
+          ],
+          "low": [
+            "sure"
+          ]
+        },
+        "signalValue": "7/2"
+      }
+    },
+    "outside_before": {
+      "3/4": {
+        "blindActions": [
+          "risky"
+        ],
+        "blindValue": "1",
+        "evsi": "1/4",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1/4"
+          },
+          "1/2": {
+            "decision": "blind",
+            "surplus": "-1/4"
+          },
+          "1/4": {
+            "decision": "tie",
+            "surplus": "0"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "1/8"
+          },
+          "3/8": {
+            "decision": "blind",
+            "surplus": "-1/8"
+          }
+        },
+        "signalActions": {
+          "negative": [
+            "hold"
+          ],
+          "positive": [
+            "risky"
+          ]
+        },
+        "signalValue": "5/4"
+      },
+      "full_revelation": {
+        "blindActions": [
+          "risky"
+        ],
+        "blindValue": "1",
+        "evsi": "1",
+        "fees": {
+          "0": {
+            "decision": "buy-signal",
+            "surplus": "1"
+          },
+          "1/2": {
+            "decision": "buy-signal",
+            "surplus": "1/2"
+          },
+          "1/4": {
+            "decision": "buy-signal",
+            "surplus": "3/4"
+          },
+          "1/8": {
+            "decision": "buy-signal",
+            "surplus": "7/8"
+          },
+          "3/8": {
+            "decision": "buy-signal",
+            "surplus": "5/8"
+          }
+        },
+        "signalActions": {
+          "high": [
+            "risky"
+          ],
+          "low": [
+            "hold"
+          ]
+        },
+        "signalValue": "2"
+      }
+    }
+  },
+  "registeredRows": 31,
+  "states": [
+    "ample/ample/high",
+    "ample/ample/low",
+    "ample/tight/high",
+    "ample/tight/low",
+    "scarce/ample/high",
+    "scarce/ample/low",
+    "scarce/tight/high",
+    "scarce/tight/low"
+  ],
+  "thresholds": {
+    "perfectConcurrencyEVSI": "0",
+    "perfectTargetEVSI": "1/2",
+    "positiveSignalSwitch": "21/23",
+    "purchaseAtQuarterFee": "22/23"
+  }
+}

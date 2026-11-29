@@ -1,0 +1,48 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "files": [
+      {
+        "bytes": 958,
+        "path": "research/iii-c-information/protocol.json",
+        "sha256": "d8b7ce421142939e999551c37d380a6f5e100f4aeb556ce3f5f18918f3cb549e"
+      },
+      {
+        "bytes": 3131,
+        "path": "research/iii-c-information/protocol.md",
+        "sha256": "b728e5eac4ccad1633520c33561db8e322c2baf4adee743a75546a026345c472"
+      },
+      {
+        "bytes": 1426,
+        "path": "research/iii-c-information/worker-contract.md",
+        "sha256": "c2fc5b9074871703fb82a8a4f95003c25357e6ee01a3b29c611726d2beb6aeb7"
+      }
+    ],
+    "revision": "19461fc5867f6004d1cd8e9ff26d87245884a85d"
+  },
+  "id": "iii-c-imperfect-information-001",
+  "inherited": [
+    {
+      "bytes": 565,
+      "path": "research/iii-c-integrated/protocol.json",
+      "sha256": "26d73d9fcf9e161d689b2b42e8b4708d39e424ac1035be965ed9d04bd6469dae"
+    },
+    {
+      "bytes": 5980,
+      "path": "research/iii-c-integrated/archive/results.json",
+      "sha256": "7e6f395b1821fa60d646d344e34859740e309b3e8fc50968afbf39bc07051107"
+    }
+  ],
+  "outputs": {
+    "results.json": {
+      "bytes": 27056,
+      "sha256": "e65e9b40912982a129a24bdf134556f562209669b678795ee358e3b098e31f22"
+    }
+  },
+  "sources": {
+    "kernel.py": "cfcfe81d49f0143a5d620c55828adf7ea3089d34b4d6086a646eee79149e53d0",
+    "reference.py": "7b1e9fe99d229462efe2b113c788365bdfb2321c814477f9f4b7d3cfe834b238",
+    "study.py": "634fffcc40239db6bc4d211e0903b341b28a7cf6881d73009780d2a21a234ecd",
+    "verify.py": "e5a680e9d3bb8a9686a6887e2c6c31950e9eaa5f5029e933a8452ecd3632617a"
+  }
+}

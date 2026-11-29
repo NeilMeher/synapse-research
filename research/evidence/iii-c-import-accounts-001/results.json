@@ -1,0 +1,138 @@
+{
+  "accounts": 8,
+  "contractAcceptance": {
+    "invalid": 10,
+    "procurementBills": 4,
+    "valid": 8
+  },
+  "rows": {
+    "alternative|base|closed": {
+      "directEquipmentImports": "5",
+      "domesticIntermediate": "409/217",
+      "domesticValueAdded": "3",
+      "finalSpend": "8",
+      "gross": [
+        "380/217",
+        "680/217"
+      ],
+      "grossTotal": "1060/217",
+      "intermediateImports": "0",
+      "valueAdded": [
+        "209/217",
+        "442/217"
+      ]
+    },
+    "alternative|base|imported": {
+      "directEquipmentImports": "5",
+      "domesticIntermediate": "409/217",
+      "domesticValueAdded": "477/217",
+      "finalSpend": "8",
+      "gross": [
+        "380/217",
+        "680/217"
+      ],
+      "grossTotal": "1060/217",
+      "intermediateImports": "174/217",
+      "valueAdded": [
+        "171/217",
+        "306/217"
+      ]
+    },
+    "alternative|strengthened|closed": {
+      "directEquipmentImports": "5",
+      "domesticIntermediate": "27/11",
+      "domesticValueAdded": "3",
+      "finalSpend": "8",
+      "gross": [
+        "460/209",
+        "680/209"
+      ],
+      "grossTotal": "60/11",
+      "intermediateImports": "0",
+      "valueAdded": [
+        "23/19",
+        "34/19"
+      ]
+    },
+    "alternative|strengthened|imported": {
+      "directEquipmentImports": "5",
+      "domesticIntermediate": "27/11",
+      "domesticValueAdded": "445/209",
+      "finalSpend": "8",
+      "gross": [
+        "460/209",
+        "680/209"
+      ],
+      "grossTotal": "60/11",
+      "intermediateImports": "182/209",
+      "valueAdded": [
+        "207/209",
+        "238/209"
+      ]
+    },
+    "local|base|closed": {
+      "directEquipmentImports": "1",
+      "domesticIntermediate": "898/217",
+      "domesticValueAdded": "6",
+      "finalSpend": "7",
+      "gross": [
+        "1280/217",
+        "920/217"
+      ],
+      "grossTotal": "2200/217",
+      "intermediateImports": "0",
+      "valueAdded": [
+        "704/217",
+        "598/217"
+      ]
+    },
+    "local|base|imported": {
+      "directEquipmentImports": "1",
+      "domesticIntermediate": "898/217",
+      "domesticValueAdded": "990/217",
+      "finalSpend": "7",
+      "gross": [
+        "1280/217",
+        "920/217"
+      ],
+      "grossTotal": "2200/217",
+      "intermediateImports": "312/217",
+      "valueAdded": [
+        "576/217",
+        "414/217"
+      ]
+    },
+    "local|strengthened|closed": {
+      "directEquipmentImports": "1",
+      "domesticIntermediate": "54/11",
+      "domesticValueAdded": "6",
+      "finalSpend": "7",
+      "gross": [
+        "1360/209",
+        "920/209"
+      ],
+      "grossTotal": "120/11",
+      "intermediateImports": "0",
+      "valueAdded": [
+        "68/19",
+        "46/19"
+      ]
+    },
+    "local|strengthened|imported": {
+      "directEquipmentImports": "1",
+      "domesticIntermediate": "54/11",
+      "domesticValueAdded": "934/209",
+      "finalSpend": "7",
+      "gross": [
+        "1360/209",
+        "920/209"
+      ],
+      "grossTotal": "120/11",
+      "intermediateImports": "320/209",
+      "valueAdded": [
+        "612/209",
+        "322/209"
+      ]
+    }
+  }
+}

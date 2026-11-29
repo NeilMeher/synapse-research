@@ -94,3 +94,7 @@ Separate supply capacity and buyer 2's zero supplier margin remove a strategic b
 ## Exact call market boundary
 
 Compulsory funded first orders, public inventory, a stated inventory disutility, pro-rata calls and a common prior jointly make the comparison tractable. A correct mark differs from an inventory-conditioned price and actual execution. No general trading equilibrium, leverage, liquidation, strategic first-round quotes, causal AI exposure, or real market risk was inferred. The adoption equilibrium is limited to fixed lot sizes and binary access. [Method and counterexamples](research/reflex-endogenous-liquidity-model.md)
+
+## Programme III-C first-batch limits
+
+The imperfect-information thresholds inherit a single eight-state payoff law and one deliberately targeted signal. The supplier reversal uses matched marginal uptime, two fully specified equipment sources and partial fulfillment under stated revenue curves. The output and value-added divergence uses two illustrative producer accounts with fixed import coefficients and no empirical industry mapping. Independent numerical verification establishes conditional identities. External calibration, temporal service reliability, novelty and human review remain open. [Adversarial notes and evidence](research/iii-c-first-batch-dossier.md)

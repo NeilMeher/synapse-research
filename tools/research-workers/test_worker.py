@@ -56,6 +56,20 @@ class WorkerChecks(unittest.TestCase):
                 self.assertIsNone(answer)
                 self.assertIn("failure",receipt)
 
+    def test_super_proposal_requires_reasoning_control_and_preserves_free_routing(self):
+        model, endpoint = provider_routes.ROUTES["openrouter"]["super"]
+        ordinary = provider_routes.payload("openrouter",model,endpoint,"text",4096)
+        proposal = provider_routes.payload("openrouter",model,endpoint,"text",4096,task_kind="proposal")
+        self.assertNotIn("reasoning",ordinary)
+        self.assertEqual(proposal["reasoning"],{"enabled":False})
+        self.assertEqual(proposal["provider"]["only"],["nvidia"])
+        self.assertTrue(proposal["provider"]["require_parameters"])
+        self.assertFalse(proposal["provider"]["allow_fallbacks"])
+        self.assertEqual(proposal["provider"]["max_price"],ordinary["provider"]["max_price"])
+        before = worker.request_profile("openrouter","super","text",4096,75)
+        recovered = worker.request_profile("openrouter","super","text",4096,75,task_kind="proposal")
+        self.assertNotEqual(before["requestProfileSHA256"],recovered["requestProfileSHA256"])
+
     def test_completion_distinguishes_length_model_and_malformed_content(self):
         model, endpoint = provider_routes.ROUTES["openrouter"]["ultra"]
         route = {"model":model,"endpoint":endpoint}

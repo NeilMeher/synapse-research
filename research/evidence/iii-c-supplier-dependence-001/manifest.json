@@ -1,0 +1,18 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "79b1b4f62110767fbe39f79bb12492466e549b02",
+    "sha256": {
+      "research/iii-c-supplier/protocol.json": "b1958939f45da6eb017c465d1765179e3dbbf29576c54f1b2aa0bde3b22d5f4d",
+      "research/iii-c-supplier/protocol.md": "10d97a745b7942bb435d659dd2e262fc9fd4bc867e74b7acba9903e1aeb0a393"
+    }
+  },
+  "id": "iii-c-supplier-dependence-001",
+  "outputs": {
+    "results.json": {
+      "bytes": 237753,
+      "sha256": "62ce25f7d75213449bdcee0a050c6068d868c652c2e49d0a78acb7d2993ba1c4"
+    }
+  },
+  "sourceSha256": "9292e93ca3947df251bba5ba9d1361b60ecf8c52726895c7adfcf1b3c3e08a31"
+}

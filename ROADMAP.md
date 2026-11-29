@@ -126,3 +126,7 @@ The exact continuation separates latent transit, hidden effort and credible ince
 ## Financial focus closed at its bounded milestone
 
 Programme III-B completed a funded exact call market, active capacity experiment, strategic adoption game and one second-call feedback check. Endogenous funding cycles and unrestricted trading strategies are optional extensions. Public data do not identify the required order, inventory and forecast links. The next Programme III-C investigation awaits its own directive. [Handoff](research/financial-v3-dossier.md)
+
+## Current master research roadmap
+
+Use the [versioned master roadmap](research/master-roadmap.md) for the advanced programme sequence. III-C.1 through III-C.3 have exact local results with computational verification. The next gate is temporal workload feasibility, followed by a matched integrated policy comparison and scoped release. III-B.2 remains the next major investigation after III-C.

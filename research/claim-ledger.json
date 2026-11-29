@@ -278,6 +278,107 @@
       "assumption": "Disjoint initial procurement mapped at a common scenario producer-value basis.",
       "objection": "No opportunity cost or counterfactual welfare calculation values the economic effects.",
       "boundary": "A project and accounting comparison. No financing, growth or public subsidy decision follows from the result."
+    },
+    {
+      "id": "nexus-action-dependent-evsi",
+      "lab": "NEXUS",
+      "class": "C",
+      "status": "Verified exact scenario",
+      "study": "iii-c-imperfect-information-001",
+      "archive": "research/evidence/iii-c-imperfect-information-001/results.json",
+      "report": "research/iii-c-first-batch-dossier.md",
+      "protocol": "research/iii-c-information/protocol.md",
+      "claim": "The registered two-source rack menu switches on a favorable signal above 21/23 accuracy. Perfect concurrency alone is not actionable.",
+      "metrics": [
+        [
+          "Strict switch boundary",
+          "/thresholds/positiveSignalSwitch",
+          "scalar"
+        ],
+        [
+          "Quarter-fee purchase boundary",
+          "/thresholds/purchaseAtQuarterFee",
+          "scalar"
+        ],
+        [
+          "Perfect concurrency EVSI",
+          "/thresholds/perfectConcurrencyEVSI",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-c-information/verify.py verify",
+      "assumption": "Equiprobable frozen rack states, one symmetric target classifier, fixed penalties and the specified commitment menu.",
+      "objection": "Different priors, costs or signal targets may move or erase the thresholds.",
+      "boundary": "One-date exact scenario. No field-calibrated accuracy or service claim."
+    },
+    {
+      "id": "nexus-matched-supplier-curvature",
+      "lab": "NEXUS",
+      "class": "C",
+      "status": "Verified exact scenario",
+      "study": "iii-c-supplier-dependence-001",
+      "archive": "research/evidence/iii-c-supplier-dependence-001/results.json",
+      "report": "research/iii-c-first-batch-dossier.md",
+      "protocol": "research/iii-c-supplier/protocol.md",
+      "claim": "At equal marginal uptime and matched two-rack commitments, independent sourcing changes payoff by +9/16, zero or ?9/16 according to the registered workload curvature.",
+      "metrics": [
+        [
+          "Diminishing premium",
+          "/rows/diminishing|9~116|0|1/diversificationPremium",
+          "scalar"
+        ],
+        [
+          "Linear premium",
+          "/rows/linear|9~116|0|1/diversificationPremium",
+          "scalar"
+        ],
+        [
+          "Complementary premium",
+          "/rows/complementary|9~116|0|1/diversificationPremium",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-c-supplier/run.py verify",
+      "assumption": "Hypothetical shared physical limit, equal uptime and benchmark price and quality, with usable partial delivery.",
+      "objection": "Common failure, an alternative premium or a quality discount can eliminate or reverse the gain.",
+      "boundary": "Matched order comparison. Choice of total order size is reported separately."
+    },
+    {
+      "id": "artha-import-account-divergence",
+      "lab": "ARTHA",
+      "class": "C",
+      "status": "Verified exact accounting scenario",
+      "study": "iii-c-import-accounts-001",
+      "archive": "research/evidence/iii-c-import-accounts-001/results.json",
+      "report": "research/iii-c-first-batch-dossier.md",
+      "protocol": "research/iii-c-ledger/protocol.md",
+      "claim": "In the registered local-heavy import-account pair, the stronger domestic input coefficient increases gross requirements and lowers domestic value added while final spend stays seven.",
+      "metrics": [
+        [
+          "Base gross",
+          "/rows/local|base|imported/grossTotal",
+          "scalar"
+        ],
+        [
+          "Revised gross",
+          "/rows/local|strengthened|imported/grossTotal",
+          "scalar"
+        ],
+        [
+          "Base domestic value added",
+          "/rows/local|base|imported/domesticValueAdded",
+          "scalar"
+        ],
+        [
+          "Revised domestic value added",
+          "/rows/local|strengthened|imported/domesticValueAdded",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-c-ledger/run.py verify",
+      "assumption": "Productive fixed-coefficient two-sector matrix, fixed domestic final demand, and explicit intermediate import coefficients.",
+      "objection": "Price equilibrium or empirical sector classification can change these modeled effects.",
+      "boundary": "Synthetic producer accounts in common date-zero units. No empirical output, project NPV or welfare estimate."
     }
   ]
 }

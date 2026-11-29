@@ -1,0 +1,25 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "7c4445298101f4ec9767cceab58afc18557a0d07",
+    "sha256": {
+      "protocol.json": "a4074b492402127bcb2d7f12bf3ce285d56b74ea00a8cd604b32e759bd51c3de",
+      "protocol.md": "dff338f156ab0fe3ff0738348c62b34ba89f660bb7158df5f55120ceecf24570"
+    }
+  },
+  "id": "iii-c-import-accounts-001",
+  "inherited": {
+    "domestic-worker-contract.md": "21eef9841e808299ff8941f024bcd58cf8625b9e428331e110a67a1de11faf30",
+    "protocol.json": "26d73d9fcf9e161d689b2b42e8b4708d39e424ac1035be965ed9d04bd6469dae"
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 3146,
+      "sha256": "4a03451c8ca3b4a82f5258647cbfbadd4008e9683d08a3a5540a64bc3d3447f3"
+    }
+  },
+  "sources": {
+    "run.py": "f5093d647dfbaf67e74070af6757a62e0d07b3c71abc72bd33cde4bbcd6c01f2",
+    "solver.py": "5cf9f18cc2029ce275cb547c3701d0c71957f7b0db956d6d62f671cc0122589a"
+  }
+}

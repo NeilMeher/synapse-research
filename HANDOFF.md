@@ -265,3 +265,7 @@ The completed synthetic milestone has an exact backward-induction engine and a s
 ## Integrated III-C slice verified
 
 Run `python -B research/iii-c-integrated/verify.py` from the SYNAPSE checkout. The reviewed Super VL capacity implementation is integrated, and a separate reference reproduces the archived result. The next approved worker task is `iii-c-domestic-ledger`, with Mistral preferred after a live pass and GLM or MiniMax as alternatives. NVIDIA's rolling limit is shared. Review any new output and compare exact accounts before integration. Codex should handle the scientific choice of imperfect verification, partial delivery and supplier substitution under a separate specification. Preserve the exact cases and Programme III-B.2. [Results and limits](research/iii-c-integrated/review.md) · [Worker execution](research/worker-reports/final-activation.md)
+
+## Master directive · next III-C scheduling gate
+
+The first batch verified the imperfect-information, matched-supplier and domestic-import studies. Run the three commands in [reproduction](REPRODUCIBILITY.md) and review the [dossier](research/iii-c-first-batch-dossier.md). Freeze the two-slot reserved/spot and power-cap control specified in the [master roadmap](research/master-roadmap.md). Connect temporal service to investment only after independent schedule verification. Programme III-B.2 remains next after the scoped III-C verification and release gate.

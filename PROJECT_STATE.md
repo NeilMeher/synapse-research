@@ -306,3 +306,7 @@ NVIDIA documents JSON and SSE for Kimi. The earlier receipt shows a timeout wait
 ## Mistral profile and domestic-ledger acceptance · 29 November 2026
 
 Prepared the NVIDIA Mistral JSON worker profile and verified the public free prototype listing. The shared window was at four launches, so no authenticated call or inference was dispatched. The independent domestic-ledger task remains ready for a passing smoke. Eight exact reference cases, including four procurement accounts, and ten malformed inputs are registered for proposal review. The frozen III-C results and Programme III-B.2 remain in the research programme. [Activation record and verifier](research/worker-reports/mistral-activation.md)
+
+## III-C first master-directive batch · 29 November 2026
+
+Three frozen exact studies now cover imperfect verification, matched supplier failures and imported production inputs. The binary action-switch threshold is 21/23 in the inherited rack scenario, and the quarter-fee threshold is 22/23. Perfect concurrency alone has zero decision value. The split-order contrast reverses under complementary workload returns. The accounting companion separates gross output from value added at fixed spend. The approved domestic interface passed locally while the separate Mistral verification remains queued. Two zero-price Super VL attempts produced no valid proposal and both receipts are preserved. The public v1.10.0 revision was checked against live Pages and GitHub. [Dossier](research/iii-c-first-batch-dossier.md) · [Master roadmap](research/master-roadmap.md)

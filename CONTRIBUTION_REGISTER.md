@@ -96,3 +96,7 @@ Bayesian observation design, incentive compatibility, self-enforcement and priva
 ## Programme III-B · Financial transmission and adoption
 
 The covariance and conditional valuation results are established. The exact application identifies a capacity-dependent ranking reversal under matched first and second moments, a change in strategic entry under actually binding inventory, and a null on fills despite stronger feedback-induced demand. The result supports a technical report or monograph chapter. A standalone manuscript requires specialist originality and strategic-model review. [Closest literature](research/financial-v3-literature.md) · [Adversarial assessment](research/financial-v3-scientific-audit.md)
+
+## Programme III-C first-batch contribution
+
+The first batch gives exact constrained-commitment controls for information, supplier dependence and domestic import accounting. The underlying statistical decision and interindustry theory is established. The project contribution is the frozen, reproducible mapping to its procurement scenarios and the retained null and reversal controls. Codex derived, implemented and reviewed the calculations after two rejected Super VL proposals. Independent algorithms supply computational checks. No human academic review or publication is claimed. [Contribution comparison](research/iii-c-first-batch-dossier.md)

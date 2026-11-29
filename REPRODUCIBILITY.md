@@ -271,3 +271,16 @@ node scripts/programme-evidence.mjs verify
 ```
 
 The archive uses exact finite support and no sampling. The Node runner uses the shared ECHO count law and computes posted ledgers. The independent Python implementation rebuilds closed-form probabilities and balances at 1e-10 absolute decimal tolerance. Both output SHA-256 digests are in the [manifest](research/evidence/reflex-endogenous-liquidity-003/manifest.json). [Protocol](research/reflex-endogenous-liquidity-protocol.md)
+
+## Programme III-C master-directive batch
+
+Run from the SYNAPSE checkout.
+
+```powershell
+python -B research/iii-c-information/verify.py verify
+python -B research/iii-c-supplier/run.py verify
+python -B research/iii-c-ledger/run.py verify
+node scripts/programme-evidence.mjs verify
+```
+
+The study commands compare frozen Git bytes, recompute exact references and replay complete result hashes. Reference counts and the two hosted development attempts are summarized in the [batch dossier](research/iii-c-first-batch-dossier.md).

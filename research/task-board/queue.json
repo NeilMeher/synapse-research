@@ -187,7 +187,9 @@
     },
     {
       "id": "iii-c-evsi-kernel",
-      "state": "ready for worker",
+      "state": "completed",
+      "localEvidence": "research/iii-c-first-batch-dossier.md",
+      "completionMethod": "verified local work",
       "class": "B",
       "worker": "super",
       "revision": "19461fc5867f6004d1cd8e9ff26d87245884a85d",
