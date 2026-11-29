@@ -358,6 +358,28 @@
       "handoff": "Review the isolated source and compare exact payments against endpoint and vertex enumeration.",
       "localEvidence": "research/iii-b2-rights-and-liquidity-dossier.md",
       "completionMethod": "verified local reference after Lightning output cap"
+    },
+    {
+      "id": "iii-b2-adoption-equilibria",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "minimax",
+      "revision": "63e9e91fc63935bc6a35cb95ff0bb2fb2c9620cd",
+      "depends": [],
+      "purpose": "Independent exact symmetric binary adoption equilibrium selection and mixed probability.",
+      "specification": "research/iii-b2-technology-adoption/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-adoption-equilibria.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 1536,
+      "models": [
+        "minimax"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Implement the approved tiny pure Python contract. Return raw source only without fences.",
+      "handoff": "Keep the direct NVIDIA trial response internal. Check both experimental and malformed inputs against exact best responses."
     }
   ]
 }
