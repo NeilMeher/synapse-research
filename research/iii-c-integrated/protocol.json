@@ -1,0 +1,16 @@
+{
+  "grid": {"scarce": 8, "ample": 14},
+  "capital": {"tight": 12, "ample": 24},
+  "fixed": {"network": 13, "water": 9, "site": 3, "producer0": 10, "producer1": 9},
+  "workload": {
+    "low": {"power": 4, "network": 3, "water": 2, "revenue": 9},
+    "high": {"power": 6, "network": 5, "water": 3, "revenue": 13}
+  },
+  "sources": {
+    "local": {"cost": 7, "supply": 3, "domestic": [4, 2]},
+    "alternative": {"cost": 8, "supply": 3, "domestic": [1, 2]}
+  },
+  "input_coefficients": [["1/4", "1/10"], ["1/5", "1/4"]],
+  "deposit": 2,
+  "verification_fee": "1/2"
+}
