@@ -10,9 +10,9 @@ Run from the SYNAPSE checkout root using Python 3.14, Git and Node. The worker C
 | `python -B tools/research-workers/worker.py smoke lightning` | Checks the approved synthetic product fixture with the free Lightning endpoint. |
 | `python -B tools/research-workers/worker.py smoke super` | Makes the analogous check with Super. Both respect any OpenCode cooldown. |
 | `python -B tools/research-workers/worker.py queue` | Executes up to two approved, dependency-ready tasks in sequence, skipping hosted tasks without a passing smoke test or during a cooldown. |
-| `python -B tools/research-workers/worker.py run iii-c-units-pilot` | Starts the approved hosted pilot once its role has passed smoke testing. |
+| `python -B tools/research-workers/worker.py run TASK` | Starts a pending approved task after its route passed a smoke test. |
 | `python -B tools/research-workers/worker.py verify iii-c-baseline-replay` | Repeats the three deterministic baseline checks within the pinned local worktree. |
-| `python -B tools/research-workers/worker.py resume iii-c-units-pilot` | Checks a preserved candidate or makes a bounded second attempt after a recorded interruption. |
+| `python -B tools/research-workers/worker.py resume TASK` | Checks a preserved candidate or makes one bounded retry of a changed request for a still-approved task. |
 | `python -B tools/research-workers/worker.py review iii-c-units-pilot` | Prints the compact record for Codex and owner review, including actual requests, tests, candidate hash and file scope where available. |
 
 The live route uses `opencode/nemotron-3.5-lightning-free` or `opencode/nemotron-3.5-super-vl-free`. A pinned standalone OpenCode runs in a fresh local scratch directory with an isolated home and a minimal environment. The request guard sends one sanitized prompt through the selected anonymous free endpoint, with no tools, at most 2,048 output tokens and no retry. It excludes the CLI's generated machine and project context from the message body. The runner uses one lock and respects `Retry-After` across both models. A second launch requires explicit resume and remains subject to the per-task limit. The worker child inherits no API tokens, GitHub credentials, or provider configuration. The original units workflow stages a data proposal. III-C investment tasks can stage source for static inspection. The runner never imports or executes model-generated code.
@@ -28,13 +28,9 @@ Kimi K3.1 Pro is eligible for a direct NVIDIA trial smoke after reevaluation of 
 Use PowerShell 7 from the SYNAPSE checkout. Create a key on a free account without adding credits, a payment method or a bring-your-own-key provider. Enter it at the masked prompt. Run the commands in the same PowerShell session and keep the key out of chat, command text and source control. [OpenRouter key settings](https://openrouter.ai/settings/keys) · [Free account limits](https://openrouter.ai/docs/api/reference/limits)
 
 ```powershell
+python -B tools/research-workers/worker.py validate --provider openrouter
+# Set the session key only when an approved hosted task is ready.
 $env:OPENROUTER_API_KEY = Read-Host 'OpenRouter API key' -MaskInput
-python -B tools/research-workers/worker.py smoke lightning --provider openrouter
-if ($LASTEXITCODE -eq 0) {
-    python -B tools/research-workers/worker.py run iii-c-units-pilot --provider openrouter
-    python -B tools/research-workers/worker.py review iii-c-units-pilot
-}
-Remove-Item Env:OPENROUTER_API_KEY
 ```
 
 Use `smoke ultra --provider openrouter` and `smoke super --provider openrouter` with the same Python entry point and masked key for the other two routes. Catalogues can be checked without credentials using `validate --provider openrouter` or `validate --provider nvidia`. The actual names, status and source links are in the [provider recovery report](../../research/worker-reports/provider-recovery.md).
@@ -51,23 +47,20 @@ if (-not $env:NVIDIA_API_KEY) {
 }
 $worker = 'tools/research-workers/worker.py'
 $trial = @('--provider', 'nvidia', '--nvidia-trial-only')
-python -B $worker smoke kimi @trial
+python -B $worker list --provider nvidia
 ```
 
-Wait at least 61 seconds after each completed launch before starting another NVIDIA command that can send inference. Run `python -B $worker smoke glm @trial` to qualify the second family. Use `mistral` or `minimax` as alternatives if a priority model fails its content or model check. HTTP 402 or 429 applies to all NVIDIA models. Follow the recorded cooldown and remaining trial allowance. The local limit remains one per rolling minute and four per rolling 24 hours, shared by all NVIDIA models. A passing smoke does not need repeating. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
+Wait at least 61 seconds after a completed launch before starting another NVIDIA inference. HTTP 402 or 429 applies to all NVIDIA models. The local limit is one per rolling minute and four per rolling 24 hours, shared by all NVIDIA models. Qualify a model only for a pending task that needs it. A passing smoke stays on record. A missing cost field stays null. See the [receipt and limit register](../../research/worker-reports/nvidia-worker-pool.md).
 
 ## Scientific handoff
 
-The III-C units pilot is approved in this checkout. After two distinct families pass live smoke tests, run the queue from the authenticated PowerShell session when allowance is available.
+The III-C units pilot is approved and the one-rack implementation and reference are complete locally. Rerun the exact review and inspect the preserved hosted failure without a key.
 
 ```powershell
-python -B $worker queue @trial
-# Run again when the next request is eligible.
-python -B $worker queue @trial
-python -B $worker review iii-c-investment-engine
-python -B $worker review iii-c-investment-reference
+python -B research/investment-iii-c/verify.py
+python -B tools/research-workers/worker.py review iii-c-investment-engine
 ```
 
-Each NVIDIA queue invocation selects at most one task from the committed board. An empty result means no approved task can launch at that moment. To select an explicit model, append `--model kimi` to `run iii-c-investment-engine @trial`, or `--model glm` to `run iii-c-investment-reference @trial`. Aliases and exact API IDs both work. Namespaces are the conservative family comparison for this registered pool. All Nemotron aliases count as one family across providers. Failed task attempts are preserved and another task attempt requires explicit resume. The queue leaves successful candidates awaiting scientific review.
+For a future approved hosted task, `queue` stages checked proposals for scientific review. Each NVIDIA invocation selects at most one task. Override selection with `--model` followed by an allowlisted alias or exact API ID. All Nemotron aliases count as one family across providers.
 
-Review source in each assigned worktree. After trusted source review, collect the implementation and reference outputs for the checker’s `fixtures` inputs as two local JSON maps. For each fixture name record either `{"result": ...}` or `{"error": "ValueError"}`. Then run `python -B research/specifications/iii-c-investment-acceptance.py verify implementation.json reference.json`. This validates the recorded values and errors without executing either proposal. Clear the session key when finished with `Remove-Item Env:NVIDIA_API_KEY`.
+For an open, blocked task, inspect its receipt using `review TASK`. After the defect is addressed, use `resume TASK --provider openrouter --model ultra` if that model is permitted by the task. A second launch requires a changed request profile and remains subject to the original attempt cap. Pending worktrees and receipts remain available for review. Clear the session key when finished with `Remove-Item Env:OPENROUTER_API_KEY` or `Remove-Item Env:NVIDIA_API_KEY`. [Repair details](../../research/worker-reports/worker-execution-repair.md)

@@ -53,7 +53,8 @@
     },
     {
       "id": "iii-c-investment-engine",
-      "state": "ready for worker",
+      "state": "completed",
+      "localEvidence": "research/investment-iii-c/review.md",
       "class": "B",
       "worker": "kimi",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
@@ -83,7 +84,8 @@
     },
     {
       "id": "iii-c-investment-reference",
-      "state": "ready for worker",
+      "state": "completed",
+      "localEvidence": "research/investment-iii-c/review.md",
       "class": "B",
       "worker": "glm",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
@@ -113,7 +115,8 @@
     },
     {
       "id": "iii-c-investment-review",
-      "state": "awaiting worker proposals",
+      "state": "completed",
+      "localEvidence": "research/investment-iii-c/review.md",
       "class": "G",
       "worker": "codex",
       "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",

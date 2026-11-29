@@ -1,9 +1,12 @@
 """Fixed text-only routes. No SDK retries, redirects, tools or model fallback."""
 from decimal import Decimal, InvalidOperation
+from http.client import HTTPException, HTTPSConnection
 import json
 import os
-from urllib.error import HTTPError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+import re
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 BASE = {"openrouter":"https://openrouter.ai/api/v1", "nvidia":"https://integrate.api.nvidia.com/v1"}
 KEY = {"openrouter":"OPENROUTER_API_KEY", "nvidia":"NVIDIA_API_KEY"}
@@ -43,6 +46,42 @@ class ProviderError(Blocked):
         self.limits = rate_limits(headers)
 
 
+class TransportError(Blocked):
+    def __init__(self, category, status=None, limits=None):
+        super().__init__(f"Provider response failed ({category})")
+        self.category = category
+        self.status = status
+        self.limits = limits or {}
+
+
+class PhaseConnection(HTTPSConnection):
+    def connect(self):
+        response_timeout = self.timeout
+        self.timeout = min(10, response_timeout)
+        try:
+            super().connect()
+        except TimeoutError:
+            raise TransportError("connection-timeout") from None
+        self.sock.settimeout(response_timeout)
+
+    def send(self, data):
+        try:
+            super().send(data)
+        except TimeoutError:
+            raise TransportError("request-write-timeout") from None
+
+    def getresponse(self):
+        try:
+            return super().getresponse()
+        except TimeoutError:
+            raise TransportError("response-header-timeout") from None
+
+
+class PhaseHandler(HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(PhaseConnection, req, context=self._context)
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -61,18 +100,42 @@ def request(url, *, key=None, payload=None, timeout=15, as_text=False):
     if payload is not None:
         headers["Content-Type"] = "application/json"
         body = json.dumps(payload).encode("utf-8")
+    status, limits = None, {}
     try:
-        with build_opener(NoRedirect()).open(Request(url,data=body,headers=headers),timeout=timeout) as result:
-            limit = 4_000_000 if payload is None else 131_072
-            raw = result.read(limit+1)
-            if len(raw)>limit:
-                raise Blocked("Provider response exceeded the byte limit")
+        with build_opener(PhaseHandler(),NoRedirect()).open(
+            Request(url,data=body,headers=headers),timeout=timeout
+        ) as result:
+            status, limits = result.status, rate_limits(result.headers)
+            byte_limit = 4_000_000 if payload is None else 131_072
+            deadline = time.monotonic() + timeout
+            raw = bytearray()
+            while len(raw)<=byte_limit:
+                if time.monotonic() >= deadline:
+                    raise TransportError("response-body-timeout",status,limits)
+                chunk = result.read1(min(65_536, byte_limit+1-len(raw)))
+                if not chunk:
+                    break
+                raw.extend(chunk)
+            if len(raw)>byte_limit:
+                raise TransportError("response-too-large",status,limits)
+            if result.length not in (0,None):
+                raise TransportError("incomplete-http-response",status,limits)
             data=raw.decode("utf-8") if as_text else json.loads(raw)
-            return data,result.status,rate_limits(result.headers)
+            return data,status,limits
     except HTTPError as issue:
         raise ProviderError(issue.code,issue.headers) from None
-    except (OSError,ValueError) as issue:
-        raise Blocked("Provider could not be reached or returned invalid data") from issue
+    except TimeoutError:
+        raise TransportError("response-body-timeout" if status is not None else "network-timeout",
+                             status,limits) from None
+    except URLError as issue:
+        category="network-timeout" if isinstance(issue.reason,TimeoutError) else "network-error"
+        raise TransportError(category,status,limits) from None
+    except HTTPException:
+        raise TransportError("incomplete-http-response",status,limits) from None
+    except OSError:
+        raise TransportError("network-error",status,limits) from None
+    except ValueError:
+        raise TransportError("invalid-json" if not as_text else "invalid-text",status,limits) from None
 
 
 def zero(value):
@@ -97,8 +160,11 @@ def openrouter_route(model, tag, prices):
     if (len(matching)!=1 or matching[0].get("provider_name")!="Nvidia"
         or matching[0].get("status")!=0 or not zero_price(matching[0].get("pricing"))):
         raise Blocked("Approved Nvidia endpoint is absent, unavailable or priced")
+    endpoint=matching[0]
     return {"provider":"openrouter","model":model,"upstream":"Nvidia","endpoint":tag,
-            "priceFields":row["pricing"],"endpointPriceFields":matching[0]["pricing"],
+            "priceFields":row["pricing"],"endpointPriceFields":endpoint["pricing"],
+            "maxCompletionTokens":endpoint.get("max_completion_tokens"),
+            "supportsMaxTokens":"max_tokens" in endpoint.get("supported_parameters",[]),
             "catalogueEligible":True}
 
 
@@ -146,22 +212,49 @@ def account(provider, model, trial_only):
     return key,{"freeRequestsBefore":quota["remaining"]}
 
 
-def payload(provider, model, tag, prompt):
-    body={"model":model,"messages":[{"role":"user","content":prompt}],"max_tokens":2048,"stream":False}
+def payload(provider, model, tag, prompt, output_limit):
+    body={"model":model,"messages":[{"role":"user","content":prompt}],"max_tokens":output_limit,"stream":False}
     if provider=="openrouter":
         body["provider"]={"only":[tag],"order":[tag],"allow_fallbacks":False,
                          "max_price":{"prompt":0,"completion":0,"request":0,"image":0}}
     return body
 
 
-def completion(provider, route, key, prompt, timeout):
+def safe_field(value, pattern, key):
+    if isinstance(value,str) and re.fullmatch(pattern,value) and (not key or key not in value):
+        return value
+    return None
+
+
+def completion(provider, route, key, prompt, timeout, output_limit):
     model=route["model"]
     result,status,limits=request(BASE[provider]+"/chat/completions",key=key,
-                                 payload=payload(provider,model,route.get("endpoint"),prompt),timeout=timeout)
-    receipt={"httpStatus":[status],"rateLimits":limits,"reportedCost":None}
-    usage=result.get("usage") or {}
+                                 payload=payload(provider,model,route.get("endpoint"),prompt,output_limit),
+                                 timeout=timeout)
+    receipt={"httpStatus":[status],"rateLimits":limits,"reportedCost":None,
+             "requestedModel":model,"returnedModel":None,"finishReason":None,"nativeFinishReason":None,
+             "outputTokenLimit":output_limit,"reasoningTokens":None,"timeoutCategory":None,
+             "validationFailure":None,"generationId":None}
+    if not isinstance(result,dict):
+        return None,{**receipt,"failure":"Invalid API response object","validationFailure":"invalid-api-response"}
+    usage=result.get("usage")
+    if not isinstance(usage,dict):
+        usage={}
     receipt["tokens"]={k:usage[k] for k in ("prompt_tokens","completion_tokens","total_tokens")
-                       if type(usage.get(k)) is int}
+                       if type(usage.get(k)) is int and usage[k]>=0}
+    details=usage.get("completion_tokens_details")
+    reasoning=usage.get("reasoning_tokens")
+    if isinstance(details,dict):
+        reasoning=details.get("reasoning_tokens",reasoning)
+    if type(reasoning) is int and reasoning>=0:
+        receipt["reasoningTokens"]=reasoning
+    receipt["completionAtLimit"]=receipt["tokens"].get("completion_tokens",0)>=output_limit
+    receipt["returnedModel"]=safe_field(result.get("model"),r"[A-Za-z0-9_.-]{1,50}/[A-Za-z0-9_.:+-]{1,100}",key)
+    receipt["generationId"]=safe_field(result.get("id"),r"gen-[A-Za-z0-9-]{1,90}",key)
+    choices=result.get("choices")
+    choice=choices[0] if isinstance(choices,list) and len(choices)==1 and isinstance(choices[0],dict) else {}
+    for source,destination in (("finish_reason","finishReason"),("native_finish_reason","nativeFinishReason")):
+        receipt[destination]=safe_field(choice.get(source),r"[A-Za-z0-9_-]{1,40}",key)
     receipt["reportedCost"]=usage.get("cost") if type(usage.get("cost")) in (int,float) else None
     if usage.get("cost") is not None and not zero(usage["cost"]):
         return None,{**receipt,"failure":"Provider reported a nonzero or unverified charge","costViolation":True}
@@ -169,11 +262,24 @@ def completion(provider, route, key, prompt, timeout):
         result.get("provider")!="Nvidia" or not zero(receipt["reportedCost"]) or usage.get("is_byok") is True
     ):
         return None,{**receipt,"failure":"Upstream identity, zero reported cost or shared routing was unverified"}
-    choices=result.get("choices") or []
-    if result.get("model")!=model or len(choices)!=1 or choices[0].get("finish_reason")!="stop":
-        return None,{**receipt,"failure":"Returned model or completion status was unverified"}
-    message=choices[0].get("message",{})
-    if (message.get("tool_calls") or message.get("function_call")
-        or not isinstance(message.get("content"),str) or len(message["content"].encode("utf-8"))>8192):
-        return None,{**receipt,"failure":"Invalid or oversized text-only completion"}
+    issues=[]
+    if result.get("model")!=model:
+        issues.append("returned-model-mismatch")
+    if not choice or result.get("error") or choice.get("error"):
+        issues.append("invalid-api-response")
+    elif receipt["finishReason"]=="length" or receipt["nativeFinishReason"] in (
+        "length","max_tokens","max_output_tokens","token_limit"
+    ):
+        issues.append("output-token-limit")
+    elif receipt["finishReason"]!="stop":
+        issues.append("unexpected-finish-reason")
+    if issues:
+        if "invalid-api-response" in issues:
+            receipt["validationFailure"]="invalid-api-response"
+        return None,{**receipt,"failure":", ".join(issues),"completionFailures":issues}
+    message=choice.get("message")
+    if (not isinstance(message,dict) or message.get("tool_calls") or message.get("function_call")
+        or not isinstance(message.get("content"),str) or not message["content"].strip()
+        or len(message["content"].encode("utf-8"))>8192):
+        return None,{**receipt,"failure":"Invalid or oversized text-only completion","validationFailure":"invalid-text-completion"}
     return message["content"],receipt

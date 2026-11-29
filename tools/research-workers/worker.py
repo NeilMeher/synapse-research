@@ -17,7 +17,7 @@ import tempfile
 import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from provider_routes import Blocked, KEY, ROUTES, ProviderError, account, completion, preflight
+from provider_routes import Blocked, KEY, ROUTES, ProviderError, TransportError, account, completion, preflight
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / ".worker-local"
@@ -36,6 +36,7 @@ SYNTHETIC_SMOKE = (
     'Do not read or write any file, call a tool, or claim that tests were run.\n'
     '{"width":7,"height":6,"code":"public-fixture"}'
 )
+TOKEN_BUDGET = {"smoke":1024,"units":4096,"proposal":8192}
 BASELINE = (
     ("node", "research/infrastructure-capacity/run.mjs", "verify"),
     ("python", "-B", "research/infrastructure-capacity/reference.py"),
@@ -118,7 +119,7 @@ def installed():
         raise Blocked("Machine-managed OpenCode configuration would affect this isolated run")
 
 
-def isolated_env(home, model, prompt_file, audit_file):
+def isolated_env(home, model, prompt_file, audit_file, output_limit):
     env = {key:os.environ[key] for key in ("SystemRoot","SystemDrive","WINDIR","COMSPEC")
            if key in os.environ}
     paths = {
@@ -132,7 +133,8 @@ def isolated_env(home, model, prompt_file, audit_file):
     env.update({
         "Path":str(Path(os.environ.get("SystemRoot","C:/Windows"))/"System32"),
         "SYNAPSE_WORKER_MODEL":model, "SYNAPSE_WORKER_PROMPT":str(prompt_file),
-        "SYNAPSE_WORKER_AUDIT":str(audit_file), "OPENCODE_DISABLE_TELEMETRY":"1",
+        "SYNAPSE_WORKER_AUDIT":str(audit_file), "SYNAPSE_WORKER_MAX_TOKENS":str(output_limit),
+        "OPENCODE_DISABLE_TELEMETRY":"1",
         "GIT_CONFIG_NOSYSTEM":"1",
     })
     return env
@@ -231,24 +233,54 @@ def launch_allowed(provider, role, trial_only):
         raise Blocked("Local provider limit reached for the rolling minute")
 
 
-def hosted(role,prompt,timeout,provider="opencode",trial_only=False):
+def output_budget(provider, kind):
+    limit=TOKEN_BUDGET[kind]
+    return limit if provider=="openrouter" else min(limit,2048)
+
+
+def request_profile(provider, role, prompt, output_limit, timeout):
+    model=model_id(provider,role)
+    fields=[provider,model,digest(prompt.encode("utf-8")),output_limit,timeout]
+    return {"requestProfileSHA256":digest(json.dumps(fields).encode("utf-8")),
+            "outputTokenLimit":output_limit,"requestTimeoutSeconds":timeout}
+
+
+def check_retry(history, provider, model, profile):
+    for attempt in history:
+        if attempt.get("requests")==0:
+            continue
+        old=attempt.get("requestProfileSHA256")
+        same_legacy=(old is None and attempt.get("provider","opencode")==provider and
+                     attempt.get("model")==model and profile["outputTokenLimit"]==2048 and
+                     profile["requestTimeoutSeconds"]==75)
+        if old==profile["requestProfileSHA256"] or same_legacy:
+            raise Blocked("This request profile already failed; retry requires a changed route or budget")
+
+
+def hosted(role,prompt,timeout,provider="opencode",trial_only=False,output_limit=1024):
     if provider=="opencode":
-        return opencode_hosted(role,prompt,timeout)
+        return opencode_hosted(role,prompt,timeout,output_limit)
     model=model_id(provider,role)
     receipt={"provider":provider,"model":model,"requests":0,"reportedCost":None,
-             "httpStatus":[],"rateLimits":{}}
+             "httpStatus":[],"rateLimits":{},"requestedModel":model,"returnedModel":None,
+             "finishReason":None,"nativeFinishReason":None,"reasoningTokens":None,
+             "outputTokenLimit":output_limit,"timeoutCategory":None,"validationFailure":None}
     started=time.monotonic()
     stage="catalogue"
     try:
         check_provider_cooldown(provider)
         route=preflight(provider,role)[role]
         receipt.update({"upstream":route["upstream"],"endpoint":route.get("endpoint")})
+        if provider=="openrouter":
+            ceiling=route["maxCompletionTokens"]
+            if type(ceiling) is not int or ceiling<output_limit or not route["supportsMaxTokens"]:
+                raise Blocked("Live endpoint does not verify the approved completion budget")
         stage="account"
         key,entitlement=account(provider,model,trial_only)
         receipt["entitlement"]=entitlement
         stage="completion"
         receipt["requests"]=1
-        response,details=completion(provider,route,key,prompt,timeout)
+        response,details=completion(provider,route,key,prompt,timeout,output_limit)
         return response,{**receipt,**details,"seconds":round(time.monotonic()-started,2)}
     except (Blocked,KeyError,TypeError,ValueError,AttributeError) as error:
         receipt["stage"]=stage
@@ -260,10 +292,17 @@ def hosted(role,prompt,timeout,provider="opencode",trial_only=False):
             if error.status in (402,429) or error.retry_after:
                 wait=error.retry_after or ("86400" if error.status==402 else "")
                 receipt["retryUntil"]=retry_until({"retryAfter":wait})
+        if isinstance(error,TransportError):
+            receipt["httpStatus"]=[error.status] if error.status is not None else []
+            receipt["rateLimits"]=error.limits
+            if error.category.endswith("-timeout"):
+                receipt["timeoutCategory"]=error.category
+            else:
+                receipt["validationFailure"]=error.category
         return None,receipt
 
 
-def opencode_hosted(role,prompt,timeout):
+def opencode_hosted(role,prompt,timeout,output_limit):
     check_provider_cooldown()
     installed()
     row = free_record(role, catalogue())
@@ -287,7 +326,7 @@ def opencode_hosted(role,prompt,timeout):
         })
         prompt_file, audit_file = folder/"synthetic.txt", folder/"events.jsonl"
         prompt_file.write_text(prompt,encoding="utf-8")
-        env = isolated_env(home,model,prompt_file,audit_file)
+        env = isolated_env(home,model,prompt_file,audit_file,output_limit)
         start = time.monotonic()
         command = [str(CLI),"run","--standalone","--title","SYNAPSE trial",
                    "--agent","worker","--model","opencode/"+model,"--format","json",
@@ -300,13 +339,16 @@ def opencode_hosted(role,prompt,timeout):
         responses = [e for e in audit if e["event"] == "response"]
         requests = sum(e["event"] == "request" for e in audit)
         receipt = {"model":model,"seconds":round(time.monotonic()-start,2),"exit":result.returncode,
-                   "requests":requests,"httpStatus":[e["status"] for e in responses],"reportedCost":None}
+                   "requests":requests,"httpStatus":[e["status"] for e in responses],"reportedCost":None,
+                   "requestedModel":model,"returnedModel":None,"finishReason":None,"reasoningTokens":None,
+                   "outputTokenLimit":output_limit,"timeoutCategory":None,"validationFailure":None}
         if any(e["status"]==429 for e in responses):
             receipt["retryUntil"] = max(retry_until(e) for e in responses if e["status"]==429)
             receipt["failure"] = "provider rate limit"
             return None, receipt
         if result.returncode==124:
             receipt["failure"]="runtime limit reached"
+            receipt["timeoutCategory"]="opencode-process-timeout"
             return None, receipt
         if requests != 1 or not responses or not all(200<=e["status"]<300 for e in responses) or result.returncode:
             receipt["failure"] = "isolated trial request did not complete"
@@ -360,7 +402,16 @@ def exclusive():
 
 def task_state(task):
     path = LOCAL/"reports"/(task["id"]+".json")
-    return path, read(path) if path.exists() else {"id":task["id"],"state":task["state"],"runs":[]}
+    exists=path.exists()
+    state=read(path) if exists else {"id":task["id"],"state":task["state"],"runs":[]}
+    if task["state"]=="completed" and task.get("localEvidence"):
+        if exists and state["state"]!="completed":
+            state["previousWorkerState"]=state["state"]
+            if "blocker" in state:
+                state["previousWorkerBlocker"]=state.pop("blocker")
+        state.update({"state":"completed","completionMethod":"verified local work",
+                      "localEvidence":task["localEvidence"]})
+    return path,state
 
 
 def local_process_env():
@@ -397,7 +448,10 @@ def worktree(task):
 def verify_units(source,candidate):
     if len(candidate)>8192:
         raise Blocked("Candidate exceeded the fixture byte budget")
-    obj = json.loads(candidate)
+    try:
+        obj=json.loads(candidate)
+    except ValueError:
+        raise Blocked("Units reply is not valid JSON") from None
     rows = [{"id":case["id"],"facilityMWh":str(Fraction(case["kw"])*Fraction(case["pue"])*
                                               Fraction(case["hours"])/1000)} for case in source["cases"]]
     if obj != {"rows":rows}:
@@ -518,14 +572,14 @@ def accept_pilot(task):
 
 def execute(task, tasks, resume=False, provider="opencode", trial_only=False, override=None):
     path, state = task_state(task)
+    if task["state"]!="ready for worker" or task["class"] in ("A","G"):
+        raise Blocked("Task has no executable approval")
     board_digest = digest(approved("research/task-board/queue.json"))
     if state.get("approvalSHA256",board_digest)!=board_digest:
         raise Blocked("The approved task board changed after execution began")
     if any(x not in task or not isinstance(task[x],int) for x in ("maxRuns","timeoutSeconds")) and task["state"]=="ready for worker":
         raise Blocked("Ready tasks require numeric execution limits")
     owner_fields = {k:task[k] for k in ("id","revision","purpose","specification","worker","class")}
-    if task["state"]!="ready for worker" or task["class"] in ("A","G"):
-        raise Blocked("Task has no executable approval")
     if any(task_state(tasks[x])[1]["state"] not in ("approved","completed") for x in task["depends"]):
         raise Blocked("Task dependencies are incomplete")
     current = state["state"]
@@ -548,6 +602,16 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
             model_role=select_model(task,provider,override,ready_tasks=tasks)
             if model_role is None:
                 raise Blocked("No approved model with a passing smoke and a distinct counterpart family")
+    if model_role is not None:
+        prompt,check,checks=candidate_contract(task)
+        output_limit=output_budget(provider,task["check"])
+        timeout=min(task["timeoutSeconds"],60) if task["check"]=="units" else task["timeoutSeconds"]
+        profile=request_profile(provider,model_role,prompt,output_limit,timeout)
+        if not preserved:
+            if len(state["runs"])>=task["maxRuns"]:
+                raise Blocked("Per-task run budget exhausted")
+            if resume:
+                check_retry(state["runs"],provider,model_id(provider,model_role),profile)
     state.update(owner_fields)
     state.update({"approvalSHA256":board_digest,"approvalRevision":git("rev-parse","HEAD"),"state":"in progress"})
     state.pop("blocker",None)
@@ -562,7 +626,6 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
             state["runs"][-1]={"kind":"deterministic","requests":0,"tests":tests}
             state["state"]="completed" if len(tests)==len(BASELINE) and all(x["exit"]==0 for x in tests) else "blocked"
         else:
-            prompt,check,checks=candidate_contract(task)
             work, branch = worktree(task)
             target = safe_target(work,task["allowed"])
             actual=git("status","--porcelain","--untracked-files=all",cwd=work).splitlines()
@@ -573,19 +636,21 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
                     raise Blocked("A candidate already exists")
                 check(target.read_text(encoding="utf-8"))
             else:
-                if len(state["runs"])>=task["maxRuns"]:
-                    raise Blocked("Per-task run budget exhausted")
                 started={"kind":"assistant-development","provider":provider,"model":model_id(provider,model_role),
-                         "modelRole":model_role,"modelFamily":model_family(provider,model_role),
+                         "modelRole":model_role,"modelFamily":model_family(provider,model_role),**profile,
                          "stage":"started","requests":"pending","startedEpoch":time.time()}
                 state["runs"].append(started)
                 put(path,state)
-                response,report=hosted(model_role,prompt,task["timeoutSeconds"],provider,trial_only)
+                response,report=hosted(model_role,prompt,timeout,provider,trial_only,output_limit)
                 state["runs"][-1]={**started,"stage":"returned","finishedEpoch":time.time(),**report}
                 put(path,state)
                 if response is None:
                     raise Blocked(report["failure"])
-                candidate=check(response)
+                try:
+                    candidate=check(response)
+                except Blocked as issue:
+                    state["runs"][-1]["validationFailure"]=str(issue)
+                    raise
                 state["runs"][-1]["candidateChecked"]=True
                 state["state"]="automated checks pending"
                 put(path,state)
@@ -665,6 +730,7 @@ def main():
         until=provider_cooldown(provider)
         value=[{"id":t["id"],"worker":t["worker"],"class":t["class"],
                 "state":task_state(t)[1]["state"],
+                **({"completionMethod":"verified local work"} if t.get("localEvidence") else {}),
                 "pendingDependencies":[d for d in t["depends"]
                                        if task_state(tasks[d])[1]["state"] not in ("approved","completed")],
                 **({"providerCooldownUTC":datetime.fromtimestamp(until,UTC).isoformat(timespec="seconds")}
@@ -690,24 +756,33 @@ def main():
                 raise Blocked("This model already has a passing smoke receipt in this checkout")
             if len(history)>=2:
                 raise Blocked("This smoke has used its two-launch budget")
+            deadline=60
+            output_limit=output_budget(provider,"smoke")
+            profile=request_profile(provider,role,SYNTHETIC_SMOKE,output_limit,deadline)
+            check_retry(history,provider,model_id(provider,role),profile)
             started={"kind":"assistant-development","provider":provider,"model":model_id(provider,role),
-                     "modelRole":role,"modelFamily":model_family(provider,role),
+                     "modelRole":role,"modelFamily":model_family(provider,role),**profile,
                      "startedEpoch":time.time(),"requests":"pending","stage":"started"}
             history.append(started)
             put(path,history)
             try:
-                response,report=hosted(role,SYNTHETIC_SMOKE,75,provider,args.nvidia_trial_only)
+                response,report=hosted(role,SYNTHETIC_SMOKE,deadline,provider,args.nvidia_trial_only,output_limit)
             except Blocked as issue:
                 response,report=None,{"requests":0,"failure":str(issue)}
             value={**started,"stage":"returned","finishedEpoch":time.time(),**report}
-            try:
-                parsed=json.loads(response)
-                value["passed"]=parsed=={"product":42,"code":"public-fixture"} and value["requests"]==1
-            except (ValueError,TypeError):
-                value["passed"]=False
-            if value["passed"]:
-                value["completion"]=parsed
-            else:
+            value["passed"]=False
+            if response is not None:
+                try:
+                    parsed=json.loads(response)
+                except ValueError:
+                    value["validationFailure"]="invalid-smoke-json"
+                else:
+                    if parsed=={"product":42,"code":"public-fixture"} and value["requests"]==1:
+                        value["passed"]=True
+                        value["completion"]=parsed
+                    else:
+                        value["validationFailure"]="smoke-fixture-mismatch"
+            if not value["passed"]:
                 value.setdefault("failure","Synthetic completion did not match the expected JSON")
             history[-1]=value
             put(path,history)

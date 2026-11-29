@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import provider_routes
 import worker
@@ -35,8 +35,12 @@ class WorkerChecks(unittest.TestCase):
     def test_route_payload_pins_zero_price_and_upstream(self):
         model, endpoint = provider_routes.ROUTES["openrouter"]["lightning"]
         route = {"model":model,"endpoint":endpoint}
-        body = provider_routes.payload("openrouter",model,endpoint,"synthetic")
+        body = provider_routes.payload("openrouter",model,endpoint,"synthetic",8192)
         self.assertEqual(body["model"],model)
+        self.assertEqual(body["max_tokens"],8192)
+        self.assertEqual(worker.output_budget("openrouter","smoke"),1024)
+        self.assertEqual(worker.output_budget("openrouter","units"),4096)
+        self.assertEqual(worker.output_budget("nvidia","proposal"),2048)
         self.assertEqual(body["provider"]["only"],["nvidia/nvfp4"])
         self.assertFalse(body["provider"]["allow_fallbacks"])
         self.assertEqual(set(body["provider"]["max_price"].values()),{0})
@@ -44,13 +48,94 @@ class WorkerChecks(unittest.TestCase):
         reply={"model":model,"provider":"Nvidia","usage":{"cost":0},
                "choices":[{"finish_reason":"stop","message":{"content":"{}"}}]}
         with patch.object(provider_routes,"request",return_value=(reply,200,{})):
-            answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5)
+            answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5,8192)
             self.assertEqual((answer,receipt["reportedCost"]),("{}",0))
             for invalid in ({"cost":0.01},{"cost":0,"is_byok":True},{}):
                 reply["usage"]=invalid
-                answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5)
+                answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5,8192)
                 self.assertIsNone(answer)
                 self.assertIn("failure",receipt)
+
+    def test_completion_distinguishes_length_model_and_malformed_content(self):
+        model, endpoint = provider_routes.ROUTES["openrouter"]["ultra"]
+        route = {"model":model,"endpoint":endpoint}
+        choice = {"finish_reason":"length","native_finish_reason":"max_tokens",
+                  "message":{"content":"unfinished source"}}
+        reply = {"model":"nvidia/unexpected-model:free","provider":"Nvidia","id":"gen-123",
+                 "choices":[choice],"usage":{"cost":0,"completion_tokens":8192,
+                 "completion_tokens_details":{"reasoning_tokens":8100}}}
+        with patch.object(provider_routes,"request",return_value=(reply,200,{})):
+            answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5,8192)
+            self.assertIsNone(answer)
+            self.assertEqual(receipt["returnedModel"],reply["model"])
+            self.assertEqual(receipt["requestedModel"],model)
+            self.assertEqual(receipt["finishReason"],"length")
+            self.assertEqual(receipt["generationId"],"gen-123")
+            self.assertEqual(receipt["reasoningTokens"],8100)
+            self.assertTrue(receipt["completionAtLimit"])
+            self.assertEqual(receipt["completionFailures"],["returned-model-mismatch","output-token-limit"])
+            reply["model"]=model
+            choice.update({"finish_reason":"stop","native_finish_reason":"stop","message":{"content":""}})
+            answer,receipt=provider_routes.completion("openrouter",route,"synthetic-key","fixture",5,8192)
+            self.assertIsNone(answer)
+            self.assertEqual(receipt["validationFailure"],"invalid-text-completion")
+
+    def test_timeout_phases_and_http_status_on_invalid_body(self):
+        client=provider_routes.PhaseConnection("synthetic.invalid",timeout=5)
+        for method, category in (("connect","connection-timeout"),("send","request-write-timeout"),
+                                 ("getresponse","response-header-timeout")):
+            with patch.object(provider_routes.HTTPSConnection,method,side_effect=TimeoutError):
+                with self.assertRaisesRegex(provider_routes.TransportError,category):
+                    getattr(client,method)(*(b"",) if method=="send" else ())
+        fixture=MagicMock()
+        response=fixture.open.return_value.__enter__.return_value
+        response.status=200
+        response.headers={}
+        response.length=0
+        with patch.object(provider_routes,"build_opener",return_value=fixture):
+            response.read1.side_effect=[b"{invalid",b""]
+            with self.assertRaises(provider_routes.TransportError) as caught:
+                provider_routes.request("https://synthetic.invalid")
+            self.assertEqual((caught.exception.status,caught.exception.category),(200,"invalid-json"))
+            response.read1.side_effect=TimeoutError
+            with self.assertRaises(provider_routes.TransportError) as caught:
+                provider_routes.request("https://synthetic.invalid")
+            self.assertEqual((caught.exception.status,caught.exception.category),(200,"response-body-timeout"))
+
+    def test_repair_needs_a_changed_request_profile(self):
+        model=worker.model_id("openrouter","ultra")
+        saved={"provider":"openrouter","model":model,"requests":1}
+        old=worker.request_profile("openrouter","ultra","synthetic",2048,75)
+        repaired=worker.request_profile("openrouter","ultra","synthetic",8192,75)
+        with self.assertRaisesRegex(worker.Blocked,"already failed"):
+            worker.check_retry([saved],"openrouter",model,old)
+        worker.check_retry([saved],"openrouter",model,repaired)
+        with self.assertRaisesRegex(worker.Blocked,"already failed"):
+            worker.check_retry([{**saved,**repaired}],"openrouter",model,repaired)
+
+    def test_local_completion_preserves_blocked_worker_receipt(self):
+        task={"id":"test-complete","state":"completed","localEvidence":"review.md"}
+        recorded={"state":"blocked","blocker":"output-token-limit",
+                  "runs":[{"requests":1,"failure":"output-token-limit"}]}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(worker,"LOCAL",Path(tmp)):
+            report=Path(tmp)/"reports/test-complete.json"
+            worker.put(report,recorded)
+            _,combined=worker.task_state(task)
+            self.assertEqual(combined["state"],"completed")
+            self.assertEqual(combined["previousWorkerState"],"blocked")
+            self.assertEqual(combined["previousWorkerBlocker"],recorded["blocker"])
+            self.assertEqual(combined["runs"],recorded["runs"])
+            self.assertEqual(worker.read(report),recorded)
+
+    def test_live_budget_failure_stops_before_account_or_completion(self):
+        route={"ultra":{"upstream":"Nvidia","endpoint":"nvidia",
+                        "supportsMaxTokens":True,"maxCompletionTokens":2048}}
+        with patch.object(worker,"preflight",return_value=route), patch.object(worker,"account") as account:
+            response,receipt=worker.hosted("ultra","synthetic",75,"openrouter",False,8192)
+            self.assertIsNone(response)
+            self.assertEqual(receipt["requests"],0)
+            self.assertEqual(receipt["stage"],"catalogue")
+            account.assert_not_called()
 
     def test_openrouter_rejects_new_charges_and_wrong_endpoint(self):
         model, endpoint = provider_routes.ROUTES["openrouter"]["lightning"]

@@ -257,3 +257,7 @@ On local `codex/research-workers` after `fa150eece120e3a20a56eca2b1783e1394786fd
 ## Approved III-C units pilot and NVIDIA worker pool
 
 The original pilot receipt returned HTTP 200 with a reported cost of $0. Independent recomputation and worktree checks passed. The owner reported an authenticated catalogue with 30 model IDs and this checkout has no trial key in its process. In the authenticated PowerShell session, qualify Kimi or Mistral and a separate GLM or MiniMax family, then use the bounded queue to stage the III-C investment proposals. Compare the proposals against the registered exact cases after source review. Keep the case results outside model prompts and reserve Programme III-B.2 for the dedicated finance investigation. [Current receipts and verification](research/worker-reports/nvidia-worker-pool.md) · [Windows commands](tools/research-workers/README.md)
+
+## III-C finite investment completed locally
+
+The completed synthetic milestone has an exact backward-induction engine and a separate policy-enumeration reference. Verify both from the SYNAPSE checkout with `python -B research/investment-iii-c/verify.py`. The old blocked Ultra attempt is still visible through `worker.py review iii-c-investment-engine` and did not produce a candidate. Read the historical limits before dispatching a different approved task. Programme III-B.2 remains the next dedicated finance investigation. [Scientific review](research/investment-iii-c/review.md) · [Worker repair](research/worker-reports/worker-execution-repair.md)
