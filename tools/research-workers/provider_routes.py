@@ -229,6 +229,12 @@ def mistral_profile(provider, model, task_kind):
     return MISTRAL_PROFILES[task_kind]
 
 
+def super_proposal_options(provider, model, task_kind):
+    if provider=="openrouter" and model==ROUTES["openrouter"]["super"][0] and task_kind=="proposal":
+        return {"reasoning":{"enabled":False}}
+    return {}
+
+
 def payload(provider, model, tag, prompt, output_limit, *, task_kind="smoke"):
     body={"model":model,"messages":[{"role":"user","content":prompt}],"max_tokens":output_limit,"stream":False}
     profile=mistral_profile(provider,model,task_kind)
@@ -240,7 +246,10 @@ def payload(provider, model, tag, prompt, output_limit, *, task_kind="smoke"):
     if provider=="openrouter":
         body["provider"]={"only":[tag],"order":[tag],"allow_fallbacks":False,
                          "max_price":{"prompt":0,"completion":0,"request":0,"image":0}}
-    return {**body,**stream_options(provider,model)}
+    super_options=super_proposal_options(provider,model,task_kind)
+    if super_options:
+        body["provider"]["require_parameters"]=True
+    return {**body,**stream_options(provider,model),**super_options}
 
 
 def safe_field(value, pattern, key):

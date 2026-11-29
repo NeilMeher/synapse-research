@@ -19,7 +19,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from provider_routes import (
     Blocked, KEY, ROUTES, ProviderError, TransportError, account, completion, mistral_profile, preflight,
-    stream_options,
+    stream_options, super_proposal_options,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -255,6 +255,10 @@ def request_profile(provider, role, prompt, output_limit, timeout, *, task_kind=
                    "headerTimeoutSeconds":min(HEADER_LIMIT,timeout),"readTimeoutSeconds":READ_TIMEOUT,
                    "overallTimeoutSeconds":timeout+OVERALL_MARGIN}
         fields.extend((options,transport))
+    super_options=super_proposal_options(provider,model,task_kind)
+    if super_options:
+        fields.append(super_options)
+        transport["reasoningEnabled"]=False
     mistral=mistral_profile(provider,model,task_kind)
     if mistral:
         transport={"responseMode":"json","reasoningEffort":mistral[0],"connectTimeoutSeconds":min(10,timeout),
