@@ -72,3 +72,7 @@ The Super VL capacity kernel is complete and prospectively verified. Run `python
 ## Kimi streaming profile
 
 The Kimi route supports the documented NVIDIA SSE format with low reasoning effort, seed 0 and the existing text-only smoke cap. It requires a complete terminal event and the exact smoke JSON. Its receipt exposes timeout phases and usage counters, while reasoning text is discarded. The shared NVIDIA quota and the two-launch Kimi smoke cap still apply. [Profile comparison and verification](../../research/worker-reports/kimi-streaming.md)
+
+## Mistral JSON profile
+
+Mistral uses the existing non-streaming NVIDIA transport with low-budget direct answers for smokes and reasoning effort `high` for the approved ledger proposal. For exact settings, the timing gate and review commands, see the [activation record](../../research/worker-reports/mistral-activation.md). The domestic-ledger verifier checks recorded output without executing the proposal.

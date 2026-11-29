@@ -66,7 +66,7 @@ class KimiStreamChecks(unittest.TestCase):
             "connectTimeoutSeconds", "headerTimeoutSeconds", "readTimeoutSeconds", "overallTimeoutSeconds"
         )], [10, 45, 20, 75])
 
-        for role in ("mistral", "glm", "minimax"):
+        for role in ("glm", "minimax"):
             model = worker.model_id("nvidia", role)
             body = provider_routes.payload("nvidia", model, None, "text", 1024)
             self.assertEqual(body, {"model": model, "messages": [{"role": "user", "content": "text"}],

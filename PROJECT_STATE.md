@@ -302,3 +302,7 @@ Nemotron Super VL produced the approved whole-rack cap kernel through the free O
 ## Kimi stream transport review · 29 November 2026
 
 NVIDIA documents JSON and SSE for Kimi. The earlier receipt shows a timeout waiting for response headers and cannot establish whether streaming would have completed. Implemented the Kimi-only SSE profile with bounded timeouts and verified it using the existing synthetic fixture offline. No live rerun was dispatched. The NVIDIA window was at four launches, and Kimi had already used both smoke attempts. The approved III-C domestic-ledger task and Programme III-B.2 remain on the existing roadmap. [Kimi streaming review](research/worker-reports/kimi-streaming.md)
+
+## Mistral profile and domestic-ledger acceptance · 29 November 2026
+
+Prepared the NVIDIA Mistral JSON worker profile and verified the public free prototype listing. The shared window was at four launches, so no authenticated call or inference was dispatched. The independent domestic-ledger task remains ready for a passing smoke. Eight exact reference cases, including four procurement accounts, and ten malformed inputs are registered for proposal review. The frozen III-C results and Programme III-B.2 remain in the research programme. [Activation record and verifier](research/worker-reports/mistral-activation.md)

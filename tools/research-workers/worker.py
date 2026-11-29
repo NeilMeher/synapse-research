@@ -18,7 +18,8 @@ import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from provider_routes import (
-    Blocked, KEY, ROUTES, ProviderError, TransportError, account, completion, preflight, stream_options,
+    Blocked, KEY, ROUTES, ProviderError, TransportError, account, completion, mistral_profile, preflight,
+    stream_options,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -235,12 +236,15 @@ def launch_allowed(provider, role, trial_only):
         raise Blocked("Local provider limit reached for the rolling minute")
 
 
-def output_budget(provider, kind):
+def output_budget(provider, kind, role=None):
     limit=TOKEN_BUDGET[kind]
+    profile=mistral_profile(provider,model_id(provider,role),kind)
+    if profile:
+        return min(limit,profile[1])
     return limit if provider=="openrouter" else min(limit,2048)
 
 
-def request_profile(provider, role, prompt, output_limit, timeout):
+def request_profile(provider, role, prompt, output_limit, timeout, *, task_kind="smoke"):
     model=model_id(provider,role)
     fields=[provider,model,digest(prompt.encode("utf-8")),output_limit,timeout]
     options=stream_options(provider,model)
@@ -251,6 +255,11 @@ def request_profile(provider, role, prompt, output_limit, timeout):
                    "headerTimeoutSeconds":min(HEADER_LIMIT,timeout),"readTimeoutSeconds":READ_TIMEOUT,
                    "overallTimeoutSeconds":timeout+OVERALL_MARGIN}
         fields.extend((options,transport))
+    mistral=mistral_profile(provider,model,task_kind)
+    if mistral:
+        transport={"responseMode":"json","reasoningEffort":mistral[0],"connectTimeoutSeconds":min(10,timeout),
+                   "headerTimeoutSeconds":timeout,"readTimeoutSeconds":timeout}
+        fields.append(transport)
     return {"requestProfileSHA256":digest(json.dumps(fields).encode("utf-8")),
             "outputTokenLimit":output_limit,"requestTimeoutSeconds":timeout,**transport}
 
@@ -268,7 +277,7 @@ def check_retry(history, provider, model, profile):
             raise Blocked("This request profile already failed; retry requires a changed profile")
 
 
-def hosted(role,prompt,timeout,provider="opencode",trial_only=False,output_limit=1024):
+def hosted(role,prompt,timeout,provider="opencode",trial_only=False,output_limit=1024,*,task_kind="smoke"):
     if provider=="opencode":
         return opencode_hosted(role,prompt,timeout,output_limit)
     model=model_id(provider,role)
@@ -291,7 +300,7 @@ def hosted(role,prompt,timeout,provider="opencode",trial_only=False,output_limit
         receipt["entitlement"]=entitlement
         stage="completion"
         receipt["requests"]=1
-        response,details=completion(provider,route,key,prompt,timeout,output_limit)
+        response,details=completion(provider,route,key,prompt,timeout,output_limit,task_kind=task_kind)
         return response,{**receipt,**details,"seconds":round(time.monotonic()-started,2)}
     except (Blocked,KeyError,TypeError,ValueError,AttributeError) as error:
         receipt["stage"]=stage
@@ -621,13 +630,13 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
                 raise Blocked("No approved model with a passing smoke and a distinct counterpart family")
     if model_role is not None:
         prompt,check,checks=candidate_contract(task)
-        output_limit=output_budget(provider,task["check"])
+        output_limit=output_budget(provider,task["check"],model_role)
         requested=task.get("outputTokens",output_limit)
         if type(requested) is not int or not 1024<=requested<=8192:
             raise Blocked("Invalid output budget in the approved task board")
         output_limit=min(output_limit,requested)
         timeout=min(task["timeoutSeconds"],60) if task["check"]=="units" else task["timeoutSeconds"]
-        profile=request_profile(provider,model_role,prompt,output_limit,timeout)
+        profile=request_profile(provider,model_role,prompt,output_limit,timeout,task_kind=task["check"])
         if not preserved:
             if len(state["runs"])>=task["maxRuns"]:
                 raise Blocked("Per-task run budget exhausted")
@@ -662,7 +671,8 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
                          "stage":"started","requests":"pending","startedEpoch":time.time()}
                 state["runs"].append(started)
                 put(path,state)
-                response,report=hosted(model_role,prompt,timeout,provider,trial_only,output_limit)
+                response,report=hosted(model_role,prompt,timeout,provider,trial_only,output_limit,
+                                       task_kind=task["check"])
                 state["runs"][-1]={**started,"stage":"returned","finishedEpoch":time.time(),**report}
                 put(path,state)
                 if response is None:
@@ -778,7 +788,7 @@ def main():
             if len(history)>=2:
                 raise Blocked("This smoke has used its two-launch budget")
             deadline=60
-            output_limit=output_budget(provider,"smoke")
+            output_limit=output_budget(provider,"smoke",role)
             profile=request_profile(provider,role,SYNTHETIC_SMOKE,output_limit,deadline)
             check_retry(history,provider,model_id(provider,role),profile)
             started={"kind":"assistant-development","provider":provider,"model":model_id(provider,role),

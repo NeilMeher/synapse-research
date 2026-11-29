@@ -11,6 +11,8 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 BASE = {"openrouter":"https://openrouter.ai/api/v1", "nvidia":"https://integrate.api.nvidia.com/v1"}
 KEY = {"openrouter":"OPENROUTER_API_KEY", "nvidia":"NVIDIA_API_KEY"}
 KIMI_MODEL = "moonshotai/kimi-k3.1-pro"
+MISTRAL_MODEL = "mistralai/mistral-large-4-1t-a52b"
+MISTRAL_PROFILES = {"smoke":("none",1024),"units":("none",2048),"proposal":("high",4096)}
 ROUTES = {
     "openrouter":{
         "ultra":("nvidia/nemotron-3-ultra-550b-a55b:free","nvidia"),
@@ -19,7 +21,7 @@ ROUTES = {
     },
     "nvidia":{
         "kimi":(KIMI_MODEL,"nvidia"),
-        "mistral":("mistralai/mistral-large-4-1t-a52b","nvidia"),
+        "mistral":(MISTRAL_MODEL,"nvidia"),
         "glm":("z-ai/glm-5.3-flash","nvidia"),
         "minimax":("minimaxai/minimax-m3.1-flash","nvidia"),
         "step":("stepfun-ai/step-5-preview","nvidia"),
@@ -219,8 +221,22 @@ def stream_options(provider, model):
     return {}
 
 
-def payload(provider, model, tag, prompt, output_limit):
+def mistral_profile(provider, model, task_kind):
+    if provider!="nvidia" or model!=MISTRAL_MODEL:
+        return None
+    if task_kind not in MISTRAL_PROFILES:
+        raise Blocked("No approved NVIDIA Mistral profile for this task")
+    return MISTRAL_PROFILES[task_kind]
+
+
+def payload(provider, model, tag, prompt, output_limit, *, task_kind="smoke"):
     body={"model":model,"messages":[{"role":"user","content":prompt}],"max_tokens":output_limit,"stream":False}
+    profile=mistral_profile(provider,model,task_kind)
+    if profile:
+        effort,ceiling=profile
+        if type(output_limit) is not int or not 1<=output_limit<=ceiling:
+            raise Blocked("Mistral output limit exceeds the approved task profile")
+        body["reasoning_effort"]=effort
     if provider=="openrouter":
         body["provider"]={"only":[tag],"order":[tag],"allow_fallbacks":False,
                          "max_price":{"prompt":0,"completion":0,"request":0,"image":0}}
@@ -233,9 +249,9 @@ def safe_field(value, pattern, key):
     return None
 
 
-def completion(provider, route, key, prompt, timeout, output_limit):
+def completion(provider, route, key, prompt, timeout, output_limit, *, task_kind="smoke"):
     model=route["model"]
-    body=payload(provider,model,route.get("endpoint"),prompt,output_limit)
+    body=payload(provider,model,route.get("endpoint"),prompt,output_limit,task_kind=task_kind)
     stream_diagnostics={}
     if body["stream"]:
         from kimi_stream import request_kimi
@@ -293,4 +309,14 @@ def completion(provider, route, key, prompt, timeout, output_limit):
         or not isinstance(message.get("content"),str) or not message["content"].strip()
         or len(message["content"].encode("utf-8"))>8192):
         return None,{**receipt,"failure":"Invalid or oversized text-only completion","validationFailure":"invalid-text-completion"}
+    if provider=="nvidia" and model==MISTRAL_MODEL:
+        reasoning_text=message.get("reasoning_content")
+        if (message.get("role")!="assistant"
+            or (reasoning_text is not None and not isinstance(reasoning_text,str))):
+            return None,{**receipt,"failure":"Invalid Mistral assistant response",
+                         "validationFailure":"invalid-mistral-message"}
+        if key and key in message["content"]:
+            return None,{**receipt,"failure":"Credential echoed in response",
+                         "validationFailure":"credential-in-response"}
+        receipt["reasoningPresent"]=bool(reasoning_text)
     return message["content"],receipt
