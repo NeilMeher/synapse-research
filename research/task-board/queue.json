@@ -410,7 +410,7 @@
     {
       "id": "iii-b2-wealth-settlement",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "lightning",
       "revision": "82b952bd7213d4ffae9c695881dba35aa9d17d2e",
       "depends": [],
@@ -427,7 +427,9 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Implement only the approved small synthetic exact-arithmetic function. Raw Python source only.",
-      "handoff": "Keep NVIDIA trial output internal. Independently review accepted source against signed payoff and fee fixtures."
+      "handoff": "Keep NVIDIA trial output internal. Independently review accepted source against signed payoff and fee fixtures.",
+      "localEvidence": "research/iii-b2-financial-synthesis.md",
+      "completionMethod": "independently reconciled local ledger after Lightning output cap"
     }
   ]
 }

@@ -618,6 +618,70 @@
       "assumption": "Two conditionally independent raw tapes, dealers use both, observer knows the law and observes prices only.",
       "objection": "Earlier quotes carry different information if the dealer resets its information between dates.",
       "boundary": "Binary fundamental and exact synthetic price histories with fixed capital and technology access."
+    },
+    {
+      "id": "reflex-endogenous-wealth-access",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-endogenous-wealth-001",
+      "archive": "research/evidence/iii-b2-endogenous-wealth-001/results.json",
+      "report": "research/iii-b2-financial-synthesis.md",
+      "protocol": "research/iii-b2-endogenous-wealth/protocol.md",
+      "claim": "The matched wealth grid contains losses of acquisition affordability and rank reversals after differential fees. Both reinforcement and compression occur in the same registered environments.",
+      "metrics": [
+        [
+          "Environments with affordability loss",
+          "/summary/casesWithAccessLoss",
+          "count"
+        ],
+        [
+          "Environments with reversal",
+          "/summary/casesWithRankReversal",
+          "count"
+        ],
+        [
+          "Environments with gain and compression",
+          "/summary/casesWithReinforcementAndCompression",
+          "count"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-endogenous-wealth/run.py verify",
+      "assumption": "Two-date certified information, wealth-capped orders and selected binary acquisition equilibrium.",
+      "objection": "Forward-looking spot orders and different selection rules could change outcomes.",
+      "boundary": "Synthetic two-date comparison at matched total opening wealth."
+    },
+    {
+      "id": "reflex-earned-information-affordability",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-wealth-boundary-001",
+      "archive": "research/evidence/iii-b2-wealth-boundary-001/results.json",
+      "report": "research/iii-b2-financial-synthesis.md",
+      "protocol": "research/iii-b2-endogenous-wealth/access-protocol.md",
+      "claim": "A profitable settlement can raise the near-fee wallet above the cost of acquiring a signal. A matched cash reset eliminates that access gain.",
+      "metrics": [
+        [
+          "Funding-price crossing probability",
+          "/summary/fundingEndogenousEarnedAccess",
+          "scalar"
+        ],
+        [
+          "Dealer-led crossing probability",
+          "/summary/dealerEndogenousEarnedAccess",
+          "scalar"
+        ],
+        [
+          "Reset crossing probability",
+          "/summary/resetEarnedAccess",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-endogenous-wealth/access.py verify",
+      "assumption": "Separately frozen near-fee wallet, known fee and explicit treasury reset.",
+      "objection": "Affordability is distinct from the equilibrium decision to renew.",
+      "boundary": "Finite synthetic positive and negative settlements only."
     }
   ]
 }

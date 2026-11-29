@@ -108,3 +108,7 @@ Classical integral flow supplies exact feasibility and the marginal bottleneck c
 ## First III-B.2 funding tranche
 
 The exact potential and funding feedback use established tools. At a matched auction anchor, a prescribed concession-sensitive legacy book increases the capital return multiplier while fixed depth removes that feedback. The nonlinear boundary attracts from one side and repels from the other. This local synthetic comparison has no field or standalone novelty claim. [Dossier](research/iii-b2-strategic-dossier.md)
+
+## III-B.2 final financial synthesis
+
+The local scientific contribution is an independently replayed set of exact comparisons of how collateral institutions, information and realised funding affect feasible choices, private incentives and welfare. Main wealth effects include lost affordability, fee-driven rank reversal and a separate near-fee positive case. A bounded computational manuscript merits review. No empirical AI attribution or general capital-concentration theorem is claimed. [Financial dossier](research/iii-b2-financial-synthesis.md)

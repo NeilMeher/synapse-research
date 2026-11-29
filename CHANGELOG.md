@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.12.0 - Financial fragility and access to information
+
+- Archive exact strategic orders, hard collateral, rights reallocation, dealer pricing, costly adoption, overlapping price inference and realised wealth.
+- Include exact settlement, wealth-rank and near-fee comparisons, with negative and boundary findings and an independent selected-ledger audit.
+- Scope the completed III-B.2 mechanism and preserve the earlier empirical identification limits.
+
 ## v1.11.0 · Physical economics of intelligence
 
 - Publish the bounded III-C synthesis of capacity constraints, imperfect verification, supplier dependence, domestic production accounts and temporal investment.

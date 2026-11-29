@@ -304,3 +304,7 @@ Run `python -B research/iii-b2-transferable-rights/run.py verify` and `python -B
 ## III-B.2 costly adoption and overlapping quotes
 
 Run `python -B research/iii-b2-technology-adoption/run.py verify` and `python -B research/iii-b2-price-inference/run.py verify`. The first checks conditional correctness enumeration, order best responses, adoption deviations, supplier fees, capital branches and byte replay. The second independently checks sequential odds and exact squared-risk decompositions of the normalised latent price histories. Both rely only on checked-in freeze and source revisions. [Dossier](research/iii-b2-adoption-and-inference-dossier.md)
+
+## III-B.2 endogenous wealth and final synthesis
+
+Use the wealth runner and access runner with the `verify` argument, plus the standalone `audit.py` settlement check in `research/iii-b2-endogenous-wealth`. The frozen inputs and earlier references must be in checkout history. The main grid and separately registered affordability follow-on replay in exact rational arithmetic. [Synthesis and limits](research/iii-b2-financial-synthesis.md)

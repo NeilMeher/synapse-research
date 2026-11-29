@@ -52,3 +52,5 @@ Explore ECHO 2.0 at #robustness. Its matched-dependence experiment has a separat
 The current [master research roadmap](research/master-roadmap.md) records the verified III-C studies of imperfect information, matched supplier failures and domestic import accounts. The [batch dossier](research/iii-c-first-batch-dossier.md) links their frozen designs and reproducible results. The public platform continues to serve the independently verified v1.10.0 revision.
 
 [Programme III-C synthesis](research/iii-c-temporal-dossier.md) links the frozen scheduling and investment contrast with the existing information, supplier and producer-account studies.
+
+The [III-B.2 financial dossier](research/iii-b2-financial-synthesis.md) links the exact market and information studies with the new two-date wealth evidence, manuscript scope and CHRONOS identification handoff.

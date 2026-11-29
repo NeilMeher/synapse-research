@@ -289,3 +289,7 @@ The rights freeze is `0e937b5321aed6bbcbedc673b38ce0b9f5f2b804`. Archive SHA-256
 ## III-B.2 technology adoption and sequential quotes
 
 The adoption freeze is `63e9e91fc63935bc6a35cb95ff0bb2fb2c9620cd` and archive SHA-256 `224425ccf63ad29f3d5ae2da72925ed0ccd01a2038d6c2fa836b33f526baf72a`. The sequence freeze is `76525873d174c34b1dd3f08e49f8c3c8463380c1` and archive SHA-256 `fc5f9d08ba666629c7e027dd205e3e3ac8b344e2726d4ebed3debc25d5355659`. Continue with acquisition under persistent trader wealth and a concentrated funding exposure. Both tests are exact, synthetic and local. [Research dossier](research/iii-b2-adoption-and-inference-dossier.md)
+
+## III-B.2 wealth and release scope
+
+Replay `python -B research/iii-b2-endogenous-wealth/run.py verify`, `python -B research/iii-b2-endogenous-wealth/access.py verify` and `python -B research/iii-b2-endogenous-wealth/audit.py`. Main freeze `82b952bd7213d4ffae9c695881dba35aa9d17d2e`, hash `7c6c3fe0c7ba59873835a94ee2f78d4d9f22d58602d199b895f0a4279f40489d`. Boundary freeze `ffe3fc0dfad59d72348561d12adf36232ebea4a5`, hash `f3bfecc1562d66940d0cc93f2b4b94ec9703dd5fd886007b3e397989ec177a2d`. Proceed to the matched historical eligibility gate after publication. [Dossier](research/iii-b2-financial-synthesis.md)

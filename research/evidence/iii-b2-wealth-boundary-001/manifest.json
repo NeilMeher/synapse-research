@@ -1,0 +1,26 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "ffe3fc0dfad59d72348561d12adf36232ebea4a5",
+    "sha256": {
+      "access-protocol.json": "b57692a0a3640fbcfde5a191c08bfbe04ed00a3c453f11f611b8d2e5ecd216ab",
+      "access-protocol.md": "d2997b9faf100fefef9e939ea588da6216e54a3bbebbd4b4b6d0241f175a37f6"
+    }
+  },
+  "id": "iii-b2-wealth-boundary-001",
+  "inherited": {
+    "revision": "0339fd8d69c4c1080ad0e1e15954125d62d34dfb",
+    "sha256": {
+      "research/iii-b2-endogenous-wealth/market.py": "9cecf14eb55b3ed7e3f6325ba2944586b4cedd40d920f9b261339472db5822c4",
+      "research/iii-b2-endogenous-wealth/protocol.json": "1835eb97c29ffc5a02ef33fdd4f81efa78a217e3e114dca7b24b7f4fd5860a61",
+      "research/iii-b2-endogenous-wealth/run.py": "d661366ffc84dc3f6d07158cfd1af3ba6c50a231a5db4ea109a3d88c942dc3c4"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 66696,
+      "sha256": "f3bfecc1562d66940d0cc93f2b4b94ec9703dd5fd886007b3e397989ec177a2d"
+    }
+  },
+  "sourceSha256": "6855a2545104914bbe1c10e3b4550e18d594bc0df9dfd5b651f133d4b7be605e"
+}

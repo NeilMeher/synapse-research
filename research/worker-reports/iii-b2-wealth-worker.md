@@ -1,0 +1,3 @@
+# III-B.2 wealth settlement worker
+
+OpenRouter Super VL and Lightning were at their preserved rolling-day ceiling. One sealed cash identity contract was sent to the already qualified direct NVIDIA Lightning trial route. It returned HTTP 200 with finish length, 189 prompt and 2,048 completion tokens. All completion tokens were reasoning. The runner rejected the incomplete output and staged no candidate. The receipt retains the output cap, status, elapsed time of 24.47 seconds and null cost telemetry. The local standalone selected-ledger audit independently verified the cash outcomes. No paid fallback, subscription or data acquisition occurred.

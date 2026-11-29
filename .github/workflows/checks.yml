@@ -131,6 +131,9 @@ jobs:
       - run: python -B research/iii-b2-dealer-quote/run.py verify
       - run: python -B research/iii-b2-technology-adoption/run.py verify
       - run: python -B research/iii-b2-price-inference/run.py verify
+      - run: python -B research/iii-b2-endogenous-wealth/run.py verify
+      - run: python -B research/iii-b2-endogenous-wealth/access.py verify
+      - run: python -B research/iii-b2-endogenous-wealth/audit.py
       - run: node scripts/programme-evidence.mjs verify
       - run: npm run build
       - name: Install browser QA tooling
