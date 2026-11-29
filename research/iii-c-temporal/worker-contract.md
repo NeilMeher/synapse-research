@@ -1,0 +1,5 @@
+Return only plain Python source for one pure function solve(data), with no markdown, imports, examples, files or input/output.
+
+data has exactly two keys: capacity is a list of two integers in 0..8. jobs is a list of at most 8 rows. A job row is a list [kind, start, end, units]. kind is "reserved" or "spot"; start and end are integers in {0,1} with start <= end, units is an integer in 0..8. Strict integer types exclude booleans. Reject invalid inputs using ValueError. Do not mutate data.
+
+Each requested unit can use any single slot in its row's inclusive window. Capacity is a limit on delivered units per slot. Return a dictionary with exactly two integer values: "reserved" is the largest feasible number of reserved units, and "total" is the largest feasible number of delivered units across both classes. Compute each maximum by counting demand trapped in slot 0 only, slot 1 only, and in the whole window, then subtracting the greatest capacity deficit (including zero) from total demand in the group. For "reserved" use only reserved rows, for "total" use all rows. Handle zero capacity and empty demand. Do not generate any other file or output.

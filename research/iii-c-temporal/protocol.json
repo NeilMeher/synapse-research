@@ -1,0 +1,207 @@
+{
+  "id": "iii-c-temporal-investment-001",
+  "inheritedRevision": "b6254047ceef96b9ab8d1c3b701966578c3af03f",
+  "availability": [
+    3,
+    3
+  ],
+  "physical": {
+    "balanced": {
+      "power": [
+        3,
+        3
+      ],
+      "cooling": [
+        2,
+        2
+      ]
+    },
+    "early-power": {
+      "power": [
+        1,
+        2
+      ],
+      "cooling": [
+        2,
+        2
+      ]
+    },
+    "late-cooling": {
+      "power": [
+        3,
+        3
+      ],
+      "cooling": [
+        2,
+        1
+      ]
+    },
+    "relaxed": {
+      "power": [
+        3,
+        3
+      ],
+      "cooling": [
+        3,
+        3
+      ]
+    }
+  },
+  "installed": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "workloads": {
+    "clustered": [
+      [
+        "reserved",
+        0,
+        0,
+        2
+      ],
+      [
+        "spot",
+        1,
+        1,
+        2
+      ]
+    ],
+    "staggered": [
+      [
+        "reserved",
+        0,
+        0,
+        1
+      ],
+      [
+        "reserved",
+        1,
+        1,
+        1
+      ],
+      [
+        "spot",
+        1,
+        1,
+        2
+      ]
+    ],
+    "flexible-deadline": [
+      [
+        "reserved",
+        0,
+        1,
+        2
+      ],
+      [
+        "spot",
+        1,
+        1,
+        2
+      ]
+    ]
+  },
+  "contract": {
+    "reserved": "8",
+    "spot": "5",
+    "energy": "1",
+    "discount": "1"
+  },
+  "onlineSecondSlotProbabilities": [
+    "0",
+    "1/4",
+    "3/7",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "investment": {
+    "sites": [
+      "balanced",
+      "early-power",
+      "late-cooling"
+    ],
+    "laws": {
+      "clustered": {
+        "clustered": "1"
+      },
+      "staggered": {
+        "staggered": "1"
+      },
+      "mixed": {
+        "clustered": "1/2",
+        "staggered": "1/2"
+      }
+    },
+    "capital": [
+      7,
+      13
+    ],
+    "jointUptime": [
+      "9/16",
+      "3/4"
+    ],
+    "accuracy": [
+      "1/2",
+      "3/4",
+      "9/10",
+      "1"
+    ],
+    "fees": [
+      "0",
+      "1/4"
+    ],
+    "priceMultipliers": [
+      "1",
+      "1/2"
+    ],
+    "actions": {
+      "hold": {
+        "ordered": [
+          0,
+          0
+        ],
+        "capex": 0,
+        "domestic": [
+          0,
+          0
+        ]
+      },
+      "local-one": {
+        "ordered": [
+          1,
+          0
+        ],
+        "capex": 7,
+        "domestic": [
+          4,
+          2
+        ]
+      },
+      "local-two": {
+        "ordered": [
+          2,
+          0
+        ],
+        "capex": 12,
+        "domestic": [
+          7,
+          3
+        ]
+      },
+      "split": {
+        "ordered": [
+          1,
+          1
+        ],
+        "capex": 13,
+        "domestic": [
+          5,
+          4
+        ]
+      }
+    }
+  }
+}
