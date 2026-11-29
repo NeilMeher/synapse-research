@@ -1,0 +1,133 @@
+{
+  "id": "reflex-endogenous-liquidity-003",
+  "evidence": "A",
+  "stage": "exact",
+  "traders": 8,
+  "accuracy": "7/10",
+  "correlation": "2/5",
+  "laws": [
+    "independent",
+    "shared",
+    "beta"
+  ],
+  "anchor": 100,
+  "shock": 20,
+  "inventoryPenalty": 2,
+  "inventoryTarget": 12,
+  "inventorySkews": [
+    -2,
+    2
+  ],
+  "traderCash": 500,
+  "traderAssets": 2,
+  "dealerCash": 5000,
+  "perFillFee": "1/4",
+  "bidLimit": 150,
+  "askLimit": 50,
+  "tolerance": 1e-10,
+  "tailThreshold": 30,
+  "tailMass": "1/20",
+  "arms": [
+    {
+      "id": "deepBayes",
+      "limit": 12,
+      "quote": "bayes"
+    },
+    {
+      "id": "bandBayes",
+      "limit": 4,
+      "quote": "bayes"
+    },
+    {
+      "id": "deepInventory",
+      "limit": 12,
+      "quote": "inventory"
+    },
+    {
+      "id": "bandInventory",
+      "limit": 4,
+      "quote": "inventory"
+    },
+    {
+      "id": "bandPrescribed",
+      "limit": 4,
+      "quote": "prescribed"
+    },
+    {
+      "id": "centerTight",
+      "limit": 2,
+      "quote": "inventory",
+      "skews": [
+        0
+      ]
+    },
+    {
+      "id": "centerWide",
+      "limit": 6,
+      "quote": "inventory",
+      "skews": [
+        0
+      ]
+    }
+  ],
+  "primary": {
+    "laws": [
+      "shared",
+      "beta"
+    ],
+    "arms": [
+      "bandInventory",
+      "deepInventory"
+    ],
+    "metric": "unfilled"
+  },
+  "exposure": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      3,
+      3,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "feedback": {
+    "arm": "bandInventory",
+    "policies": [
+      "ignore",
+      "conditional",
+      "naive",
+      "distorted"
+    ]
+  },
+  "adoption": {
+    "id": "alpha-decay-strategic-adoption-003",
+    "fee": 2,
+    "lots": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "concentrated": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "deep": 12,
+    "band": 4
+  }
+}

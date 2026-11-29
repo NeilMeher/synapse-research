@@ -1,0 +1,126 @@
+{
+  "stage": "development",
+  "fixture": "Six deterministic extreme-or-balanced order books. No stochastic study.",
+  "checks": [
+    {
+      "skew": -2,
+      "ones": 0,
+      "quotes": {
+        "deepInventory": {
+          "net": -8,
+          "dealer": -8,
+          "unfilled": 0,
+          "price": 87.04754580888051,
+          "nextSkew": 6
+        },
+        "bandInventory": {
+          "net": -8,
+          "dealer": -6,
+          "unfilled": 2,
+          "price": 89.04754580888051,
+          "nextSkew": 4
+        }
+      }
+    },
+    {
+      "skew": -2,
+      "ones": 4,
+      "quotes": {
+        "deepInventory": {
+          "net": 0,
+          "dealer": 0,
+          "unfilled": 0,
+          "price": 100,
+          "nextSkew": -2
+        },
+        "bandInventory": {
+          "net": 0,
+          "dealer": 0,
+          "unfilled": 0,
+          "price": 100,
+          "nextSkew": -2
+        }
+      }
+    },
+    {
+      "skew": -2,
+      "ones": 8,
+      "quotes": {
+        "deepInventory": {
+          "net": 8,
+          "dealer": 8,
+          "unfilled": 0,
+          "price": 120.95245419111949,
+          "nextSkew": -10
+        },
+        "bandInventory": {
+          "net": 8,
+          "dealer": 2,
+          "unfilled": 6,
+          "price": 114.95245419111949,
+          "nextSkew": -4
+        }
+      }
+    },
+    {
+      "skew": 2,
+      "ones": 0,
+      "quotes": {
+        "deepInventory": {
+          "net": -8,
+          "dealer": -8,
+          "unfilled": 0,
+          "price": 79.04754580888051,
+          "nextSkew": 10
+        },
+        "bandInventory": {
+          "net": -8,
+          "dealer": -2,
+          "unfilled": 6,
+          "price": 85.04754580888051,
+          "nextSkew": 4
+        }
+      }
+    },
+    {
+      "skew": 2,
+      "ones": 4,
+      "quotes": {
+        "deepInventory": {
+          "net": 0,
+          "dealer": 0,
+          "unfilled": 0,
+          "price": 100,
+          "nextSkew": 2
+        },
+        "bandInventory": {
+          "net": 0,
+          "dealer": 0,
+          "unfilled": 0,
+          "price": 100,
+          "nextSkew": 2
+        }
+      }
+    },
+    {
+      "skew": 2,
+      "ones": 8,
+      "quotes": {
+        "deepInventory": {
+          "net": 8,
+          "dealer": 8,
+          "unfilled": 0,
+          "price": 112.95245419111949,
+          "nextSkew": -6
+        },
+        "bandInventory": {
+          "net": 8,
+          "dealer": 6,
+          "unfilled": 2,
+          "price": 110.95245419111949,
+          "nextSkew": -4
+        }
+      }
+    }
+  ]
+}
