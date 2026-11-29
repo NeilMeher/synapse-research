@@ -19,7 +19,7 @@
         "all paths apart from the allowed output"
       ],
       "external": "synthetic",
-      "prompt": "Use only the input object below. For each case, compute kw × pue × hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
+      "prompt": "Use only the input object below. For each case, compute kw \u00d7 pue \u00d7 hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
       "check": "units",
       "maxRuns": 2,
       "timeoutSeconds": 75,
@@ -237,6 +237,28 @@
       "class": "B",
       "localEvidence": "research/iii-c-temporal-dossier.md",
       "completionMethod": "verified local work after rejected worker proposal"
+    },
+    {
+      "id": "iii-b2-symmetric-call",
+      "state": "ready for worker",
+      "class": "B",
+      "worker": "super",
+      "revision": "83e3817f8a3b381260ac1e714880104f1da2e21b",
+      "depends": [],
+      "purpose": "Implement the exact synthetic symmetric call cash calculation.",
+      "specification": "research/iii-b2-strategic-call/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-symmetric-call.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 1536,
+      "models": [
+        "super"
+      ],
+      "assignment": "implementation",
+      "prompt": "Implement the approved synthetic interface. Return raw Python source only, no fences.",
+      "handoff": "Verify the isolated proposal against the independently derived two-buyer equilibrium and exact cash closure."
     }
   ]
 }
