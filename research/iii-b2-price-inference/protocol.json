@@ -1,0 +1,26 @@
+{
+  "id": "iii-b2-price-inference-001",
+  "parent": "e87a03de299a453f5769a35b405c5aa6adcfeecf",
+  "capital": "3",
+  "cap": "1/3",
+  "eta": "1",
+  "risk": "1",
+  "limit": "3",
+  "edge": "1",
+  "loading": "2",
+  "accuracy": [
+    "3/4",
+    "3/4",
+    "7/8"
+  ],
+  "parityShift": [
+    "-1/256",
+    "0",
+    "1/256"
+  ],
+  "mechanisms": [
+    "funding",
+    "dealer"
+  ],
+  "rounds": 2
+}
