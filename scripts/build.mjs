@@ -296,7 +296,8 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["iii-c-supplier",["protocol.md","protocol.json","run.py"]],
   ["iii-c-ledger",["protocol.md","protocol.json","run.py","solver.py"]],
   ["iii-c-temporal",["protocol.md","protocol.json","worker-contract.md","cuts.py","schedule.py","invest.py","reference.py","run.py"]],
-  ["iii-b2-strategic-call",["protocol.md","protocol.json","worker-contract.md","market.py","reference.py","run.py","symmetric.py"]]]){
+  ["iii-b2-strategic-call",["protocol.md","protocol.json","worker-contract.md","market.py","reference.py","run.py","symmetric.py"]],
+  ["iii-b2-hard-collateral",["protocol.md","protocol.json","worker-contract.md","run.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
     copies.push([path,path]);
@@ -336,7 +337,7 @@ for (const file of ["REPRODUCIBILITY.md", "PORTFOLIO_AUDIT.md", "CONTRIBUTION_RE
 copies.push(["LICENSE","LICENSE"]);
 const iiiCStudies = ["iii-c-imperfect-information-001","iii-c-supplier-dependence-001","iii-c-import-accounts-001","iii-c-temporal-investment-001"];
 const inventory = archiveInventory();
-for(const id of [...iiiCStudies,"iii-b2-strategic-call-001"]){
+for(const id of [...iiiCStudies,"iii-b2-strategic-call-001","iii-b2-hard-collateral-001"]){
   const entry=inventory.research.find(item=>item.id===id);
   if(!entry)throw new Error("Missing verified advanced programme evidence "+id);
   for(const path of [entry.manifest,...entry.outputs.map(output=>output.path)])copies.push([path,path]);

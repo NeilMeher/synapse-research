@@ -1,0 +1,26 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "e6d62db04f4a5d8ad16e02c7ecb446b75644a062",
+    "sha256": {
+      "protocol.json": "9059aac88137a5ba83eec9c9bb6224f99c305d21352779ba56e0ed963e5c2fd2",
+      "protocol.md": "bc386da6b0521d1cfd95f14517bac4721bbc7cc09252f16093496ada07bbc43c",
+      "worker-contract.md": "f685b36e3ac5901211e5fba76631cea8703e125f7139b8b79f7ad18ea7af068b"
+    }
+  },
+  "id": "iii-b2-hard-collateral-001",
+  "inherited": {
+    "revision": "59f294495cd51e527e956cc7863725bfba2fea39",
+    "sha256": {
+      "market.py": "a2623a2c326e4c071fc37b197be98b1d622c73264e8af34839dd64aac1090a9f",
+      "reference.py": "220fdf2c6fb4ab5962955b891dff74b796965dac81a04b320a2d90ff42a9d01b"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 53017,
+      "sha256": "6cf99099c29a78ad03b7a7a576ef6459d6bac4fc11328f658f5bb3cbc5dff0e3"
+    }
+  },
+  "sourceSha256": "fdc62eafc271c05cdd2e7296b369ab8d3eadce87efd727b004459219046358cc"
+}

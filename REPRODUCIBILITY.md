@@ -292,3 +292,7 @@ Run `python -B research/iii-c-temporal/run.py verify` in a Git checkout with the
 ## III-B.2 strategic soft-funding call
 
 Run `python -B research/iii-b2-strategic-call/run.py verify` with its freeze commit in Git history. The exact comparison recomputes both optimization paths, cash transfer closure, 40 market cases, 308 unilateral deviations and 12 capital trajectories. The archived bytes require no provider connection. [Dossier](research/iii-b2-strategic-dossier.md)
+
+## III-B.2 hard dealer collateral
+
+Run `python -B research/iii-b2-hard-collateral/run.py verify` from a checkout containing its freeze revision. The runner checks frozen inputs, independent active sets, feasible deviations, welfare accounting and one-sided capital dynamics. The archive uses no provider output. [Dossier](research/iii-b2-hard-collateral-dossier.md)

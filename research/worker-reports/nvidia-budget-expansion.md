@@ -1,0 +1,12 @@
+# NVIDIA budget change and model qualification
+
+The four-in-24-hours and one-in-a-minute ceilings were checkout safeguards in `launch_allowed`. NVIDIA documents free prototyping and separate trial credits, rate limits and model constraints. No four-per-day restriction was found in the reviewed official material. The owner reported an account limit of 40 RPM. The configured checkout ceilings are now 30 per rolling 24 hours and five per rolling minute, with one concurrent worker through the existing lock. The counter ledger keeps all dispatched and unresolved attempts. Confirmed zero-request catalogue and account failures stay in the records. Existing cooldowns and provider checks continue to apply. There is no route or payment fallback. [Trial terms, §1.4](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) · [Free prototype access](https://docs.api.nvidia.com/nim/docs/product) · [Provider credit and rate errors](https://docs.api.nvidia.com/nim/reference/mistralai-mistral-large-4-1t-a52b-infer)
+
+| Request | Outcome |
+| --- | --- |
+| Mistral first smoke | HTTP 400 after authenticated preflight, 11.14 s. The saved receipt does not distinguish which input the service rejected. |
+| Kimi expressly authorized streaming retest | No HTTP status. Response-header timeout, 95.28 s end to end, with 85 s allowed for headers. The third receipt appends to the original two. The retest authorization is spent. |
+| Mistral alternate text-only smoke | HTTP 200 and exact expected JSON in 11.01 s. Returned the exact registered model, with 82 prompt tokens, 132 completion tokens, 120 reported reasoning tokens and finish stop. The request used documented text parts and omitted the optional reasoning field. |
+| Mistral hard-collateral cash task | HTTP 200 and finish length in 75.28 s. All 2,048 completion tokens were consumed, with 2,047 reported as reasoning. The task's single permitted attempt is spent. No candidate was staged. |
+
+Four new direct trial inference attempts were recorded and all older receipts remain in place. NVIDIA supplied no cost field or numerical rate-limit headers. No purchase, subscription or paid fallback was used. GLM and MiniMax were deferred because the current comparison could be independently verified locally. This establishes Mistral smoke capability only. Trial responses are retained exclusively for internal evaluation. The archived III-B.2 computation uses the existing deterministic code and an independently derived active-set reference.

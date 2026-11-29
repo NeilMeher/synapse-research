@@ -126,6 +126,7 @@ jobs:
       - run: python -B research/iii-c-ledger/run.py verify
       - run: python -B research/iii-c-temporal/run.py verify
       - run: python -B research/iii-b2-strategic-call/run.py verify
+      - run: python -B research/iii-b2-hard-collateral/run.py verify
       - run: node scripts/programme-evidence.mjs verify
       - run: npm run build
       - name: Install browser QA tooling

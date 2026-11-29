@@ -277,3 +277,7 @@ Use `python -B research/iii-c-temporal/run.py verify`. Freeze `ed87fcf2f314b650b
 ## Public III-C and local III-B.2
 
 Public v1.11.0 is `f7c0aa54e2eaf96edaf0dc0dd7ca5b499c5c5ed0`, with both jobs successful in [Actions run 46289400146](https://github.com/NeilMeher/synapse-research/actions/runs/46289400146). Four public III-C manifests and result digests match local archives. The local branch `codex/iii-b2-strategic-market` froze at `83e3817f8a3b381260ac1e714880104f1da2e21b`. Run `python -B research/iii-b2-strategic-call/run.py verify`. Result SHA-256 `b2a311a02307bf92977299c41d8495164e25a550538a42215d12ef1d25cb2f1b`. Continue with the hard dealer-cap comparison in the [financial dossier](research/iii-b2-strategic-dossier.md).
+
+## III-B.2 hard dealer collateral
+
+Freeze `e6d62db04f4a5d8ad16e02c7ecb446b75644a062`. Replay with `python -B research/iii-b2-hard-collateral/run.py verify`. Archive SHA-256 `6cf99099c29a78ad03b7a7a576ef6459d6bac4fc11328f658f5bb3cbc5dff0e3`. Deployment remains v1.11.0. Use the [master roadmap](research/master-roadmap.md) for the next research gate.

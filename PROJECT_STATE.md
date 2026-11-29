@@ -322,3 +322,9 @@ v1.11.0 is published and Pages serves the exact release commit. The separately b
 ## NVIDIA credential and inference accounting
 
 On 29 November 2026 the worker inherited an NVIDIA credential. The read-only authenticated catalogue returned HTTP 200 and listed Mistral, GLM and MiniMax. Their free prototype listings passed the public route check. Catalogue visibility records no live model qualification. The rolling guards now exclude only NVIDIA catalogue or account failures whose receipt confirms zero inference requests. Dispatched and unresolved attempts remain counted and provider cooldowns still apply. All 34 worker tests passed. Four actual inference attempts filled the rolling day, so no inference ran and incremental expenditure was zero. The first local slot opens at 17:03:46 IST on 30 November, barring a cooldown or intervening use. Mistral remains the first candidate for the approved domestic ledger.
+
+## NVIDIA cap expansion and hard collateral checkpoint
+
+The owner authorized the local 30-per-day, 5-per-minute and one-concurrent limits. All prior receipts and provider cooldowns are retained. All 36 worker tests passed. Four direct trial attempts ran. Mistral qualified on the adjusted text-parts smoke and was assigned the bounded III-B.2 cash task, which hit its completion cap. Kimi timed out before headers on the single explicitly authorized retest. No generated candidate was staged. The [worker report](research/worker-reports/nvidia-budget-expansion.md) records the outcomes, trial-only scope and cost telemetry limits.
+
+The [hard-collateral comparison](research/iii-b2-hard-collateral-dossier.md) is independently replayable over 60 synthetic markets and 27 capital paths. At the matched anchor and legacy exposure 18, the below-anchor local multiplier is 5/9 and the above-anchor multiplier is 3/2. Continue by freezing an explicit rights-reallocation price or alternate clearing rule at the same cap. No public release was made.

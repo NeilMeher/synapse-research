@@ -453,6 +453,43 @@
       "assumption": "Two optimizing buyers, soft convex dealer funding cost, public valuation and a prescribed legacy collateral rule.",
       "objection": "If price does not enter the legacy collateral mark, this channel is absent. Hard constraints can add nonsmooth behavior.",
       "boundary": "Synthetic reference anchor and local derivatives. No market crash, live price implication or field attribution."
+    },
+    {
+      "id": "reflex-hard-collateral-one-sided-stability",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-hard-collateral-001",
+      "archive": "research/evidence/iii-b2-hard-collateral-001/results.json",
+      "report": "research/iii-b2-hard-collateral-dossier.md",
+      "protocol": "research/iii-b2-hard-collateral/protocol.md",
+      "claim": "A hard dealer cap with equal nontransferable rights can restore local attraction below the matched funding anchor while leaving repulsion above it.",
+      "metrics": [
+        [
+          "Below-anchor multiplier",
+          "/summary/matchedBelowMultiplier",
+          "scalar"
+        ],
+        [
+          "Above-anchor multiplier",
+          "/summary/matchedAboveMultiplier",
+          "scalar"
+        ],
+        [
+          "Unfilled asymmetric capacity",
+          "/summary/illustrativeUnusedCapacity",
+          "scalar"
+        ],
+        [
+          "Asymmetric entitlement loss",
+          "/summary/illustrativeEntitlementLoss",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-hard-collateral/run.py verify",
+      "assumption": "Public buyer edges, equal nontransferable rights, posted marginal funding price and fixed legacy margin rule.",
+      "objection": "A cap with endogenous scarcity pricing can retain price feedback even when volume is constrained.",
+      "boundary": "Exact synthetic local stability and welfare comparison under the registered clearing rule."
     }
   ]
 }
