@@ -1,0 +1,92 @@
+{
+  "tasks": [
+    {
+      "id": "iii-c-units-pilot",
+      "state": "ready for worker",
+      "class": "E",
+      "worker": "lightning",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [],
+      "purpose": "Produce a small synthetic input/output fixture for physical unit validation.",
+      "specification": "research/specifications/iii-c-units-pilot.md",
+      "input": "research/specifications/iii-c-units-input.json",
+      "allowed": "tests/fixtures/iii-c-units-pilot.json",
+      "prohibited": [
+        "results/",
+        "research/evidence/",
+        "empirical/archives/",
+        "frozen protocols",
+        "all paths apart from the allowed output"
+      ],
+      "external": "synthetic",
+      "prompt": "Use only the input object below. For each case, compute kw × pue × hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
+      "check": "units",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "handoff": "Await scientific review. Expected values are rederived locally."
+    },
+    {
+      "id": "iii-c-baseline-replay",
+      "state": "ready for worker",
+      "class": "F",
+      "worker": "local",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [],
+      "purpose": "Independently replay the existing infrastructure estimates and archive identities.",
+      "specification": "research/infrastructure-capacity-protocol.md",
+      "check": "baseline",
+      "maxRuns": 2,
+      "timeoutSeconds": 60,
+      "handoff": "Record the actual three exit codes."
+    },
+    {
+      "id": "iii-c-investment-contract",
+      "state": "needs scientific specification",
+      "class": "A",
+      "worker": "codex",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-baseline-replay"
+      ],
+      "purpose": "Approve the typed finite action and capacity contract and separate sourcing bounds.",
+      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+    },
+    {
+      "id": "iii-c-investment-engine",
+      "state": "blocked",
+      "class": "B",
+      "worker": "kimi",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-investment-contract"
+      ],
+      "purpose": "Implement the approved action-value recursion in an assigned candidate file.",
+      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+    },
+    {
+      "id": "iii-c-investment-reference",
+      "state": "needs scientific specification",
+      "class": "B",
+      "worker": "super",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-investment-contract"
+      ],
+      "purpose": "Independently enumerate exact state paths from the approved typed contract.",
+      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+    },
+    {
+      "id": "iii-c-investment-review",
+      "state": "needs scientific specification",
+      "class": "G",
+      "worker": "codex",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-investment-engine",
+        "iii-c-investment-reference"
+      ],
+      "purpose": "Resolve discrepancies, feasibility gates and scientific claims before integration.",
+      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+    }
+  ]
+}

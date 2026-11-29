@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "id": "zero_hours",
+      "kw": "12",
+      "pue": "5/4",
+      "hours": "0"
+    },
+    {
+      "id": "fractional_pue",
+      "kw": "9",
+      "pue": "11/10",
+      "hours": "10"
+    },
+    {
+      "id": "three_racks",
+      "kw": "96",
+      "pue": "5/4",
+      "hours": "24"
+    }
+  ]
+}

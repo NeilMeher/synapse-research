@@ -1,5 +1,7 @@
 # SYNAPSE workspace rules
 
+Apply the [research constitution](RESEARCH_CONSTITUTION.md) and preserve the laboratory-specific requirements below.
+
 Read PROJECT_STATE.md, inspect Git status and recent commits, then resume the next unfinished task. Preserve other repositories. Record decisions, unresolved limits and evidence in the state register.
 
 Label synthetic, empirical, exploratory and published evidence explicitly. Cite primary sources with exact locators where possible. Freeze confirmatory protocols before opening their results. Record failures and material protocol changes. Use one synthetic task as the unit of inference for paired ECHO analyses. Never infer subjective consciousness from behaviour or label an AI review as human peer review.

@@ -1,0 +1,24 @@
+# Run a SYNAPSE worker on Windows
+
+Run from the SYNAPSE checkout root using Python 3.14, Git and Node. The worker CLI is installed locally at `.worker-local/opencode/opencode.exe`. The verified executable is OpenCode **2.4.2** from the official Windows x64 ZIP. It is pinned by its SHA-256. No global provider account or project-wide OpenCode settings are configured. To move to a new machine or version, verify the official distribution and update the pin and smoke checks after review. [OpenCode Windows installation](https://opencode.ai/docs/) · [Noninteractive CLI](https://opencode.ai/docs/cli/commands/)
+
+| Windows command | Effect |
+| --- | --- |
+| `python -B tools/research-workers/worker.py list` | Lists ready, blocked and review tasks, including a provider cooldown. |
+| `python -B tools/research-workers/worker.py show iii-c-units-pilot` | Shows the checked task, allowed file, spec, limits and dependencies. |
+| `python -B tools/research-workers/worker.py validate` | Confirms the pinned CLI and retrieves the live public catalogue with exact zero input, output and cache pricing. A catalogue entry only establishes eligibility. |
+| `python -B tools/research-workers/worker.py smoke lightning` | Checks the approved synthetic product fixture with the free Lightning endpoint. |
+| `python -B tools/research-workers/worker.py smoke super` | Makes the analogous check with Super. Both respect any OpenCode cooldown. |
+| `python -B tools/research-workers/worker.py queue` | Executes up to two approved, dependency-ready tasks in sequence, skipping hosted tasks without a passing smoke test or during a cooldown. |
+| `python -B tools/research-workers/worker.py run iii-c-units-pilot` | Starts the approved hosted pilot once its role has passed smoke testing. |
+| `python -B tools/research-workers/worker.py verify iii-c-baseline-replay` | Repeats the three deterministic baseline checks within the pinned local worktree. |
+| `python -B tools/research-workers/worker.py resume iii-c-units-pilot` | Checks a preserved candidate or makes a bounded second attempt after a recorded interruption. |
+| `python -B tools/research-workers/worker.py review iii-c-units-pilot` | Prints the compact record for Codex and owner review, including actual requests, tests, candidate hash and file scope where available. |
+
+The live route uses `opencode/nemotron-3.5-lightning-free` or `opencode/nemotron-3.5-super-vl-free`. A pinned standalone OpenCode runs in a fresh local scratch directory with an isolated home and a minimal environment. The request guard sends one sanitized prompt through the selected anonymous free endpoint, with no tools, at most 2,048 output tokens and no retry. It excludes the CLI's generated machine and project context from the message body. The runner uses one lock and respects `Retry-After` across both models. A second launch requires explicit resume and remains subject to the per-task limit. The worker child inherits no API tokens, GitHub credentials, or provider configuration. This workflow uses data proposals. It cannot safely delegate execution of generated source without a separate approved isolation method.
+
+An approved task package is versioned in [the queue](../../research/task-board/queue.json). Pass explicit synthetic inputs only. The two trial models' terms permit use of logs for security and product improvement. Keep unpublished or personal data local. Any new external route, data class or authorization requires review. Long scientific implementation tasks remain pending future specification, route availability and applicable provider terms. [Prices and NVIDIA trial privacy](https://opencode.ai/docs/console/models/) · [Public pricing API](https://opencode.ai/docs/console/api/models/)
+
+The local runner writes only an accepted, previously absent candidate into an isolated worktree starting from the pinned scientific revision. It rejects unrelated changes and does not publish anything. The worker leaves the scientific state at awaiting review. Resume preserves the prior candidate and its checksum. Hosted attempts and safe local receipts live under `.worker-local/reports`, which Git ignores. Historical archives and production are outside the worker's output boundary. [Constitution](../../RESEARCH_CONSTITUTION.md)
+
+The Kimi task remains blocked. NVIDIA describes K3.1 Pro as playground-only, and the K3 free endpoint as deprecated. OpenCode lists paid Kimi variants. No NVIDIA credential is needed to continue local checks. If a callable trial route later appears, the user must perform any required sign-in, consent and key creation on NVIDIA Build. Set `NVIDIA_API_KEY` only through an approved local configuration when a separately reviewed integration supports it. Keep credentials out of chat and source control. [K3.1 Pro build page](https://build.nvidia.com/moonshotai/kimi-k3_1-pro/build) · [K3 build page](https://build.nvidia.com/moonshotai/kimi-k3/build)
