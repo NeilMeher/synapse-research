@@ -10,6 +10,7 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 
 BASE = {"openrouter":"https://openrouter.ai/api/v1", "nvidia":"https://integrate.api.nvidia.com/v1"}
 KEY = {"openrouter":"OPENROUTER_API_KEY", "nvidia":"NVIDIA_API_KEY"}
+KIMI_MODEL = "moonshotai/kimi-k3.1-pro"
 ROUTES = {
     "openrouter":{
         "ultra":("nvidia/nemotron-3-ultra-550b-a55b:free","nvidia"),
@@ -17,7 +18,7 @@ ROUTES = {
         "lightning":("nvidia/nemotron-3.5-lightning:free","nvidia/nvfp4"),
     },
     "nvidia":{
-        "kimi":("moonshotai/kimi-k3.1-pro","nvidia"),
+        "kimi":(KIMI_MODEL,"nvidia"),
         "mistral":("mistralai/mistral-large-4-1t-a52b","nvidia"),
         "glm":("z-ai/glm-5.3-flash","nvidia"),
         "minimax":("minimaxai/minimax-m3.1-flash","nvidia"),
@@ -29,7 +30,7 @@ ROUTES = {
     },
 }
 NVIDIA_BUILD_SLUG = {
-    "moonshotai/kimi-k3.1-pro": "moonshotai/kimi-k3_1-pro",
+    KIMI_MODEL: "moonshotai/kimi-k3_1-pro",
     "z-ai/glm-5.3-flash": "z-ai/glm-5-3-flash",
 }
 
@@ -212,12 +213,18 @@ def account(provider, model, trial_only):
     return key,{"freeRequestsBefore":quota["remaining"]}
 
 
+def stream_options(provider, model):
+    if provider=="nvidia" and model==KIMI_MODEL:
+        return {"stream":True,"reasoning_effort":"low","seed":0,"stream_options":{"include_usage":True}}
+    return {}
+
+
 def payload(provider, model, tag, prompt, output_limit):
     body={"model":model,"messages":[{"role":"user","content":prompt}],"max_tokens":output_limit,"stream":False}
     if provider=="openrouter":
         body["provider"]={"only":[tag],"order":[tag],"allow_fallbacks":False,
                          "max_price":{"prompt":0,"completion":0,"request":0,"image":0}}
-    return body
+    return {**body,**stream_options(provider,model)}
 
 
 def safe_field(value, pattern, key):
@@ -228,10 +235,14 @@ def safe_field(value, pattern, key):
 
 def completion(provider, route, key, prompt, timeout, output_limit):
     model=route["model"]
-    result,status,limits=request(BASE[provider]+"/chat/completions",key=key,
-                                 payload=payload(provider,model,route.get("endpoint"),prompt,output_limit),
-                                 timeout=timeout)
-    receipt={"httpStatus":[status],"rateLimits":limits,"reportedCost":None,
+    body=payload(provider,model,route.get("endpoint"),prompt,output_limit)
+    stream_diagnostics={}
+    if body["stream"]:
+        from kimi_stream import request_kimi
+        result,status,limits,stream_diagnostics=request_kimi(body,timeout)
+    else:
+        result,status,limits=request(BASE[provider]+"/chat/completions",key=key,payload=body,timeout=timeout)
+    receipt={"httpStatus":[status],"rateLimits":limits,"reportedCost":None,**stream_diagnostics,
              "requestedModel":model,"returnedModel":None,"finishReason":None,"nativeFinishReason":None,
              "outputTokenLimit":output_limit,"reasoningTokens":None,"timeoutCategory":None,
              "validationFailure":None,"generationId":None}

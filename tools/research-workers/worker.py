@@ -17,7 +17,9 @@ import tempfile
 import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from provider_routes import Blocked, KEY, ROUTES, ProviderError, TransportError, account, completion, preflight
+from provider_routes import (
+    Blocked, KEY, ROUTES, ProviderError, TransportError, account, completion, preflight, stream_options,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / ".worker-local"
@@ -241,8 +243,16 @@ def output_budget(provider, kind):
 def request_profile(provider, role, prompt, output_limit, timeout):
     model=model_id(provider,role)
     fields=[provider,model,digest(prompt.encode("utf-8")),output_limit,timeout]
+    options=stream_options(provider,model)
+    transport={}
+    if options:
+        from kimi_stream import HEADER_LIMIT, OVERALL_MARGIN, READ_TIMEOUT
+        transport={"responseMode":"sse","connectTimeoutSeconds":min(10,timeout),
+                   "headerTimeoutSeconds":min(HEADER_LIMIT,timeout),"readTimeoutSeconds":READ_TIMEOUT,
+                   "overallTimeoutSeconds":timeout+OVERALL_MARGIN}
+        fields.extend((options,transport))
     return {"requestProfileSHA256":digest(json.dumps(fields).encode("utf-8")),
-            "outputTokenLimit":output_limit,"requestTimeoutSeconds":timeout}
+            "outputTokenLimit":output_limit,"requestTimeoutSeconds":timeout,**transport}
 
 
 def check_retry(history, provider, model, profile):
@@ -250,11 +260,12 @@ def check_retry(history, provider, model, profile):
         if attempt.get("requests")==0:
             continue
         old=attempt.get("requestProfileSHA256")
-        same_legacy=(old is None and attempt.get("provider","opencode")==provider and
+        same_legacy=(old is None and profile.get("responseMode")!="sse" and
+                     attempt.get("provider","opencode")==provider and
                      attempt.get("model")==model and profile["outputTokenLimit"]==2048 and
                      profile["requestTimeoutSeconds"]==75)
         if old==profile["requestProfileSHA256"] or same_legacy:
-            raise Blocked("This request profile already failed; retry requires a changed route or budget")
+            raise Blocked("This request profile already failed; retry requires a changed profile")
 
 
 def hosted(role,prompt,timeout,provider="opencode",trial_only=False,output_limit=1024):

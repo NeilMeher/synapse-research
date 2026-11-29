@@ -68,3 +68,7 @@ For an open, blocked task, inspect its receipt using `review TASK`. After the de
 ## Integrated III-C queue
 
 The Super VL capacity kernel is complete and prospectively verified. Run `python -B research/iii-c-integrated/verify.py` to recheck the exact archive. The bounded queue still holds `iii-c-domestic-ledger`, with a separate model family preferred. From the authenticated trial-only session, run `python -B tools/research-workers/worker.py queue --provider nvidia --nvidia-trial-only` after an allowed model has passed a live smoke and the shared window permits dispatch. The runner preserves failed attempts and halts at scientific review. [Activation and queue record](../../research/worker-reports/final-activation.md)
+
+## Kimi streaming profile
+
+The Kimi route supports the documented NVIDIA SSE format with low reasoning effort, seed 0 and the existing text-only smoke cap. It requires a complete terminal event and the exact smoke JSON. Its receipt exposes timeout phases and usage counters, while reasoning text is discarded. The shared NVIDIA quota and the two-launch Kimi smoke cap still apply. [Profile comparison and verification](../../research/worker-reports/kimi-streaming.md)
