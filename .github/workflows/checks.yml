@@ -109,6 +109,8 @@ jobs:
       - run: python -B research/institutional-trust/reference.py
       - run: node research/institutional-recovery/run.mjs verify
       - run: python -B research/institutional-recovery/reference.py
+      - run: node research/institutional-continuation/run.mjs verify
+      - run: python -B research/institutional-continuation/reference.py
       - run: node research/market-fragility/run.mjs verify
       - run: python -B research/market-fragility/reference.py
       - run: node research/infrastructure-capacity/run.mjs verify

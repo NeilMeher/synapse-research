@@ -86,3 +86,8 @@ The owner requested a physical, economic and historical integration under existi
 ## Programme III-A inspection and strategic finance
 
 The owner requested stronger institutional theory, equal-resource comparisons and exact checks of strategic alternatives. Codex assisted the source review, design, implementations and dossier. The applied contribution tests flexibility against a best fixed reservation and the same trade-displacement control, independently of seller liquidity. The Bayesian recursion, schedule-nesting result, constrained best responses and volunteer equilibria are established structures. The programme records a candidate methods section. Originality and external validity remain subject to review. [Literature](research/institutional-v3-literature.md) · [Dossier](research/institutional-v3-results.md)
+
+
+## Programme III-A.2 · Strategic information
+
+Bayesian observation design, incentive compatibility, self-enforcement and private versus social value are established. The exact application combines a delivery-affecting covenant and a separate diagnostic under a single slot. Under an additive delivery increment, even randomized renewal rules that use both transit and delivery are insufficient at the registered terms. The checks include stronger current rewards, biased beliefs and promises subject to actual discretion. Candidate institutional methods section. Standalone originality and field validity remain open. [Literature](research/institutional-continuation-literature.md) · [Audit](research/institutional-continuation-audit.md)

@@ -167,6 +167,43 @@
       "boundary": "Bounded scenario with no named site or tariff contract."
     },
     {
+      "id": "institutional-strategic-information",
+      "lab": "AXIOM",
+      "class": "A",
+      "status": "Institutional closure",
+      "study": "institutional-continuation-game-001",
+      "archive": "research/evidence/institutional-continuation-game-001/game.json",
+      "report": "research/institutional-continuation-results.md",
+      "protocol": "research/institutional-continuation-protocol.md",
+      "claim": "Buyer 1 prefers enforceable effort verification while the modeled welfare comparison favors transit measurement at equal cost.",
+      "metrics": [
+        [
+          "Buyer 1 under effort",
+          "/cases/effort/payoff/buyer1",
+          "scalar"
+        ],
+        [
+          "Buyer 1 under transit",
+          "/cases/transit/payoff/buyer1",
+          "scalar"
+        ],
+        [
+          "Welfare under effort",
+          "/cases/effort/payoff/welfare",
+          "scalar"
+        ],
+        [
+          "Welfare under transit",
+          "/cases/transit/payoff/welfare",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/institutional-continuation/reference.py",
+      "assumption": "Two fixed future slots with zero supplier margin on the second buyer's order, true priors and an external renewal covenant.",
+      "objection": "Changing the success installment, continuation value or buyer 2's prior can undo parts of the ranking.",
+      "boundary": "Exact restricted game and discretionary counterfactuals. No field estimate or renegotiation-proof equilibrium."
+    },
+    {
       "id": "convergence-primary", "lab": "CONVERGENCE", "class": "B", "status": "Archived inconclusive comparison",
       "study": "convergence-confirmatory-001", "archive": "results/convergence-confirmatory.json",
       "report": "papers/convergence.md", "protocol": "research/convergence-confirmatory.md",

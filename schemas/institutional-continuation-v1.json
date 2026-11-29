@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified two-buyer institutional continuation result",
+  "type": "object",
+  "required": [
+    "id",
+    "evidence",
+    "stage",
+    "cases",
+    "rankings",
+    "enforceableRules",
+    "identification"
+  ],
+  "properties": {
+    "id": {
+      "const": "institutional-continuation-game-001"
+    },
+    "evidence": {
+      "const": "A"
+    },
+    "stage": {
+      "const": "exact"
+    },
+    "cases": {
+      "type": "object",
+      "required": [
+        "none",
+        "transit",
+        "effort"
+      ],
+      "minProperties": 21,
+      "maxProperties": 21,
+      "additionalProperties": {"$ref":"#/$defs/setting"}
+    },
+    "rankings": {
+      "type": "object",
+      "required": [
+        "buyer1",
+        "buyer2",
+        "seller",
+        "welfare"
+      ],
+      "properties": {
+        "buyer1": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "transit",
+              "effort"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "buyer2": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "transit",
+              "effort"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "seller": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "transit",
+              "effort"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "welfare": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "transit",
+              "effort"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "enforceableRules": {
+      "type": "object",
+      "required": [
+        "delivery",
+        "transit"
+      ],
+      "properties": {
+        "delivery": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/rule"},
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "transit": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/rule"},
+          "minItems": 16,
+          "maxItems": 16
+        }
+      },
+      "additionalProperties": false
+    },
+    "identification": {
+      "type": "object",
+      "required": [
+        "equivalents",
+        "mixedTie"
+      ],
+      "properties": {
+        "equivalents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "prior",
+              "effortProbability",
+              "delivery",
+              "transitPositive",
+              "effortPositive"
+            ],
+            "properties": {
+              "prior": {"type":"number","minimum":0,"maximum":1},
+              "effortProbability": {"type":"number","minimum":0,"maximum":1},
+              "delivery": {"type":"number","minimum":0,"maximum":1},
+              "transitPositive": {"type":"number","minimum":0,"maximum":1},
+              "effortPositive": {"type":"number","minimum":0,"maximum":1}
+            },
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "mixedTie": {
+          "type": "object",
+          "required": [
+            "workProbability",
+            "afterFailure",
+            "afterFailureAndEffortPositive"
+          ],
+          "properties": {
+            "workProbability": {"type":"number","minimum":0,"maximum":1},
+            "afterFailure": {"type":"number","minimum":0,"maximum":1},
+            "afterFailureAndEffortPositive": {"type":"number","minimum":0,"maximum":1}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "payoff": {
+      "type": "object",
+      "required": [
+        "buyer1",
+        "buyer2",
+        "seller",
+        "welfare"
+      ],
+      "properties": {
+        "buyer1": {"type":"number"},
+        "buyer2": {"type":"number"},
+        "seller": {"type":"number"},
+        "welfare": {"type":"number"}
+      },
+      "additionalProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "rule",
+        "renewalGap",
+        "effortGap"
+      ],
+      "properties": {
+        "rule": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "renewalGap": {"type":"number"},
+        "effortGap": {"type":"number"}
+      },
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "required": [
+        "delivery",
+        "report",
+        "afterDelivery",
+        "posterior",
+        "buyer2Posterior",
+        "discretionary",
+        "order1",
+        "order2"
+      ],
+      "properties": {
+        "delivery": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "report": {
+          "enum": [
+            null,
+            0,
+            1
+          ]
+        },
+        "afterDelivery": {"type":"number","minimum":0,"maximum":1},
+        "posterior": {"type":"number","minimum":0,"maximum":1},
+        "buyer2Posterior": {"type":"number","minimum":0,"maximum":1},
+        "discretionary": {"type":"boolean"},
+        "order1": {"type":"boolean"},
+        "order2": {"type":"boolean"}
+      },
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "object",
+      "required": [
+        "theta",
+        "delivery",
+        "report",
+        "mass",
+        "cash",
+        "earlyCash",
+        "produced",
+        "consumed",
+        "destroyed",
+        "outcome"
+      ],
+      "properties": {
+        "theta": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "delivery": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "report": {
+          "enum": [
+            null,
+            0,
+            1
+          ]
+        },
+        "mass": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "exclusiveMinimum": 0
+        },
+        "cash": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "earlyCash": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "produced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consumed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "destroyed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcome": {"$ref":"#/$defs/payoff"}
+      },
+      "additionalProperties": false
+    },
+    "deviation": {
+      "type": "object",
+      "required": [
+        "deliveryRate",
+        "renewalRate",
+        "payoffs",
+        "paths"
+      ],
+      "properties": {
+        "deliveryRate": {"type":"number","minimum":0,"maximum":1},
+        "renewalRate": {"type":"number","minimum":0,"maximum":1},
+        "payoffs": {"$ref":"#/$defs/payoff"},
+        "paths": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/path"},
+          "minItems": 3,
+          "maxItems": 8
+        }
+      },
+      "additionalProperties": false
+    },
+    "setting": {
+      "type": "object",
+      "required": [
+        "channel",
+        "announced",
+        "opportunityCost",
+        "observations",
+        "uses",
+        "selected",
+        "bestResponses",
+        "workFeasible",
+        "participation",
+        "payoff",
+        "deliveryRate",
+        "renewalRate",
+        "publicHistories",
+        "deviations"
+      ],
+      "properties": {
+        "channel": {
+          "enum": [
+            "none",
+            "T",
+            "E"
+          ]
+        },
+        "announced": {"type":"boolean"},
+        "opportunityCost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "properties": {
+              "id": {"type":"string"},
+              "kind": {
+                "enum": [
+                  "T",
+                  "E"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "uses": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "selected": {
+          "enum": [
+            "shirk",
+            "work"
+          ]
+        },
+        "bestResponses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "shirk",
+              "work"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "workFeasible": {"type":"boolean"},
+        "participation": {
+          "type": "object",
+          "required": [
+            "buyer1",
+            "buyer2",
+            "seller"
+          ],
+          "properties": {
+            "buyer1": {"type":"boolean"},
+            "buyer2": {"type":"boolean"},
+            "seller": {"type":"boolean"}
+          },
+          "additionalProperties": false
+        },
+        "payoff": {"$ref":"#/$defs/payoff"},
+        "deliveryRate": {"type":"number","minimum":0,"maximum":1},
+        "renewalRate": {"type":"number","minimum":0,"maximum":1},
+        "publicHistories": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/history"},
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "deviations": {
+          "type": "object",
+          "required": [
+            "shirk",
+            "work"
+          ],
+          "properties": {
+            "shirk": {"$ref":"#/$defs/deviation"},
+            "work": {
+              "anyOf": [
+                {"type":"null"},
+                {"$ref":"#/$defs/deviation"}
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

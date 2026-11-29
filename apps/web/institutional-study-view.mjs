@@ -6,8 +6,8 @@ const titles={trigger:"History-dependent inspection",calendar:"Best fixed calend
   maskedTrigger:"History-dependent, masked",maskedCalendar:"Best fixed calendar, masked",
   noAudit:"Zero-inspection planner",passive:"Passive reputation"};
 
-async function readArchive(name){
-  const response=await fetch(root+name);
+async function readArchive(name,directory=root){
+  const response=await fetch(directory+name);
   if(!response.ok)throw new Error("Evidence archive unavailable.");
   return response.json();
 }
@@ -67,3 +67,34 @@ if(loadContracts)loadContracts.addEventListener("click",async()=>{
     loadContracts.disabled=false;
   }
 });
+
+async function showContinuation(select){
+  const status=byId("continuation-status");
+  try{
+    const result=await readArchive("game.json","./research/evidence/institutional-continuation-game-001/");
+    const names={buyer1:"Buyer 1",buyer2:"Buyer 2",seller:"Supplier",welfare:"Total modeled welfare"};
+    const order=value=>value?"Order":"Decline";
+    const render=()=>{
+      const selected=result.cases[select.value];
+      const baseline=result.cases.none.payoff;
+      const channel={none:"No verification",T:"Transit measurement",E:"Effort verification"}[selected.channel];
+      const timing=selected.uses?(selected.announced?" announced before effort":" allocated after effort"):"";
+      status.textContent=`${channel}${timing}. Seller selects ${selected.selected}${selected.bestResponses.length>1?" under the registered tie rule":""}. Delivery ${format(100*selected.deliveryRate,1)}%. Slot cost ${format(selected.opportunityCost,2)}.`;
+      byId("continuation-payoff").replaceChildren(...Object.entries(names).map(([key,name])=>
+        row(name,[format(selected.payoff[key]),format(baseline[key])])));
+      byId("continuation-histories").replaceChildren(...selected.publicHistories.map(history=>{
+        const delivery=history.delivery?"Delivery":"Failed delivery";
+        const label=history.report===null?"":history.report?" · positive report":" · negative report";
+        return row(delivery+label,[format(100*history.buyer2Posterior,2)+"%",order(history.order1),order(history.order2)]);
+      }));
+    };
+    render();
+    select.disabled=false;
+    select.addEventListener("change",render);
+  }catch{
+    status.textContent="The continuation archive is unavailable. The exact results remain linked below.";
+  }
+}
+
+const continuation=byId("continuation-case");
+if(continuation)showContinuation(continuation);

@@ -14,7 +14,8 @@ const directory = "research/evidence/" + protocol.id + "/";
 const manifestPath = directory + "manifest.json";
 const frozen = mode === "run" ? revision : JSON.parse(read(manifestPath)).protocolCommit;
 if (!/^[a-f0-9]{40}$/.test(frozen)) throw new Error("An exact freeze commit is required.");
-if (!execFileSync("git", ["show", frozen + ":" + protocolPath], {cwd:root}).equals(bytes)) {
+const shallow = execFileSync("git", ["rev-parse", "--is-shallow-repository"], {cwd:root, encoding:"utf8"}).trim() === "true";
+if ((mode === "run" || !shallow) && !execFileSync("git", ["show", frozen + ":" + protocolPath], {cwd:root}).equals(bytes)) {
   throw new Error("The exact protocol differs from the frozen revision.");
 }
 const serialize = value => Buffer.from(JSON.stringify(value) + "\n");

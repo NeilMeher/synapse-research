@@ -272,3 +272,8 @@ The claim register covers all twelve laboratories and four integrations. The rep
 ## Programme III-A institutional checkpoint
 
 A 4,096-world primary comparison found +0.0854 discounted buyer units [0.0473, 0.1235] for history-dependent placement against the best fixed slot at equal paid verification. The masked timing contrast and the four-policy timing interaction delimit the information claim, and the no-inspection planner beat mandatory inspection in recovering-regime buyer payoff and welfare. The companion exact grid separates working capital, continuation incentives and two-buyer public information. All 6,400 worlds and 1,248 commitment options were independently checked. The formal programme freeze remains provisional. [Dossier](research/institutional-v3-results.md)
+
+
+## Programme III-A.2 · Exact institutional continuation
+
+At matched cost 0.25, buyer 1 prefers enforceable effort verification (4.6000 vs 4.5000 with none and 4.2500 with transit). Transit gives greater welfare (11.7250 vs 10.9750 effort and 10.0625 none). An announcement alone did not change effort. Discretion does not support the report-contingent renewal. No delivery/transit renewal map induces work at the registered price. A higher installment and a biased prior are explicit boundaries. The Class A institutional milestone is complete, with a research-stage manuscript outline. No III-B investigation has begun. [Results](research/institutional-continuation-results.md)

@@ -243,3 +243,17 @@ Run `node scripts/programme-evidence.mjs verify` to check each current manifest'
 ## Programme III-A institutional recovery
 
 Run `node research/institutional-recovery/run.mjs verify` and `python -B research/institutional-recovery/reference.py` to verify the frozen comparison and exact fixtures independently. The Python reference solves forward probability masses with fractions and compares every world, policy trace and balance. Absolute output tolerance is 1e−10. The separate `development` runner and `reference.py --development` pipe compare planning calculations without reading the confirmation. [Protocol](research/institutional-recovery-protocol.md) · [Archive](research/evidence/institutional-selective-learning-003/manifest.json)
+
+
+## Programme III-A.2 · Two-buyer continuation game
+
+Freeze `21e2f0803efaa5c32715954e49b424e0733c4d0d`, manifest `research/evidence/institutional-continuation-game-001/manifest.json`.
+
+```sh
+node research/institutional-continuation/run.mjs verify
+python -B research/institutional-continuation/reference.py --details
+python -B scripts/check_schemas.py
+node scripts/programme-evidence.mjs verify
+```
+
+The Node replay checks both archived files byte for byte. A full checkout also matches the frozen configuration in Git. The historical checkpoint command confirms the declared freezes. The Python referee enumerates continuation strategies and checks rational joint state masses, both efforts, utilities and ledgers. Absolute tolerance is 1e-10 for the archived decimals. [Protocol](research/institutional-continuation-protocol.md) · [Exact results](research/institutional-continuation-results.md)

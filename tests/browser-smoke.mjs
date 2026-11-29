@@ -281,6 +281,13 @@ try {
           assert.match(await page.locator("#contract-capital-rows tr").nth(2).textContent(),/Yes.*work.*4\.1875/);
           await page.locator("#contract-renewal").selectOption("lateAudit");
           assert.match(await page.locator("#contract-capital-rows tr").nth(2).textContent(),/Yes.*shirk/);
+          await page.locator("#continuation-status").filter({hasText:"Seller selects work"}).waitFor();
+          assert.match(await page.locator("#continuation-payoff tr").last().textContent(),/10\.9750/);
+          await page.locator("#continuation-case").selectOption("transit");
+          assert.match(await page.locator("#continuation-payoff tr").last().textContent(),/11\.7250/);
+          assert.equal(await page.locator("#continuation-histories tr").count(),4);
+          await page.locator("#continuation-case").selectOption("effort-no-commitment");
+          assert.match(await page.locator("#continuation-status").textContent(),/selects shirk/);
           assert.match(await page.locator("#axiom-response").textContent(),/2\.25.*4/);
           await page.locator("#axiom-presentation").selectOption("both");
           assert.match(await page.locator("#axiom-columns").textContent(),/Opponent B.*25\.0%.*Opponent A.*75\.0%/);
@@ -535,7 +542,7 @@ try {
       await page.locator("#catalogue-direction").selectOption("Inconclusive");
       assert.deepEqual(await page.locator("#studies article:not([hidden]) h2").allTextContents(),["CONVERGENCE","NOESIS"]);
       await page.getByRole("link",{name:"Explore the claim ledger"}).click();
-      await page.locator("#claims-count").filter({hasText:"18 claims"}).waitFor();
+      await page.locator("#claims-count").filter({hasText:"19 claims"}).waitFor();
       await page.locator("#claim-lab option[value='ARTHA']").waitFor({state:"attached"});
       await page.locator("#claim-lab").selectOption("ARTHA");
       assert.match(await page.locator("#claim-results article:not([hidden])").textContent(),/59\.59%/);
@@ -742,7 +749,7 @@ try {
     console.log("503 ECHO public archive fallback passed");
     if(process.env.AXE_SCRIPT){
       const violations=[];
-      const scoped={"civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity",
+      const scoped={"civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity, #institutional-continuation",
         "reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation","nexus.html":"#capacity-study"};
       const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","claims.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
       for(const width of [390,1440]){

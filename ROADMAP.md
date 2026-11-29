@@ -116,3 +116,8 @@ The bounded D/E/F milestones and programme claim inventory are checkpointed. The
 ## Dedicated institutional research
 
 Programme III-A completed the bounded inspection timing, liquidity and public-information comparison. Continue this research only after specifying an exact shared-budget game with a verifiable separation of strategic effort from transit. Preserve the registered negative and unresolved findings. The larger programme freeze and the thematic investigations outside institutional economics remain separate. [Research results](research/institutional-v3-results.md) · [Deviations and proofs](research/institutional-v3-mathematics.md)
+
+
+## Programme III-A completed at its bounded milestone
+
+The exact continuation separates latent transit, hidden effort and credible incentives under a shared slot. Existing recovery archives remain intact. Competing capacity, financing and repeated self-enforcement are optional extensions. Field and manuscript claims need identification and human review. Await the dedicated Programme III-B directive before any execution. [Synthesis and handoff](research/institutional-continuation-dossier.md)

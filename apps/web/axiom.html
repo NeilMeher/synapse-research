@@ -59,6 +59,31 @@
       </div>
       <p><a href="./research/institutional-v3-mathematics.md">Incentive and liquidity inequalities</a> · <a href="./research/institutional-v3-results.md">Results and assumptions</a></p>
     </article>
+    <article class="result-panel study-block" id="institutional-continuation">
+      <h2>One audit slot for two buyers</h2>
+      <p>At equal cost, the buyer controlling the audit prefers effort verification. Transit measurement produces higher total welfare in the exact reference case.</p>
+      <div class="study-controls">
+        <label>Archived policy or control <select id="continuation-case" disabled>
+          <option value="effort">Effort audit with binding renewal</option>
+          <option value="transit">Unannounced transit measurement</option>
+          <option value="none">No verification</option>
+          <option value="effort-no-commitment">Effort audit with discretionary renewal</option>
+          <option value="effort-no-incentive">Effort audit without a reward</option>
+          <option value="effort-discount-tie">Seller indifference at discount 1/2</option>
+          <option value="transit-chance">Uninformative transit measurement</option>
+          <option value="transit-wrong-prior">Transit with buyer 2's optimistic prior</option>
+          <option value="delivery-higher-price">Delivery-only covenant and higher price</option>
+        </select></label>
+      </div>
+      <p id="continuation-status" role="status">Loading the verified continuation game…</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Discounted utility by participant">
+        <table><caption>Class A · Exact model payoffs, rounded to four decimals</caption><thead><tr><th scope="col">Participant</th><th scope="col">Policy payoff</th><th scope="col">No-verification reference</th></tr></thead><tbody id="continuation-payoff"></tbody></table>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Actions at each public information set">
+        <table><caption>Final orders after delivery and reporting</caption><thead><tr><th scope="col">Public history</th><th scope="col">Buyer 2's high-transit belief</th><th scope="col">Buyer 1</th><th scope="col">Buyer 2</th></tr></thead><tbody id="continuation-histories"></tbody></table>
+      </div>
+      <p><a href="./research/institutional-continuation-results.md">Exact results and negative controls</a> · <a href="./research/institutional-continuation-mathematics.md">Proofs and boundaries</a> · <a href="./research/institutional-continuation-dossier.md">Institutional research synthesis</a></p>
+    </article>
   </main>
 </body>
 </html>

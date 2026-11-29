@@ -32,6 +32,7 @@ FAMILIES = {
     ),
     "infrastructure-capacity-v1": ("research/evidence/nexus-ai-transition-002/summary.json",),
     "institutional-recovery-v1": ("research/evidence/institutional-selective-learning-003/summary.json",),
+    "institutional-continuation-v1": ("research/evidence/institutional-continuation-game-001/game.json",),
 }
 
 for name, paths in FAMILIES.items():

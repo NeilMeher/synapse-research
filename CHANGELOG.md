@@ -154,3 +154,10 @@ Includes the verified D and E research checkpoints and a Phase F comparison of p
 ## v1.9.0 · Programme III-A institutional economics
 
 Adds the registered inspection timing experiment, matched masked and zero-inspection controls, and independently verified exact liquidity, renewal and shared-information cases. Archives the negative and inconclusive results. The CIVILIZATIONS and AXIOM workbenches display the checked comparisons. The Academy adds worked contract and selection exercises.
+
+
+## v1.9.1 · Programme III-A.2 institutional closure
+
+- Archive the independently verified one-slot game with distinct transit and effort channels and actual continuation choices under discretionary and binding renewal.
+- Publish matched private and social rankings, the 20 competing renewal maps and the announcement, capacity, commitment and belief controls.
+- Extend AXIOM to inspect archived decision histories and publish the institutional synthesis and owner defence.
