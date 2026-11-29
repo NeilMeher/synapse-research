@@ -284,3 +284,7 @@ node scripts/programme-evidence.mjs verify
 ```
 
 The study commands compare frozen Git bytes, recompute exact references and replay complete result hashes. Reference counts and the two hosted development attempts are summarized in the [batch dossier](research/iii-c-first-batch-dossier.md).
+
+## III-C temporal dispatch and investment
+
+Run `python -B research/iii-c-temporal/run.py verify` in a Git checkout with the frozen revision in history. It compares cuts with explicit unit assignments, expected-return dispatch with direct enumeration, signal optimization with posterior policy enumeration, and the frozen archive bytes and source digests. No credentials or new responses are needed. [Frozen protocol](research/iii-c-temporal/protocol.md) · [Manifest](research/evidence/iii-c-temporal-investment-001/manifest.json)

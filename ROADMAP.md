@@ -130,3 +130,7 @@ Programme III-B completed a funded exact call market, active capacity experiment
 ## Current master research roadmap
 
 Use the [versioned master roadmap](research/master-roadmap.md) for the advanced programme sequence. III-C.1 through III-C.3 have exact local results with computational verification. The next gate is temporal workload feasibility, followed by a matched integrated policy comparison and scoped release. III-B.2 remains the next major investigation after III-C.
+
+## Final directive checkpoint
+
+The bounded III-C design and replays are complete. See the [authoritative programme gates](research/master-roadmap.md) and [scientific dossier](research/iii-c-temporal-dossier.md) for the release and III-B.2 transition.

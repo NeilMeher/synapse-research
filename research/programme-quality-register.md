@@ -44,3 +44,7 @@ This review assesses the existing manuscripts, archived protocols, reference imp
 ## Authors’ research checkpoint
 
 The 16 leading claims now resolve to machine-checked archive fields. Thirteen versioned protocol blobs match their declared commits. The [provisional manifest](programme-checkpoint.json) pins all 74 outputs to the evidence revision. The strongest remaining objections concern the sitewise adequacy estimand, bilingual extraction and the hypothetical institutional and physical assumptions. The release scope follows measured evidence classes. [Programme synthesis](programme-synthesis.md) · [Owner questions](research-owner-defence.md)
+
+## III-C physical economics
+
+The temporal service case is synthetic C. A cut proof and independent unit allocation verify the deadline mechanism. Independent posterior policy enumeration and two producer-ledger solutions verify the integrated comparison. The bounded technical release and later academic review are distinct gates. [Scientific dossier](iii-c-temporal-dossier.md) · [Programme gates](master-roadmap.md)

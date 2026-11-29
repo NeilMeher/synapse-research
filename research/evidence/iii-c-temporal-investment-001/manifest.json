@@ -1,0 +1,33 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "ed87fcf2f314b650b29e1ca46bcc26c3156b8ccb",
+    "sha256": {
+      "research/iii-c-temporal/protocol.json": "0927e87f995a0233a4aa366ab705d617af67f56744f3b901045bb22f2fa487ba",
+      "research/iii-c-temporal/protocol.md": "2924b69fc6d2fbc0dc891069675222a349d062fc0130e0964dc1296cb72343de",
+      "research/iii-c-temporal/worker-contract.md": "ff9c4a402ee6a4ab2d321049335c9081619b0ce4086320cf742dd47faa144245"
+    }
+  },
+  "id": "iii-c-temporal-investment-001",
+  "inherited": {
+    "revision": "b6254047ceef96b9ab8d1c3b701966578c3af03f",
+    "sha256": {
+      "research/iii-c-integrated/protocol.json": "26d73d9fcf9e161d689b2b42e8b4708d39e424ac1035be965ed9d04bd6469dae",
+      "research/iii-c-ledger/protocol.json": "a4074b492402127bcb2d7f12bf3ce285d56b74ea00a8cd604b32e759bd51c3de",
+      "research/iii-c-supplier/protocol.json": "b1958939f45da6eb017c465d1765179e3dbbf29576c54f1b2aa0bde3b22d5f4d"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 1085506,
+      "sha256": "704ae6e907ebffc76de1b3ea5358fcb0ee94caef82ffec60c8255770721c8db7"
+    }
+  },
+  "sourceSha256": {
+    "cuts.py": "67d276c80e5be257da83110fe803b0765d7775effaa2226588e3249a15899573",
+    "invest.py": "cf07ae16df5eb62566e5cdeddde0f3abc3811ac0793a713cc03e10e6a1dccfe5",
+    "reference.py": "93d3ae41d7da33313377fc907c14be45d57f939e94eec7bafe51cb23fc376f41",
+    "run.py": "bd100305ccbd9a0b9771ec77e174d26c533f5b002d64ac6962ba5a0273de70b9",
+    "schedule.py": "d1345e739f1578dfb409ba97c3116677d69124f4b8a105a5be675a75d94114ef"
+  }
+}

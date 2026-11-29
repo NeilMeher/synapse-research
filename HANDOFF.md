@@ -269,3 +269,7 @@ Run `python -B research/iii-c-integrated/verify.py` from the SYNAPSE checkout. T
 ## Master directive · next III-C scheduling gate
 
 The first batch verified the imperfect-information, matched-supplier and domestic-import studies. Run the three commands in [reproduction](REPRODUCIBILITY.md) and review the [dossier](research/iii-c-first-batch-dossier.md). Freeze the two-slot reserved/spot and power-cap control specified in the [master roadmap](research/master-roadmap.md). Connect temporal service to investment only after independent schedule verification. Programme III-B.2 remains next after the scoped III-C verification and release gate.
+
+## III-C temporal and integrated verification
+
+Use `python -B research/iii-c-temporal/run.py verify`. Freeze `ed87fcf2f314b650b29e1ca46bcc26c3156b8ccb`. Exact archive SHA-256 `704ae6e907ebffc76de1b3ea5358fcb0ee94caef82ffec60c8255770721c8db7`. No provider is required to replay. Continue from the [release gate and III-B.2 entry](research/master-roadmap.md).

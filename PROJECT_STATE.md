@@ -310,3 +310,7 @@ Prepared the NVIDIA Mistral JSON worker profile and verified the public free pro
 ## III-C first master-directive batch · 29 November 2026
 
 Three frozen exact studies now cover imperfect verification, matched supplier failures and imported production inputs. The binary action-switch threshold is 21/23 in the inherited rack scenario, and the quarter-fee threshold is 22/23. Perfect concurrency alone has zero decision value. The split-order contrast reverses under complementary workload returns. The accounting companion separates gross output from value added at fixed spend. The approved domestic interface passed locally while the separate Mistral verification remains queued. Two zero-price Super VL attempts produced no valid proposal and both receipts are preserved. The public v1.10.0 revision was checked against live Pages and GitHub. [Dossier](research/iii-c-first-batch-dossier.md) · [Master roadmap](research/master-roadmap.md)
+
+## Programme III-C temporal service
+
+Protocol `ed87fcf` and the independent verifier reconcile 48 schedules and 72 investment cases. Aggregate time pooling yields three false positives and six investment choice reversals. One free Super VL proposal failed the valid empty-input test and is preserved. NVIDIA trial was at 4/4 requests. Scope, bounds, and the publication gate are in the [temporal dossier](research/iii-c-temporal-dossier.md).

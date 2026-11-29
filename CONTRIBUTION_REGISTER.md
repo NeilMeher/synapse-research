@@ -100,3 +100,7 @@ The covariance and conditional valuation results are established. The exact appl
 ## Programme III-C first-batch contribution
 
 The first batch gives exact constrained-commitment controls for information, supplier dependence and domestic import accounting. The underlying statistical decision and interindustry theory is established. The project contribution is the frozen, reproducible mapping to its procurement scenarios and the retained null and reversal controls. Codex derived, implemented and reviewed the calculations after two rejected Super VL proposals. Independent algorithms supply computational checks. No human academic review or publication is claimed. [Contribution comparison](research/iii-c-first-batch-dossier.md)
+
+## Programme III-C temporal extension
+
+Classical integral flow supplies exact feasibility and the marginal bottleneck condition. The application compares monetary payoffs and order selection with identical information and physical states under temporal and aggregate service. Six exact reversals include increases and decreases in ordered hardware. Gross signal gains and budget contractions are separately measurable in the synthetic scope. The contribution is applied and locally verified. [Dossier](research/iii-c-temporal-dossier.md)

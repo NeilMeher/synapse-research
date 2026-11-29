@@ -1,6 +1,6 @@
-# SYNAPSE master research roadmap · version 1
+# SYNAPSE master research roadmap · version 2
 
-This file is the current programme sequence from the master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
+This file is the authoritative programme sequence reconciled with the final master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
 
 | Programme | Current state | Next closure evidence |
 | --- | --- | --- |
@@ -9,8 +9,8 @@ This file is the current programme sequence from the master directive. [Historic
 | III-C.1 constrained action and imperfect information | Experiment executed. Independently verified and reviewed in the synthetic scope. | Preserve signal and menu counterexamples. Any altered deposits, delays or priors need separate registration. |
 | III-C.2 supplier dependence | Experiment executed. Independently verified for matched uptime and fixed two-rack order size. | Transfer only the validated delivery and cost accounts to a matched physical scenario. |
 | III-C.3 domestic production ledger | Experiment executed. Locally implemented and independently reconciled. | Keep empirical mapping linked to the earlier ARTHA evidence. The separately approved Mistral proposal remains queued for independent capability verification when trial and smoke gates pass. |
-| III-C.4 workload scheduling | Mathematical design. | Register the two-slot test below. Reconcile installed, available, allocated and delivered GPU-hours, reserved and spot demand, and unserved service. |
-| III-C.5 integrated decisions | Not started for temporal service. | Connect the verified scheduler and supplier outcomes to date-zero investment. Test binding and nonbinding resource changes and hold controls. Complete the III-C dossier and scope a verified release. |
+| III-C.4 workload scheduling | Experiment executed and independently verified. | Preserve the cut conditions, matched deadline comparisons and nonanticipating benchmark. |
+| III-C.5 integrated decisions | Bounded science verified, scoped release candidate v1.11.0. External academic review pending. | Verify GitHub Actions, the deployed revision and public evidence hashes. |
 | III-B.2 dynamic financial systems | Next major investigation after III-C. | Freeze optimizing order submission and dealer funding with independent stability and welfare checks. Keep field and AI attribution behind identification gates. |
 | III-D historical and empirical economics | Existing descriptive evidence and a failed corridor identification gate. | Reconcile geography, units, timing and comparators. Close descriptively if linkage remains infeasible. |
 | III-E architecture of artificial cognition | Existing functional and archival studies, with advanced investigation pending. | Freeze capable-model measurement before any targeted replication. Separate claims about behavior from experience and check human ethics before participant research. |
@@ -20,4 +20,12 @@ This file is the current programme sequence from the master directive. [Historic
 
 ## Next executable research decision
 
-Freeze a two-slot workload fixture with identical installed devices, available device-hours and total offered demand across a clustered and staggered arrival condition. Vary reserved deadlines and a per-slot physical cap. Use exact integer allocations and test a flexible scheduling policy against a fixed reserved-priority baseline. Preserve delivered and unserved reserved and spot work separately. Test whether an aggregate capacity inequality can hold while a deadline-constrained schedule fails. These gates must pass before claims about service delivery or the value of a scheduling improvement. [Batch dossier](iii-c-first-batch-dossier.md)
+After the intended III-C release revision and deployment match, begin III-B.2. Reuse the frozen III-B.1 study as a static comparator. Define an endogenous order choice and a dealer's inventory and funding rule before solving a local stability condition. Keep state measurement distinct from information that changes orders and transaction prices. Require no-feedback, unbound funding, stabilizing and destabilizing cases under matched primitive shocks. Keep empirical and AI-attribution statements behind separate identification gates.
+
+## Final directive governance
+
+For each programme separate essential closure, valuable theoretical depth and optional expansions. Freeze the smallest informative comparison before opening outcomes. Reconcile quantities and units, prove meaningful conditions and limits, use independent algorithms and retain adverse evidence. Compare only with inspected primary literature and record whether each source is available in full. Preserve histories and one roadmap. Assign verified workers compact approved synthetic tasks, test their proposals before integration, and book actual cost and use separately from scientific inference. Additional expenditure and unauthorized acquisition remain prohibited.
+
+The provisional publication sequence is conditional on scientific contribution and external review. III-D reopens only a specifically matched historical identification question. III-E separates operational cognition, measurement validity and consciousness claims. III-F uses fresh matched validation for claim-specific reliability. III-G tests whether mechanisms actually transfer under their information and timing assumptions. IV audits claims and ranks possible papers before one unified monograph. Human participation and external submission require separate approval. No additional laboratories or automatic expansion are planned.
+
+[Temporal service and investment dossier](iii-c-temporal-dossier.md) · [Inadequacy and identification limits](../LIMITATIONS.md)

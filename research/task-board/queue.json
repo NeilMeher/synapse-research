@@ -19,7 +19,7 @@
         "all paths apart from the allowed output"
       ],
       "external": "synthetic",
-      "prompt": "Use only the input object below. For each case, compute kw \u00d7 pue \u00d7 hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
+      "prompt": "Use only the input object below. For each case, compute kw × pue × hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
       "check": "units",
       "maxRuns": 2,
       "timeoutSeconds": 75,
@@ -214,7 +214,7 @@
     },
     {
       "id": "iii-c-temporal-cuts",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "super",
       "revision": "ed87fcf2f314b650b29e1ca46bcc26c3156b8ccb",
       "depends": [
@@ -234,7 +234,9 @@
         "super"
       ],
       "prompt": "Implement the approved synthetic interface. Return raw Python source only, no fences.",
-      "class": "B"
+      "class": "B",
+      "localEvidence": "research/iii-c-temporal-dossier.md",
+      "completionMethod": "verified local work after rejected worker proposal"
     }
   ]
 }

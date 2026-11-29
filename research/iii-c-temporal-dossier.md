@@ -1,0 +1,76 @@
+# Programme III-C · Temporal service and investment dossier
+
+**Evidence class C.** This is a bounded synthetic study linking ENERGIA service capacity, NOESIS information, AXIOM commitment, NEXUS investment and ARTHA producer accounts. It extends the prior [exact imperfect-information, supplier and domestic ledger dossier](iii-c-first-batch-dossier.md). The scope is identical GPUs, interruptible homogeneous unit work, rational arithmetic, one precommitment signal, and no secondary capital decision. [Frozen design](iii-c-temporal/protocol.md) · [Exact data and scenarios](iii-c-temporal/protocol.json) · [Manifest](evidence/iii-c-temporal-investment-001/manifest.json) · [Raw results](evidence/iii-c-temporal-investment-001/results.json)
+
+## Temporal feasibility and scarcity
+
+Let Wᵢ be the eligible slots for bucket i, dᵢ its integer demand, cₜ the usable integer capacity in slot t, and D the total demand. For any subset U of slots, D`U` counts units whose whole window lies in U. The minimum unserved count is
+
+```text
+max over U ⊆ T of [D`U` − sum_{t∈U} c_t].
+```
+
+To see sufficiency, use a source-to-bucket edge of capacity dᵢ, edges of capacity D+1 from buckets to eligible slots, and slot-to-sink edges of capacity cₜ. For source-side slots U, the cheapest cut puts exactly the buckets with windows contained in U on the source side, up to zero-cost ties. Its value is `D − D`U` + c`U``. The integral maximum flow gives an integer allocation reaching the minimum cut. The empty set gives deficit zero for nonempty job windows. Full delivery therefore requires every cut inequality. Summing capacity checks only the whole horizon. With a feasible reserved-only maximum flow, add spot edges and augment to maximum total flow along simple source–sink residual paths. These paths can reroute delivery while preserving the previously attained reserved throughput, since source edges carrying reserved flow are never traversed backward. Hence reserved and total maxima can be attained together. For strictly positive per-unit net margins r > s, economic dispatch maximizes both, since its objective is `(r − s) × reserved + s × total`.
+
+One added integer unit in slot `t` increases maximum service by one exactly when `t` belongs to every maximum-deficit subset. If at least one maximizer excludes `t`, its deficit is unchanged. If all include it, they each fall by one and all other deficits were already smaller by at least one. Broadening windows cannot increase forced work on any subset. It increases service exactly when every previously largest deficit strictly falls. These are one-change comparisons, and a power or cooling cap can absorb higher nameplate capacity before a usable slot changes.
+
+| Matched case | Installed / available | Usable by slot | Pooled reserved / spot | Net operating credits |
+| --- | --- | --- | --- | --- |
+| Balanced, clustered | 4 / 4 GPU-hours | 2, 2 | 2 / 2 | 22 |
+| Balanced, staggered | 4 / 4 GPU-hours | 2, 2 | 2 / 1 | 18 |
+| Early power cap, clustered | 4 / 4 GPU-hours | 1, 2 | 1 / 2 | 15 |
+| Early power cap, flexible reserve deadline | 4 / 4 GPU-hours | 1, 2 | 2 / 1 | 18 |
+
+In the second row, the late slot has three eligible requests and only two usable GPU-hours. An extra installed GPU lifts available hours from four to six, while cooling holds usable capacity at four. In the last two rows, broadening the deadline shifts one completed unit from spot to reserved and raises value by three credits with total delivery fixed. Broadening the balanced clustered case has zero value because it already delivers every unit. With pooled capacity `[1,2]`, the fixed nonborrowable pools serve one reserved and one spot in the clustered case. Pooling serves one reserved and two spot. This comparison changes the pool rule with the physical inputs held fixed.
+
+In the separate online control, dispatch sees the same slot-zero state whether slot one is available or unavailable. With `p` the probability of capacity next slot, reserving now earns 7, taking spot now earns `4+7p`, and idling earns (7p). A nonanticipating dispatcher therefore changes its action above `p=3/7`, with a tie at equality. The oracle earns (7+4p). Its gain at equality is `12/7`, and at either endpoint it is zero. The full-schedule investment layer uses perfect foresight only after the delivery and workload states become known. The separate online gap is a quantified limit of that timing assumption.
+
+## Procurement and value of information
+
+There are 72 investment environments and 48 physical scheduling cases. The investment model chooses once from hold, one local, two local, or one from each supplier. Site limits and the law are known at commitment. Nondelivery incurs committed capex, failed reserved service is refunded, and spot revenue and energy follow actual completion. The counterfactual gives the buyer the same information but values its actions using time-aggregated service. With `a` a plan, write `g[a]` for its blind mean using aggregate capacity and `ℓ[a] ≥ 0` for its expected loss from enforcing windows. Then
+
+```text
+0 ≤ max_a g_a − max_a (g_a − ℓ_a) ≤ max_a ℓ_a .
+```
+
+The lower bound uses pointwise optimism. Evaluating the temporal optimum at any aggregate-maximizing action proves the upper bound and also tightens it to that action's loss. For two undominated actions a and b, a strict reversal from a to b occurs exactly when `0 < g[a] − g[b] < ℓ[a] − ℓ[b]`. For the full menu the comparison must hold against every competing action for a unique optimum. The loss difference can have either sign as hardware changes which cuts bind.
+
+- In the balanced staggered setting with capital 13 and independent suppliers, aggregate valuation picks the split at `37/8`. Temporal delivery picks one local at `7/2`. The temporal split is `19/8`. Its expected loss versus the aggregate split is `9/4`. The aggregate maximum overstates the feasible temporal maximum by `9/8`. Six environment pairs have disjoint blind optima.
+- With late cooling and clustered demand, the reversal goes the other way. Aggregate valuation picks one local at `7/2`, while temporal delivery picks two local at `3/2`. At common-mode uptime in balanced clustered demand, two local is optimal under both models at `9/2`. A test initially expected a null result at independent uptime in the balanced clustered case. Partial delivery leaves the split exposed to timing loss, so independence instead gives a real reversal. The check now distinguishes the two registered laws. The frozen inputs and both outcomes are preserved.
+- At half gross service prices, all 36 temporal blind cases choose hold. In the main contrast, the rejected split lowers the probability of negative NPV from `1/4` to `1/16` while carrying a lower mean. Expected payoff is the registered objective. A risk-averse investor could rank the plans differently.
+
+For fee `f`, let `A` denote the ordinary affordable menu and `A_f` the menu after fee. The verified branch's gain versus blind commitment equals gross EVSI using `A_f`, minus `f`, minus the contraction loss `V_A(π) − V_Af(π)`. At capital 7, paying `1/4` removes all purchase actions. Gross information value on that branch is zero. This combines causally distinct costs in a single ledger.
+
+In the balanced staggered independent-supply case at capital 13, fee `1/4` removes the split. Under temporal valuation two local is dominated by one local in every supplier state. The remaining purchase has payoff `+7` when local is up and `-7` otherwise. Let `a` be symmetric accuracy. At the `3/4` uptime prior, the negative signal justifies holding exactly for `a>3/4`; the positive signal supports investment on the registered accuracy domain. Gross EVSI on this affordable menu is `max(0, 7 × (a − 3/4))`. Blind temporal optimum was already one local, so contraction costs zero and a quarter-credit fee is worth paying exactly above `11/14`. At equality the buyer is indifferent. At accuracy `9/10`, net gain is `4/5`; with a perfect signal it is `3/2`. The aggregate perfect-signal comparison incurs a `1/8` financing loss and overstates the corresponding net gain at `21/8`. Across the registered grid the temporal model buys the quarter-credit signal 48 times and the aggregate model 39; those are grid counts.
+
+## Three inherited mechanisms in the synthesis
+
+**Action menus and information.** For A ⊆ B, let `D(π) = V_B(π) − V_A(π)`. The change in EVSI is `E[D(π_Y)] − D(π)`; it is bounded between the smallest and largest posterior action-menu gains minus the prior gain. A sufficient condition for a nonnegative change is convex `D` on the posterior hull, and a sufficient condition for a nonpositive change is concave `D`. If extra options bring zero value at every positive-mass posterior, averaging each new action's affine posterior payoff bounds its prior payoff by the posterior average of the old envelope. A new action can still improve the old prior optimum when its posterior payoffs fall below that envelope. The exact identity then gives a negative EVSI change. The original exact counterexample adds a sure payoff that improves both prior and some posterior values, with the larger gain at the prior. EVSI falls from `1/4` to zero for the registered imperfect signal. The earlier `22/23` fee threshold and this dossier's `11/14` concern different signal targets, prices, and menus. An accuracy ranking applies within the same fixed action problem if a lower-accuracy symmetric signal can be generated by independent flips of a higher-accuracy one. Endogenous prices or other actors' responses would need their own analysis.
+
+**Matched diversification.** At fixed uptime `p` and order size two, dropping the joint success probability from `p` to `q` moves `p-q` mass from each endpoint `0,2` to the midpoint `1`, preserving mean delivery. For a service payoff `R`, the split benefit before a price premium is (`p-q`[2R`1`-R(0)-R(2)]). It vanishes under linear payoff, positive under strict concavity and `q<p`, and negative under complementarity. The time-window cuts can change this discrete curvature. Matched cost comparisons from the supplier study and the new date-zero capex comparisons use different payment terms. Neither implies unconditional value from adding a vendor.
+
+**Producer accounts.** Fixed domestic requirements are `x = (I − A)⁻¹f`. Positivity of the Neumann series for the productive nonnegative matrix implies componentwise nondecreasing gross requirements when a nonnegative input coefficient rises, holding final demand fixed and staying productive. Value added uses residual column coefficients after explicit intermediate imports. Moving a coefficient changes both the domestic activity vector and its residual value share, so the gross monotonicity does not transfer to value added. At the main procurement reversal the one-local bill gives domestic gross `2200/217` and domestic value added `990/217`; the split bill gives `3260/217` and `1467/217`. These are positive spend-linked accounts even when a particular supplier outcome yields negative private NPV. The fee is separate and has no assumed producer mapping. Producer gross, private NPV and welfare answer different questions.
+
+## Primary references and contribution assessment
+
+| Source inspected | Established result | SYNAPSE application |
+| --- | --- | --- |
+| Hall (1935), Theorem 1, pp. 26–27 | Representatives exist when every subfamily's union is sufficiently large | View each capacity unit as a possible representative. Our weighted count uses a cut to quantify the unavoidable shortfall. |
+| Ford and Fulkerson (1956), §1, Theorem 1 | Maximum flow equals the minimum cut | The scheduling proof instantiates the theorem, with slot-specific physical caps and deadline buckets. |
+| Horn (1974), publisher abstract | Preemptive identical-machine scheduling admits a flow formulation for minimizing maximum lateness in the stated setting | Our model values on-time unit throughput and separates a nonanticipating dispatch control. |
+| Rothschild and Stiglitz (1970), §I, pp. 225–227, and §III | Mean-preserving spreads order expected concave utility on the paper's domain | The supplier contrast is the explicit three-point case with matched order sizes and stated source costs. |
+| Blackwell (1953), bibliographic record, and Athey and Levin, §§2.1–2.2 author draft | Experiment comparison and decision-dependent returns to information | The financial feasibility loss of paying for a signal is separate from comparison at a fixed menu. See the earlier dossier for Leontief and UN producer accounting references. |
+
+[Hall text](https://deltadbu.github.io/UCAS_algorithm_course/Lectures/Hall1935.pdf) · [Ford and Fulkerson text](https://cs.yale.edu/homes/lans/readings/routing/ford-max_flow-1956.pdf) · [Horn](https://doi.org/10.1002/nav.3800210113) · [Rothschild and Stiglitz](https://doi.org/10.1016/0022-0531(70)90038-4) · [Blackwell](https://doi.org/10.1214/aoms/1177729032) · [Athey and Levin](https://web.stanford.edu/~jdlevin/Papers/VOI.pdf)
+
+The contribution is a reproducible applied comparison with a decomposition of the payoff loss and exact adverse and null cases. The scheduling and risk-order results are established. Fixed dates, price-taking, two suppliers, no idle overhead and constant margins rule out claims about named projects, field prices, welfare or engineering returns. Real option value with repeated learning and elapsed-time discounting lies outside this model.
+
+## Verification and worker accountability
+
+The cut computation passes 11,664 unit-allocation comparisons, 23,328 single-slot marginals, 46,656 deadline-expansion marginals, 3 valid boundary cases and 24 malformed fixtures. An independent unit-by-unit state enumerator maximizes money directly for project payoffs; the production schedule maximizes reserved units and total independently of that pricing. Policy verification uses normalized posteriors and 8,640 exhaustive pure policy comparisons. Elimination and adjugate each match the four producer accounts. `python -B research/iii-c-temporal/run.py verify` verifies frozen inputs, source hashes and byte replay.
+
+One OpenRouter Super VL call used 298 prompt and 966 completion tokens, no reasoning tokens, HTTP 200, finish `stop`, reported $0 and took 8.83 seconds. The proposal passed initial syntax and scope checks. Upon source inspection and deterministic execution, valid empty demand raised `TypeError: 'int' object is not subscriptable`. The isolated proposal and sanitized receipt are preserved. The working cut kernel is local and independently checked. Shared NVIDIA trial capacity was 4/4 in the rolling day, so Mistral remained queued. No new research data, model downloads or model-subject calls were used. The research-data balance remains 59,334,795 bytes.
+
+## Scope and next research question
+
+III-C reaches bounded scientific closure after release verification. The next dedicated investigation, III-B.2, begins with the preserved financial fragility study and derives a price-forming model with endogenous order submission, dealer inventory and funding. A capital constraint there cannot be treated as a fixed engineering slot cut unless the price feedback and timing assumptions are made explicit and justified. External review of the III-C scientific argument remains pending.

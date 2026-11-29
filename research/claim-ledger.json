@@ -379,6 +379,43 @@
       "assumption": "Productive fixed-coefficient two-sector matrix, fixed domestic final demand, and explicit intermediate import coefficients.",
       "objection": "Price equilibrium or empirical sector classification can change these modeled effects.",
       "boundary": "Synthetic producer accounts in common date-zero units. No empirical output, project NPV or welfare estimate."
+    },
+    {
+      "id": "nexus-temporal-service-and-investment",
+      "lab": "NEXUS",
+      "class": "C",
+      "status": "Independently verified exact scenario",
+      "study": "iii-c-temporal-investment-001",
+      "archive": "research/evidence/iii-c-temporal-investment-001/results.json",
+      "report": "research/iii-c-temporal-dossier.md",
+      "protocol": "research/iii-c-temporal/protocol.md",
+      "claim": "At identical aggregate GPU-hours, a late-slot bottleneck can prevent complete service. Using temporal service changed the optimal blind procurement in six matched investment environments.",
+      "metrics": [
+        [
+          "Aggregate false positives",
+          "/summary/aggregateFalsePositive",
+          "count"
+        ],
+        [
+          "Disjoint blind optima",
+          "/summary/disjointBlindChoices",
+          "count"
+        ],
+        [
+          "Aggregate optimum in balanced staggered case",
+          "/summary/matchedReversal/aggregate/value",
+          "scalar"
+        ],
+        [
+          "Temporal optimum in balanced staggered case",
+          "/summary/matchedReversal/temporal/value",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-c-temporal/run.py verify",
+      "assumption": "Homogeneous interruptible integer GPU-hours, one date-zero irreversible order, fixed prices and known distributions.",
+      "objection": "A nonanticipating schedule with uncertain future capacity may earn less than the foresight benchmark.",
+      "boundary": "Synthetic credit and throughput comparison. No field estimates of project returns, price effects or welfare."
     }
   ]
 }

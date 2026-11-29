@@ -294,7 +294,8 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
     "capacity.py","study.py","reference.py","verify.py","verify_domestic.py","archive/results.json","archive/manifest.json"]],
   ["iii-c-information",["protocol.md","protocol.json","worker-contract.md","kernel.py","reference.py","study.py","verify.py"]],
   ["iii-c-supplier",["protocol.md","protocol.json","run.py"]],
-  ["iii-c-ledger",["protocol.md","protocol.json","run.py","solver.py"]]]){
+  ["iii-c-ledger",["protocol.md","protocol.json","run.py","solver.py"]],
+  ["iii-c-temporal",["protocol.md","protocol.json","worker-contract.md","cuts.py","schedule.py","invest.py","reference.py","run.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
     copies.push([path,path]);
@@ -332,7 +333,7 @@ for (const file of ["REPRODUCIBILITY.md", "PORTFOLIO_AUDIT.md", "CONTRIBUTION_RE
   copies.push([file, "docs/" + file], [file, file]);
 }
 copies.push(["LICENSE","LICENSE"]);
-const iiiCStudies = ["iii-c-imperfect-information-001","iii-c-supplier-dependence-001","iii-c-import-accounts-001"];
+const iiiCStudies = ["iii-c-imperfect-information-001","iii-c-supplier-dependence-001","iii-c-import-accounts-001","iii-c-temporal-investment-001"];
 const inventory = archiveInventory();
 for(const id of iiiCStudies){
   const entry=inventory.research.find(item=>item.id===id);

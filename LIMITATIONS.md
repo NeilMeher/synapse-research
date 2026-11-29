@@ -98,3 +98,7 @@ Compulsory funded first orders, public inventory, a stated inventory disutility,
 ## Programme III-C first-batch limits
 
 The imperfect-information thresholds inherit a single eight-state payoff law and one deliberately targeted signal. The supplier reversal uses matched marginal uptime, two fully specified equipment sources and partial fulfillment under stated revenue curves. The output and value-added divergence uses two illustrative producer accounts with fixed import coefficients and no empirical industry mapping. Independent numerical verification establishes conditional identities. External calibration, temporal service reliability, novelty and human review remain open. [Adversarial notes and evidence](research/iii-c-first-batch-dossier.md)
+
+## Temporal investment interpretation
+
+The exact scheduling and investment fixture uses two slots, identical divisible units, deterministic unit power and cooling thresholds, no idle overhead and fixed prices. The foresight dispatch bound can exceed lawful online performance. The one-signal commitment problem is not a long-horizon real option or a forecast for a named site. The external review status is pending. [Dossier](research/iii-c-temporal-dossier.md)

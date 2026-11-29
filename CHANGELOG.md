@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.11.0 · Physical economics of intelligence
+
+- Publish the bounded III-C synthesis of capacity constraints, imperfect verification, supplier dependence, domestic production accounts and temporal investment.
+- Archive the 48 scheduling cases and 72 matched investment environments, including deadline shortfalls, investment reversals, a nonanticipating scheduling control and zero-investment cases.
+- Include the exact cut argument, independent allocation and policy replays, the worker failure record and claim-level evidence. Public scope is synthetic and awaits external academic review.
+
 ## v1.3.1 · Qwen capability evidence
 
 - Pin the verified Qwen artifact and separately freeze the guarded, non-mapped Vulkan runtime. Preserve the original startup stop and the actual resource measurements.

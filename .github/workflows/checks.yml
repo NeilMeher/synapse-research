@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -117,6 +118,13 @@ jobs:
       - run: python -B research/financial-v3/reference.py
       - run: node research/infrastructure-capacity/run.mjs verify
       - run: python -B research/infrastructure-capacity/reference.py
+      - run: python -B -m unittest discover -s tools/research-workers
+      - run: python -B research/investment-iii-c/verify.py
+      - run: python -B research/iii-c-integrated/verify.py
+      - run: python -B research/iii-c-information/verify.py verify
+      - run: python -B research/iii-c-supplier/run.py verify
+      - run: python -B research/iii-c-ledger/run.py verify
+      - run: python -B research/iii-c-temporal/run.py verify
       - run: node scripts/programme-evidence.mjs verify
       - run: npm run build
       - name: Install browser QA tooling
