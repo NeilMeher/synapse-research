@@ -184,6 +184,7 @@ const finiteId="noesis-corrected-discovery-002";
 const sequentialId="scientia-adaptive-verification-002";
 const multiId="episteme-dependent-multiclaim-002";
 const institutionId="institutional-trust-dynamics-001";
+const recoveryId="institutional-selective-learning-003";
 const marketId="market-information-fragility-001";
 const infrastructureId="nexus-ai-transition-002";
 for(const [id,evidence,directory] of [
@@ -201,6 +202,7 @@ for(const [id,evidence,directory] of [
   [sequentialId,"A","research/evidence/"+sequentialId+"/"],
   [multiId,"B","research/evidence/"+multiId+"/"],
   [institutionId,"B","research/evidence/"+institutionId+"/"],
+  [recoveryId,"B","research/evidence/"+recoveryId+"/"],
   [marketId,"B","research/evidence/"+marketId+"/"],
   [infrastructureId,"C","research/evidence/"+infrastructureId+"/"],
 ]){
@@ -235,6 +237,7 @@ for(const [id,evidence,directory] of [
     [sequentialId]:"research/scientia-adaptive/protocol.json",
     [multiId]:"research/episteme-multiclaim/protocol.json",
     [institutionId]:"research/institutional-trust/protocol.json",
+    [recoveryId]:"research/institutional-recovery/protocol.json",
     [marketId]:"research/market-fragility/protocol.json",
     [infrastructureId]:"research/infrastructure-capacity/protocol.json",
   }[id];
@@ -249,6 +252,7 @@ for(const [id,evidence,directory] of [
     [finiteId]:{"fixtures.json":"research/noesis-finite/fixtures.json"},
     [sequentialId]:{noesisProtocol:"research/noesis-finite/protocol.json"},
     [multiId]:{noesis:"research/noesis-finite/protocol.json"},
+    [recoveryId]:{contracts:"research/institutional-recovery/contracts.json"},
     [infrastructureId]:JSON.parse(text("research/infrastructure-capacity/protocol.json")).inputs,
   }[id]??{};
   for(const [name,path] of Object.entries(extraInputs)){
@@ -275,6 +279,7 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["scientia-adaptive",["protocol.json","run.py","engine-check.mjs"]],
   ["episteme-multiclaim",["protocol.json","run.mjs","reference.py"]],
   ["institutional-trust",["protocol.json","run.mjs","reference.py"]],
+  ["institutional-recovery",["protocol.json","development.json","development-summary.json","contracts.json","run.mjs","reference.py"]],
   ["market-fragility",["protocol.json","run.mjs","reference.py"]],
   ["infrastructure-capacity",["protocol.json","run.mjs","reference.py"]]]){
   for(const name of files){
@@ -290,11 +295,14 @@ copies.push(["engine/noesis-finite.mjs","engine/noesis-finite.mjs"]);
 copies.push(["engine/scientia-sequential.mjs","engine/scientia-sequential.mjs"]);
 copies.push(["engine/episteme-multiclaim.mjs","engine/episteme-multiclaim.mjs"]);
 copies.push(["engine/institutional-trust.mjs","engine/institutional-trust.mjs"]);
+copies.push(["engine/institutional-recovery.mjs","engine/institutional-recovery.mjs"]);
+copies.push(["engine/institutional-contracts.mjs","engine/institutional-contracts.mjs"]);
 copies.push(["engine/market-fragility.mjs","engine/market-fragility.mjs"]);
 copies.push(["engine/infrastructure-capacity.mjs","engine/infrastructure-capacity.mjs"]);
 for(const name of ["reference_artha.py","reference_energia.py"])copies.push(["scripts/"+name,"scripts/"+name]);
 copies.push(["schemas/episteme-multiclaim-summary-v1.json","schemas/episteme-multiclaim-summary-v1.json"]);
 copies.push(["schemas/matched-synthetic-summary-v1.json","schemas/matched-synthetic-summary-v1.json"]);
+copies.push(["schemas/institutional-recovery-v1.json","schemas/institutional-recovery-v1.json"]);
 copies.push(["schemas/infrastructure-capacity-v1.json","schemas/infrastructure-capacity-v1.json"]);
 copies.push(["schemas/morpheus-audit-summary-v1.json","schemas/morpheus-audit-summary-v1.json"]);
 copies.push(["schemas/echo-hindi-paired-v1.json","schemas/echo-hindi-paired-v1.json"]);
@@ -379,7 +387,9 @@ writeFileSync(output("release.json"), JSON.stringify({
     {id:strategicId,evidence:"A"},{id:dynamicsId,evidence:"A"}],
   discoveryStudies:[{id:finiteId,evidence:"A"},{id:sequentialId,evidence:"A",companion:"episteme-split-discovery-001"},
     {id:multiId,evidence:"B",stage:"confirmatory"}],
-  institutionalStudies:[{id:institutionId,evidence:"B",stage:"confirmatory"}],
+  institutionalStudies:[{id:institutionId,evidence:"B",stage:"confirmatory"},
+    {id:recoveryId,evidence:"B",stage:"confirmatory",
+      companions:[{id:"axiom-institutional-contracts-003",evidence:"A"},{id:"institutional-information-externalities-001",evidence:"A"}]}],
   marketStudies:[{id:marketId,evidence:"B",stage:"confirmatory"}],
   infrastructureStudies:[{id:infrastructureId,evidence:"C",stage:"deterministic-scenario"}],
   claimLedger:{version:ledger.version,claims:ledger.claims.length,humanReview:ledger.humanReview},

@@ -40,3 +40,7 @@ Reproduce the exact 192-request fingerprints, task-level bootstrap and rational 
 ## Programme checkpoint review
 
 Review the declared primary contrast, archive locator and alternative explanation for each selected claim. Begin separately with statistics and discovery, bilingual model measurement, an institutional economics review of selective trade and a physical-economy review of site and historical claims. The owner’s preparation package contains worked questions and reproduction routes. Independent human feedback remains pending. [Claim ledger](claim-ledger.json) · [Reviewer objections](programme-synthesis.md) · [Owner defence](research-owner-defence.md)
+
+## Programme III-A review
+
+Challenge the masked timing baseline and the known-law planner separately from the private-public value calculation. Trace a liquid and an illiquid response with the same total price, and recompute which party benefits from the stated commitment. Inspect what would be observable in the proposed empirical risk set. [Results and objections](institutional-v3-results.md) · [Owner questions](institutional-v3-owner-defence.md)

@@ -276,6 +276,11 @@ try {
           assert.match(await page.locator("#episteme-truth").textContent(),/Sine \+ quadratic.*14 disjoint/);
         }
         if (route==="axiom"){
+          await page.locator("#load-contract-choices").click();
+          await page.locator("#contract-capital-status").filter({hasText:"4.1875"}).waitFor();
+          assert.match(await page.locator("#contract-capital-rows tr").nth(2).textContent(),/Yes.*work.*4\.1875/);
+          await page.locator("#contract-renewal").selectOption("lateAudit");
+          assert.match(await page.locator("#contract-capital-rows tr").nth(2).textContent(),/Yes.*shirk/);
           assert.match(await page.locator("#axiom-response").textContent(),/2\.25.*4/);
           await page.locator("#axiom-presentation").selectOption("both");
           assert.match(await page.locator("#axiom-columns").textContent(),/Opponent B.*25\.0%.*Opponent A.*75\.0%/);
@@ -294,6 +299,10 @@ try {
           assert.equal((await evidence.json()).summary.presentations,80);
         }
         if (route==="civilizations"){
+          await page.locator("#inspection-timing-status").filter({hasText:"4,096 paired worlds"}).waitFor();
+          assert.match(await page.locator("#inspection-timing-rows tr").first().textContent(),/1\.0962/);
+          await page.locator("#inspection-regime").selectOption("uninformative");
+          assert.match(await page.locator("#inspection-timing-status").textContent(),/768 paired worlds/);
           assert.match(await page.locator("#reputation-recovery").textContent(),/40\.38 percentage points/);
           const probeRow=page.locator("#trust-comparison").getByRole("row",{name:/Observed probes/});
           await probeRow.getByText("41.64%",{exact:true}).waitFor();
@@ -425,7 +434,7 @@ try {
       }
       assert.equal((await page.goto(new URL("academy.html",base).href)).status(),200);
       for(const [id,pattern] of [["contract-evidence",/0\.7203/],["portfolio-capacity",/309 ticks/]]){
-        const exercise=page.locator("#"+id+" details");
+        const exercise=page.locator("#"+id+" details").first();
         await exercise.locator("summary").click();
         await exercise.getByText(pattern).waitFor();
       }
@@ -526,7 +535,7 @@ try {
       await page.locator("#catalogue-direction").selectOption("Inconclusive");
       assert.deepEqual(await page.locator("#studies article:not([hidden]) h2").allTextContents(),["CONVERGENCE","NOESIS"]);
       await page.getByRole("link",{name:"Explore the claim ledger"}).click();
-      await page.locator("#claims-count").filter({hasText:"16 claims"}).waitFor();
+      await page.locator("#claims-count").filter({hasText:"18 claims"}).waitFor();
       await page.locator("#claim-lab option[value='ARTHA']").waitFor({state:"attached"});
       await page.locator("#claim-lab").selectOption("ARTHA");
       assert.match(await page.locator("#claim-results article:not([hidden])").textContent(),/59\.59%/);
@@ -733,7 +742,8 @@ try {
     console.log("503 ECHO public archive fallback passed");
     if(process.env.AXE_SCRIPT){
       const violations=[];
-      const scoped={"civilizations.html":"#reputation-recovery","reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation","nexus.html":"#capacity-study"};
+      const scoped={"civilizations.html":"#reputation-recovery, #inspection-timing","axiom.html":"#institutional-liquidity",
+        "reflex.html":"#market-dependence","alpha-decay.html":"#capital-allocation","nexus.html":"#capacity-study"};
       const auditRoutes=["index.html","chronos.html","knowledge.html?q=electrification","library.html","claims.html","reader.html?study=chronos","academy.html","observatory.html","mirage-robustness.html","mirage-decoding.html","mirage-qwen.html","echo-public.html","noesis.html","scientia.html","episteme.html",...Object.keys(scoped)];
       for(const width of [390,1440]){
         const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});

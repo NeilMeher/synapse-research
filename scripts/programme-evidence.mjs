@@ -93,7 +93,7 @@ function checkProtocolHistory(revision,inventory){
   });
   const protocols=["research/adaptive-trust/fixtures.json","research/adaptive-trust/development.json",
     "research/axiom-trust-fixture.json",...["axiom-strategic","belief-dynamics","episteme-multiclaim",
-      "institutional-trust","market-fragility","mirage-measurement","morpheus-confirmatory","noesis-finite",
+      "institutional-trust","institutional-recovery","market-fragility","mirage-measurement","morpheus-confirmatory","noesis-finite",
       "scientia-adaptive","infrastructure-capacity"].map(name=>"research/"+name+"/protocol.json")];
   const byHash=new Map(protocols.map(path=>[digest(path).sha256,path]));
   const checked=[];

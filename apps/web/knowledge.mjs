@@ -245,6 +245,15 @@ export function buildKnowledge(){
   connect("study/institutional-trust","study/morpheus-audit","uses corrected delayed verification",["B"]);
   connect("study/institutional-trust","study/axiom-strategic","applies effort and settlement incentives",["B"]);
   connect("study/institutional-trust","study/polis2","reuses the conserved settlement ledger",["B"]);
+  add("study/institutional-recovery","Interdisciplinary study","When to use a supplier inspection","civilizations.html#inspection-timing",
+    "Verified matched timing and masked inspection comparisons.",["B"]);
+  add("study/liquidity-contracts","Study","Working capital and committed renewal","axiom.html#institutional-liquidity",
+    "Exact seller responses under partial prepayment, liquidity and credible future offers.",["A"]);
+  connect("study/institutional-recovery","study/institutional-trust","tests flexible placement at common costs",["B"]);
+  connect("study/institutional-recovery","study/morpheus-audit","uses a finite latent-state update",["A","B"]);
+  connect("study/institutional-recovery","study/polis2","settles contingent delivery",["B"]);
+  connect("study/institutional-recovery","study/liquidity-contracts","uses incentives in a separate exact comparison",["A"]);
+  connect("study/liquidity-contracts","study/axiom-strategic","adds explicit first-period cash constraints",["A"]);
   add("study/market-fragility","Study","Matched information dependence and market outcomes","reflex.html#market-dependence",
     "Reconciles every synthetic fill while varying joint information and committed capital.",["B"]);
   connect("study/market-fragility","study/echo2","transfers matched signal likelihoods",["B"]);

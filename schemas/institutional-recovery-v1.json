@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "evidence", "stage", "scenarios", "contrasts"],
+  "properties": {
+    "id": {"const": "institutional-selective-learning-003"},
+    "evidence": {"const": "B"},
+    "stage": {"const": "confirmatory"},
+    "scenarios": {
+      "type": "object",
+      "required": ["recovering", "static-type", "rapid-recovery", "uninformative"],
+      "maxProperties": 4,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["worlds", "plans", "qualification", "initialBeliefs", "averages"],
+        "properties": {
+          "worlds": {"enum": [4096, 768]},
+          "averages": {
+            "type": "object",
+            "required": ["trigger", "calendar", "maskedTrigger", "maskedCalendar", "noAudit", "passive"],
+            "maxProperties": 6,
+            "additionalProperties": {"$ref": "#/$defs/arm"}
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "type": "object",
+      "required": ["timing", "maskedTiming", "increment", "timingWelfare", "auditVsFreeChoice", "nullInformation"],
+      "minProperties": 11,
+      "maxProperties": 11,
+      "additionalProperties": {"$ref": "#/$defs/contrast"}
+    }
+  },
+  "$defs": {
+    "arm": {
+      "type": "object",
+      "required": ["buyer", "supplier", "welfare", "audits", "auditDates", "delivered","destroyed", "exclusion"],
+      "properties": {
+        "buyer": {"type": "number"},
+        "supplier": {"type": "number"},
+        "welfare": {"type": "number"},
+        "audits": {"enum": [0, 1]},
+        "auditDates": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "contrast": {
+      "type": "object",
+      "required": ["id", "scenario", "outcome", "terms", "trials", "estimate", "sd", "interval"],
+      "properties": {
+        "trials": {"enum": [4096, 768]},
+        "estimate": {"type": "number"},
+        "sd": {"type": "number", "minimum": 0},
+        "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+      }
+    }
+  }
+}

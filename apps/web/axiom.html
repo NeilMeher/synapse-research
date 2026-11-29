@@ -5,6 +5,7 @@
   <title>AXIOM · SYNAPSE</title>
   <link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./studies.css"><link rel="stylesheet" href="./axiom.css">
   <script type="module" src="./axiom-view.mjs"></script>
+  <script type="module" src="./institutional-study-view.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -42,6 +43,21 @@
       <h2>Timely verification changes seller effort</h2>
       <p>Under prepaid trade with a contingent repeat offer, timely 90%-accurate feedback induced low-cost sellers to exert effort. The buyer nevertheless chose unconditional payment on delivery in every tested menu.</p>
       <div class="actions"><a class="quiet" href="./research/axiom-strategic-settlement.md">Exact decision and settlement results</a><a class="quiet" href="./research/belief-dynamics-results.md">Integrated belief study</a></div>
+    </article>
+    <article class="result-panel study-block" id="institutional-liquidity">
+      <h2>When can a seller finance and choose to work?</h2>
+      <p>Inspect the exact two-period model at diagnostic accuracy 85%. The seller needs two cash units before producing. The buyer commits to a renewal rule before the seller responds.</p>
+      <div class="study-controls">
+        <button class="quiet" id="load-contract-choices" type="button">Load exact contract options</button>
+        <label>Seller starting cash <select id="contract-cash" disabled><option>0</option><option>1</option><option>2</option><option>4</option></select></label>
+        <label>Common discount factor <select id="contract-patience" disabled><option>0</option><option>0.5</option><option selected>0.75</option><option>1</option></select></label>
+        <label>Renewal rule <select id="contract-renewal" disabled><option value="none">No second offer</option><option value="always">Unconditional offer</option><option value="delivery" selected>Offer after delivery</option><option value="audit">Offer after timely positive audit</option><option value="lateAudit">Late audit misses renewal</option></select></label>
+      </div>
+      <p id="contract-capital-status" role="status"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Verified responses by payment advance">
+        <table><caption>Exact commitment menu, utilities shown to four decimals</caption><thead><tr><th scope="col">Upfront payment</th><th scope="col">Work financeable</th><th scope="col">Seller best responses</th><th scope="col">Guaranteed buyer utility</th></tr></thead><tbody id="contract-capital-rows"></tbody></table>
+      </div>
+      <p><a href="./research/institutional-v3-mathematics.md">Incentive and liquidity inequalities</a> · <a href="./research/institutional-v3-results.md">Results and assumptions</a></p>
     </article>
   </main>
 </body>

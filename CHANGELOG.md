@@ -150,3 +150,7 @@ Adds a frozen matched comparison of market information dependence, concentrated 
 ## v1.8.0 · Trust, markets and physical capacity
 
 Includes the verified D and E research checkpoints and a Phase F comparison of physical limits, domestic procurement, replacement and project finance. Preserves the negative CHRONOS identification gate and prior archives. Adds the claim ledger, a NEXUS capacity workbench and a worked supply-capacity exercise. The programme evidence manifest is provisional.
+
+## v1.9.0 · Programme III-A institutional economics
+
+Adds the registered inspection timing experiment, matched masked and zero-inspection controls, and independently verified exact liquidity, renewal and shared-information cases. Archives the negative and inconclusive results. The CIVILIZATIONS and AXIOM workbenches display the checked comparisons. The Academy adds worked contract and selection exercises.

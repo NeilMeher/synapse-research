@@ -31,6 +31,7 @@ FAMILIES = {
         for study in ("institutional-trust-dynamics-001", "market-information-fragility-001")
     ),
     "infrastructure-capacity-v1": ("research/evidence/nexus-ai-transition-002/summary.json",),
+    "institutional-recovery-v1": ("research/evidence/institutional-selective-learning-003/summary.json",),
 }
 
 for name, paths in FAMILIES.items():

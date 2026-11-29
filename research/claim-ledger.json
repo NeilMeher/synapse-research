@@ -68,6 +68,28 @@
       "boundary": "The offer result and aggregate modeled welfare coexist with individual losses. Real procurement effect remains unknown."
     },
     {
+      "id": "institutional-inspection-timing", "lab": "GAME OF CIVILIZATIONS", "class": "B", "status": "Registered institutional mechanism",
+      "study": "institutional-selective-learning-003", "archive": "research/evidence/institutional-selective-learning-003/summary.json",
+      "report": "research/institutional-v3-results.md", "protocol": "research/institutional-recovery-protocol.md",
+      "claim": "History-dependent timing raised buyer payoff against the best reserved slot in a recovering regime with one mandatory inspection. The zero-inspection planner achieved higher payoff.",
+      "metrics": [["Timing difference, utility units", "/contrasts/timing/estimate", "scalar"], ["95% paired interval", "/contrasts/timing/interval", "scalar"], ["Relative to zero inspections", "/contrasts/auditVsFreeChoice/estimate", "scalar"]],
+      "verification": "python -B research/institutional-recovery/reference.py",
+      "assumption": "Known action-specific emissions, identical inspection fees and fixed contingent delivery incentives.",
+      "objection": "Flexible timing preserves trading opportunities even when readings are masked.",
+      "boundary": "Synthetic benchmark. The four-policy interaction is inconclusive and actual supplier audit responses remain unmeasured."
+    },
+    {
+      "id": "axiom-advance-and-renewal", "lab": "AXIOM", "class": "A", "status": "Verified restricted commitment model",
+      "study": "axiom-institutional-contracts-003", "archive": "research/evidence/institutional-selective-learning-003/fixtures.json",
+      "report": "research/institutional-v3-mathematics.md", "protocol": "research/institutional-recovery/contracts.json",
+      "claim": "A two-unit advance with a committed follow-up after delivery implements work for a zero-cash supplier at discount .75.",
+      "metrics": [["Advance, cash units", "/contracts/7/rows/12/advance", "scalar"], ["Guaranteed buyer utility", "/contracts/7/rows/12/guaranteedBuyer", "scalar"]],
+      "verification": "python -B research/institutional-recovery/reference.py",
+      "assumption": "Buyer commits to the stated two-period menu with an independent next opportunity.",
+      "objection": "Renegotiation, borrowing or a wider offer menu could change the feasible choice.",
+      "boundary": "Exact conditional response and conserved transfers. The committed policy supplies no equilibrium claim for a game with renegotiation."
+    },
+    {
       "id": "chronos-haul", "lab": "CHRONOS", "class": "D", "status": "Descriptive source note",
       "study": "nexus-ai-transition-002", "archive": "research/evidence/nexus-ai-transition-002/summary.json",
       "report": "research/infrastructure-capacity-results.md", "protocol": "research/chronos-causal-readiness.md",

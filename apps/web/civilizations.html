@@ -5,6 +5,7 @@
   <title>GAME OF CIVILIZATIONS · SYNAPSE</title>
   <link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./studies.css"><link rel="stylesheet" href="./civilizations.css">
   <script type="module" src="./civilizations-view.mjs"></script>
+  <script type="module" src="./institutional-study-view.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -58,6 +59,17 @@
       </div>
       <p>The offer share uses the designated later window in each scenario. An excluded supplier generates no new delivery record. A masked probe incurs the same cost as an observed probe.</p>
       <div class="actions"><a class="quiet" href="./research/institutional-trust-results.md">Findings and resource accounting</a><a class="quiet" href="./research/institutional-trust-protocol.md">Frozen protocol</a><a class="quiet" href="./research/evidence/institutional-trust-dynamics-001/summary.json">Archived policy estimates</a></div>
+    </article>
+    <article class="result-panel study-block" id="inspection-timing">
+      <h2>When is it worth using an inspection slot?</h2>
+      <p>Compare six archived synthetic policies. One inspection uses a whole trading period. Masked policies pay for that slot and receive no inspection result.</p>
+      <div class="study-controls"><label>Registered supplier dynamics <select id="inspection-regime" disabled><option value="recovering">Recovering regime</option><option value="static-type">Static supplier type</option><option value="rapid-recovery">Rapid recovery</option><option value="uninformative">Chance diagnostic</option></select></label></div>
+      <p id="inspection-timing-status" role="status">Loading the archived policy comparison…</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Archived timing and welfare comparisons">
+        <table><caption>Matched simulated worlds, per-world averages</caption><thead><tr><th scope="col">Policy</th><th scope="col">Paid inspections</th><th scope="col">Buyer utility</th><th scope="col">Supplier utility</th><th scope="col">Total welfare</th><th scope="col">High-state periods without trade</th></tr></thead><tbody id="inspection-timing-rows"></tbody></table>
+      </div>
+      <p>In the recovering regime, flexible timing raised buyer payoff by 0.0854 over the best fixed slot. The zero-inspection planner achieved higher modeled payoff and welfare than either.</p>
+      <p><a href="./research/institutional-v3-results.md">Findings and uncertainty</a> · <a href="./research/institutional-recovery-protocol.md">Frozen protocol</a> · <a href="./axiom.html#institutional-liquidity">Compare the separate strategic contract case</a></p>
     </article>
   </main>
 </body>
