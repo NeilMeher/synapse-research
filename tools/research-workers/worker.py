@@ -568,6 +568,7 @@ def candidate_contract(task):
         "iii-c-cap-kernel":"research/iii-c-integrated/capacity-worker-contract.md",
         "iii-c-domestic-ledger":"research/iii-c-integrated/domestic-worker-contract.md",
         "iii-c-evsi-kernel":"research/iii-c-information/worker-contract.md",
+        "iii-c-temporal-cuts":"research/iii-c-temporal/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path
