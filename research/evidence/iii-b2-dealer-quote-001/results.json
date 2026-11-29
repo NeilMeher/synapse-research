@@ -1,0 +1,665 @@
+{
+  "capital": {
+    "3|0|dealer": {
+      "above": "7/9",
+      "below": "7/9",
+      "paths": {
+        "-1/100": [
+          "299/100",
+          "269299/90000",
+          "218257878599/72900000000",
+          "143263259977736477797199/47829690000000000000000"
+        ],
+        "0": [
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "1/100": [
+          "301/100",
+          "90233/30000",
+          "24348875711/8100000000",
+          "1774238863978574244479/590490000000000000000"
+        ]
+      }
+    },
+    "3|0|reference": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "299/100",
+          "539/180",
+          "971/324",
+          "8743/2916"
+        ],
+        "0": [
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "1/100": [
+          "301/100",
+          "541/180",
+          "973/324",
+          "8753/2916"
+        ]
+      }
+    },
+    "3|18|dealer": {
+      "above": "61/9",
+      "below": "61/9",
+      "paths": {
+        "-1/100": [
+          "299/100",
+          "263899/90000",
+          "185168287799/72900000000",
+          "-6747476709757592264401/47829690000000000000000"
+        ],
+        "0": [
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "1/100": [
+          "301/100",
+          "92033/30000",
+          "28016256911/8100000000",
+          "3593861974296544738079/590490000000000000000"
+        ]
+      }
+    },
+    "3|18|reference": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "299/100",
+          "539/180",
+          "971/324",
+          "8743/2916"
+        ],
+        "0": [
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "1/100": [
+          "301/100",
+          "541/180",
+          "973/324",
+          "8753/2916"
+        ]
+      }
+    },
+    "3|2/3|dealer": {
+      "above": "1",
+      "below": "1",
+      "paths": {
+        "-1/100": [
+          "299/100",
+          "269099/90000",
+          "217969378199/72900000000",
+          "143009175228147803516399/47829690000000000000000"
+        ],
+        "0": [
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "1/100": [
+          "301/100",
+          "270899/90000",
+          "219427381799/72900000000",
+          "143965776114042383523599/47829690000000000000000"
+        ]
+      }
+    },
+    "3|2/3|reference": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "299/100",
+          "539/180",
+          "971/324",
+          "8743/2916"
+        ],
+        "0": [
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "1/100": [
+          "301/100",
+          "541/180",
+          "973/324",
+          "8753/2916"
+        ]
+      }
+    },
+    "4|0|dealer": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "399/100",
+          "119833/30000",
+          "32374922111/8100000000",
+          "2360943716594983303679/590490000000000000000"
+        ],
+        "0": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "1/100": [
+          "401/100",
+          "361301/90200",
+          "97828387867/24438246800",
+          "21524164906355550687689/5378736480137453391200"
+        ]
+      }
+    },
+    "4|0|reference": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "399/100",
+          "719/180",
+          "1295/324",
+          "11659/2916"
+        ],
+        "0": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "1/100": [
+          "401/100",
+          "721/180",
+          "1297/324",
+          "11669/2916"
+        ]
+      }
+    },
+    "4|18|dealer": {
+      "above": "11/9",
+      "below": "59/9",
+      "paths": {
+        "-1/100": [
+          "399/100",
+          "118033/30000",
+          "28914540911/8100000000",
+          "684110676305807290079/590490000000000000000"
+        ],
+        "0": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "1/100": [
+          "401/100",
+          "361901/90200",
+          "98261848667/24474326800",
+          "21733385326670978048489/5408777864809802991200"
+        ]
+      }
+    },
+    "4|18|reference": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "399/100",
+          "719/180",
+          "1295/324",
+          "11659/2916"
+        ],
+        "0": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "1/100": [
+          "401/100",
+          "721/180",
+          "1297/324",
+          "11669/2916"
+        ]
+      }
+    },
+    "4|2/3|dealer": {
+      "above": "47/81",
+      "below": "7/9",
+      "paths": {
+        "-1/100": [
+          "399/100",
+          "359299/90000",
+          "291157878599/72900000000",
+          "191092949977736477797199/47829690000000000000000"
+        ],
+        "0": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "1/100": [
+          "401/100",
+          "3251909/811800",
+          "7925086759627/1979606230800",
+          "423758059252934721296445787/105887829260995695109389600"
+        ]
+      }
+    },
+    "4|2/3|reference": {
+      "above": "5/9",
+      "below": "5/9",
+      "paths": {
+        "-1/100": [
+          "399/100",
+          "719/180",
+          "1295/324",
+          "11659/2916"
+        ],
+        "0": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "1/100": [
+          "401/100",
+          "721/180",
+          "1297/324",
+          "11669/2916"
+        ]
+      }
+    }
+  },
+  "markets": {
+    "2|0|dealer": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "2/3",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "2|0|reference": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "2/3",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "2|1|dealer": {
+      "buyerCash": "494/25",
+      "buyerUtility": "2/25",
+      "cap": "2/3",
+      "dealerCash": "1/5",
+      "funding": "1/25",
+      "inventory": "13/5",
+      "plannerWelfare": "1/3",
+      "quantity": "2/5",
+      "quote": "3/5",
+      "welfare": "7/25"
+    },
+    "2|1|reference": {
+      "buyerCash": "159/8",
+      "buyerUtility": "1/4",
+      "cap": "2/3",
+      "dealerCash": "1/16",
+      "funding": "1/16",
+      "inventory": "5/2",
+      "plannerWelfare": "1/3",
+      "quantity": "1/2",
+      "quote": "1/4",
+      "welfare": "5/16"
+    },
+    "2|3|dealer": {
+      "buyerCash": "166/9",
+      "buyerUtility": "2/9",
+      "cap": "2/3",
+      "dealerCash": "13/9",
+      "funding": "1/9",
+      "inventory": "7/3",
+      "plannerWelfare": "5/3",
+      "quantity": "2/3",
+      "quote": "7/3",
+      "welfare": "5/3"
+    },
+    "2|3|reference": {
+      "buyerCash": "178/9",
+      "buyerUtility": "14/9",
+      "cap": "2/3",
+      "dealerCash": "1/9",
+      "funding": "1/9",
+      "inventory": "7/3",
+      "plannerWelfare": "5/3",
+      "quantity": "2/3",
+      "quote": "1/3",
+      "welfare": "5/3"
+    },
+    "3|0|dealer": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "1",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "3|0|reference": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "1",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "3|1|dealer": {
+      "buyerCash": "968/49",
+      "buyerUtility": "9/98",
+      "cap": "1",
+      "dealerCash": "3/14",
+      "funding": "3/98",
+      "inventory": "18/7",
+      "plannerWelfare": "3/8",
+      "quantity": "3/7",
+      "quote": "4/7",
+      "welfare": "15/49"
+    },
+    "3|1|reference": {
+      "buyerCash": "497/25",
+      "buyerUtility": "3/10",
+      "cap": "1",
+      "dealerCash": "3/50",
+      "funding": "3/50",
+      "inventory": "12/5",
+      "plannerWelfare": "3/8",
+      "quantity": "3/5",
+      "quote": "1/5",
+      "welfare": "9/25"
+    },
+    "3|3|dealer": {
+      "buyerCash": "18",
+      "buyerUtility": "1/2",
+      "cap": "1",
+      "dealerCash": "11/6",
+      "funding": "1/6",
+      "inventory": "2",
+      "plannerWelfare": "7/3",
+      "quantity": "1",
+      "quote": "2",
+      "welfare": "7/3"
+    },
+    "3|3|reference": {
+      "buyerCash": "59/3",
+      "buyerUtility": "13/6",
+      "cap": "1",
+      "dealerCash": "1/6",
+      "funding": "1/6",
+      "inventory": "2",
+      "plannerWelfare": "7/3",
+      "quantity": "1",
+      "quote": "1/3",
+      "welfare": "7/3"
+    },
+    "4|0|dealer": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "4/3",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "4|0|reference": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "4/3",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "4|1|dealer": {
+      "buyerCash": "1600/81",
+      "buyerUtility": "8/81",
+      "cap": "4/3",
+      "dealerCash": "2/9",
+      "funding": "2/81",
+      "inventory": "23/9",
+      "plannerWelfare": "2/5",
+      "quantity": "4/9",
+      "quote": "5/9",
+      "welfare": "26/81"
+    },
+    "4|1|reference": {
+      "buyerCash": "179/9",
+      "buyerUtility": "1/3",
+      "cap": "4/3",
+      "dealerCash": "1/18",
+      "funding": "1/18",
+      "inventory": "7/3",
+      "plannerWelfare": "2/5",
+      "quantity": "2/3",
+      "quote": "1/6",
+      "welfare": "7/18"
+    },
+    "4|3|dealer": {
+      "buyerCash": "160/9",
+      "buyerUtility": "8/9",
+      "cap": "4/3",
+      "dealerCash": "2",
+      "funding": "2/9",
+      "inventory": "5/3",
+      "plannerWelfare": "26/9",
+      "quantity": "4/3",
+      "quote": "5/3",
+      "welfare": "26/9"
+    },
+    "4|3|reference": {
+      "buyerCash": "176/9",
+      "buyerUtility": "8/3",
+      "cap": "4/3",
+      "dealerCash": "2/9",
+      "funding": "2/9",
+      "inventory": "5/3",
+      "plannerWelfare": "26/9",
+      "quantity": "4/3",
+      "quote": "1/3",
+      "welfare": "26/9"
+    },
+    "5|0|dealer": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "5/3",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "5|0|reference": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "5/3",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "5|1|dealer": {
+      "buyerCash": "2390/121",
+      "buyerUtility": "25/242",
+      "cap": "5/3",
+      "dealerCash": "5/22",
+      "funding": "5/242",
+      "inventory": "28/11",
+      "plannerWelfare": "5/12",
+      "quantity": "5/11",
+      "quote": "6/11",
+      "welfare": "40/121"
+    },
+    "5|1|reference": {
+      "buyerCash": "975/49",
+      "buyerUtility": "5/14",
+      "cap": "5/3",
+      "dealerCash": "5/98",
+      "funding": "5/98",
+      "inventory": "16/7",
+      "plannerWelfare": "5/12",
+      "quantity": "5/7",
+      "quote": "1/7",
+      "welfare": "20/49"
+    },
+    "5|3|dealer": {
+      "buyerCash": "2150/121",
+      "buyerUtility": "225/242",
+      "cap": "5/3",
+      "dealerCash": "45/22",
+      "funding": "45/242",
+      "inventory": "18/11",
+      "plannerWelfare": "10/3",
+      "quantity": "15/11",
+      "quote": "18/11",
+      "welfare": "360/121"
+    },
+    "5|3|reference": {
+      "buyerCash": "175/9",
+      "buyerUtility": "55/18",
+      "cap": "5/3",
+      "dealerCash": "5/18",
+      "funding": "5/18",
+      "inventory": "4/3",
+      "plannerWelfare": "10/3",
+      "quantity": "5/3",
+      "quote": "1/3",
+      "welfare": "10/3"
+    },
+    "6|0|dealer": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "2",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "6|0|reference": {
+      "buyerCash": "20",
+      "buyerUtility": "0",
+      "cap": "2",
+      "dealerCash": "0",
+      "funding": "0",
+      "inventory": "3",
+      "plannerWelfare": "0",
+      "quantity": "0",
+      "quote": "0",
+      "welfare": "0"
+    },
+    "6|1|dealer": {
+      "buyerCash": "3338/169",
+      "buyerUtility": "18/169",
+      "cap": "2",
+      "dealerCash": "3/13",
+      "funding": "3/169",
+      "inventory": "33/13",
+      "plannerWelfare": "3/7",
+      "quantity": "6/13",
+      "quote": "7/13",
+      "welfare": "57/169"
+    },
+    "6|1|reference": {
+      "buyerCash": "637/32",
+      "buyerUtility": "3/8",
+      "cap": "2",
+      "dealerCash": "3/64",
+      "funding": "3/64",
+      "inventory": "9/4",
+      "plannerWelfare": "3/7",
+      "quantity": "3/4",
+      "quote": "1/8",
+      "welfare": "27/64"
+    },
+    "6|3|dealer": {
+      "buyerCash": "3002/169",
+      "buyerUtility": "162/169",
+      "cap": "2",
+      "dealerCash": "27/13",
+      "funding": "27/169",
+      "inventory": "21/13",
+      "plannerWelfare": "11/3",
+      "quantity": "18/13",
+      "quote": "21/13",
+      "welfare": "513/169"
+    },
+    "6|3|reference": {
+      "buyerCash": "58/3",
+      "buyerUtility": "10/3",
+      "cap": "2",
+      "dealerCash": "1/3",
+      "funding": "1/3",
+      "inventory": "1",
+      "plannerWelfare": "11/3",
+      "quantity": "2",
+      "quote": "1/3",
+      "welfare": "11/3"
+    }
+  },
+  "summary": {
+    "capitalPaths": 36,
+    "criticalExposure": "2/3",
+    "dealerKinkAbove": "11/9",
+    "dealerKinkBelow": "59/9",
+    "dealerMultiplier": "61/9",
+    "marketCases": 30,
+    "matchedQuantity": "1",
+    "matchedWelfare": "7/3",
+    "referenceMultiplier": "5/9"
+  }
+}

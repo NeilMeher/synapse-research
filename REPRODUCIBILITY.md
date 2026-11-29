@@ -296,3 +296,7 @@ Run `python -B research/iii-b2-strategic-call/run.py verify` with its freeze com
 ## III-B.2 hard dealer collateral
 
 Run `python -B research/iii-b2-hard-collateral/run.py verify` from a checkout containing its freeze revision. The runner checks frozen inputs, independent active sets, feasible deviations, welfare accounting and one-sided capital dynamics. The archive uses no provider output. [Dossier](research/iii-b2-hard-collateral-dossier.md)
+
+## III-B.2 negotiated rights and dealer quotes
+
+Run `python -B research/iii-b2-transferable-rights/run.py verify` and `python -B research/iii-b2-dealer-quote/run.py verify`. These read checked-in freeze revisions, compare exact analytical cases and independent reference conditions, and reproduce the two archives without provider output. [Dossier](research/iii-b2-rights-and-liquidity-dossier.md)

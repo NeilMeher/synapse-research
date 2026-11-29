@@ -1,0 +1,19 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "2a989ada10addc40dfd8a212939b2562f928636a",
+    "sha256": {
+      "protocol.json": "453cb141ab8c085d5c7452c0b5680288aa362995ef52cb3e87164a67a35e3834",
+      "protocol.md": "63447495f0238f57e15fef9faea0236a1927fa787fdb60ee9200b71e7fd11625",
+      "worker-contract.md": "1c420bf68486ba86a13c33f653b35c80d15b460dec7e055fa5ecd6896b902cf9"
+    }
+  },
+  "id": "iii-b2-dealer-quote-001",
+  "outputs": {
+    "results.json": {
+      "bytes": 14419,
+      "sha256": "02848eee24fbf04f3ee5978934c3faa78fc06422e8841c6f3b1ddb0a7baeb435"
+    }
+  },
+  "sourceSha256": "872fe05046ffcf75fc1aa365e023bcd8bdd845c59a028089b4c87a7a20e1b46a"
+}

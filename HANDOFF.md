@@ -281,3 +281,7 @@ Public v1.11.0 is `f7c0aa54e2eaf96edaf0dc0dd7ca5b499c5c5ed0`, with both jobs suc
 ## III-B.2 hard dealer collateral
 
 Freeze `e6d62db04f4a5d8ad16e02c7ecb446b75644a062`. Replay with `python -B research/iii-b2-hard-collateral/run.py verify`. Archive SHA-256 `6cf99099c29a78ad03b7a7a576ef6459d6bac4fc11328f658f5bb3cbc5dff0e3`. Deployment remains v1.11.0. Use the [master roadmap](research/master-roadmap.md) for the next research gate.
+
+## III-B.2 rights and endogenous liquidity
+
+The rights freeze is `0e937b5321aed6bbcbedc673b38ce0b9f5f2b804`. Archive SHA-256 `9dde916498bb478d7eaaa994ff9a8f2ae310174497cf0c489e025215d4def39e`. The dealer freeze is `2a989ada10addc40dfd8a212939b2562f928636a` and archive SHA-256 `02848eee24fbf04f3ee5978934c3faa78fc06422e8841c6f3b1ddb0a7baeb435`. Start the next adoption tranche from the [master roadmap](research/master-roadmap.md). Public v1.11.0 and the earlier market archives remain unchanged.

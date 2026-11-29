@@ -490,6 +490,75 @@
       "assumption": "Public buyer edges, equal nontransferable rights, posted marginal funding price and fixed legacy margin rule.",
       "objection": "A cap with endogenous scarcity pricing can retain price feedback even when volume is constrained.",
       "boundary": "Exact synthetic local stability and welfare comparison under the registered clearing rule."
+    },
+    {
+      "id": "reflex-bilateral-rights-and-mark",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-transferable-rights-001",
+      "archive": "research/evidence/iii-b2-transferable-rights-001/results.json",
+      "report": "research/iii-b2-rights-and-liquidity-dossier.md",
+      "protocol": "research/iii-b2-transferable-rights/protocol.md",
+      "claim": "In the matched binding case bilateral rights trade recovers the planner's surplus. Full rights-price pass-through makes the same capital anchor locally repelling.",
+      "metrics": [
+        [
+          "Recovered welfare",
+          "/summary/matchedWelfareRecovered",
+          "scalar"
+        ],
+        [
+          "No pass-through multiplier",
+          "/summary/stableWithNoMark",
+          "scalar"
+        ],
+        [
+          "Full pass-through multiplier",
+          "/summary/fullPassThroughMultiplier",
+          "scalar"
+        ],
+        [
+          "Neutral pass-through",
+          "/summary/neutralPassThrough",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-transferable-rights/run.py verify",
+      "assumption": "Certified valuations, finite Nash-product rights bargaining, escrow and centered dealer capital.",
+      "objection": "Private reporting or limited escrow can change whether rights transfer.",
+      "boundary": "Exact synthetic local comparison at the registered binding anchor."
+    },
+    {
+      "id": "reflex-dealer-quote-cap-feedback",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-dealer-quote-001",
+      "archive": "research/evidence/iii-b2-dealer-quote-001/results.json",
+      "report": "research/iii-b2-rights-and-liquidity-dossier.md",
+      "protocol": "research/iii-b2-dealer-quote/protocol.md",
+      "claim": "At identical binding quantity and welfare, a dealer-led concession can amplify local capital disturbances relative to funding-price clearing.",
+      "metrics": [
+        [
+          "Matched welfare",
+          "/summary/matchedWelfare",
+          "scalar"
+        ],
+        [
+          "Funding-price multiplier",
+          "/summary/referenceMultiplier",
+          "scalar"
+        ],
+        [
+          "Endogenous quote multiplier",
+          "/summary/dealerMultiplier",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-dealer-quote/run.py verify",
+      "assumption": "Committed quote, one active buyer, hard cap, and a prescribed legacy mark on the concession.",
+      "objection": "Competing dealers or different margin contracts could change the quote and mark sensitivities.",
+      "boundary": "Synthetic local feedback, with no claim about real market spreads or empirical stability."
     }
   ]
 }

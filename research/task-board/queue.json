@@ -289,7 +289,7 @@
     },
     {
       "id": "iii-b2-rights-settlement",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "mistral",
       "revision": "0e937b5321aed6bbcbedc673b38ce0b9f5f2b804",
       "depends": [],
@@ -307,12 +307,14 @@
       "assignment": "implementation",
       "prompt": "Implement the approved tiny pure numerical contract. Return plain Python source only.",
       "handoff": "Retain trial source in the internal worktree. Compare exact settlement results against an independent oracle.",
-      "class": "B"
+      "class": "B",
+      "localEvidence": "research/iii-b2-rights-and-liquidity-dossier.md",
+      "completionMethod": "verified local settlement after Mistral header timeout"
     },
     {
       "id": "iii-b2-dealer-quote-cash",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "super",
       "revision": "2a989ada10addc40dfd8a212939b2562f928636a",
       "depends": [],
@@ -329,12 +331,14 @@
       ],
       "assignment": "implementation",
       "prompt": "Implement only the small synthetic function. Return raw Python source only.",
-      "handoff": "Review source scope and compare to independent objective maximization and boundary fixtures."
+      "handoff": "Review source scope and compare to independent objective maximization and boundary fixtures.",
+      "localEvidence": "research/iii-b2-rights-and-liquidity-dossier.md",
+      "completionMethod": "verified local quote optimum after rejected Super VL candidate"
     },
     {
       "id": "iii-b2-rights-settlement-reference",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "lightning",
       "revision": "0e937b5321aed6bbcbedc673b38ce0b9f5f2b804",
       "depends": [],
@@ -351,7 +355,9 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Solve only the approved small synthetic Python contract. Return raw source without fences.",
-      "handoff": "Review the isolated source and compare exact payments against endpoint and vertex enumeration."
+      "handoff": "Review the isolated source and compare exact payments against endpoint and vertex enumeration.",
+      "localEvidence": "research/iii-b2-rights-and-liquidity-dossier.md",
+      "completionMethod": "verified local reference after Lightning output cap"
     }
   ]
 }

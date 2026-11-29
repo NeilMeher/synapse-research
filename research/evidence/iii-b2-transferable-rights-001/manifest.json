@@ -1,0 +1,27 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "0e937b5321aed6bbcbedc673b38ce0b9f5f2b804",
+    "sha256": {
+      "protocol.json": "b1ede97da30bf1f706d970a68b4d1ccc5314cb5b46e1196a55359c2250327e5f",
+      "protocol.md": "37cdf1e1d65f2f8c01e94154ccee527fd8ad9664e056a7cfb4bd94612b7d9a46",
+      "worker-contract.md": "78dff1b7d212c8d4305cb86a2706114f90a3a7705ff434e6e99f51898b6af66b"
+    }
+  },
+  "id": "iii-b2-transferable-rights-001",
+  "inherited": {
+    "revision": "42d07dfb04eda63567808435739ffa1ab7593aae",
+    "sha256": {
+      "research/iii-b2-hard-collateral/run.py": "fdc62eafc271c05cdd2e7296b369ab8d3eadce87efd727b004459219046358cc",
+      "research/iii-b2-strategic-call/market.py": "a2623a2c326e4c071fc37b197be98b1d622c73264e8af34839dd64aac1090a9f",
+      "research/iii-b2-strategic-call/reference.py": "220fdf2c6fb4ab5962955b891dff74b796965dac81a04b320a2d90ff42a9d01b"
+    }
+  },
+  "outputs": {
+    "results.json": {
+      "bytes": 133183,
+      "sha256": "9dde916498bb478d7eaaa994ff9a8f2ae310174497cf0c489e025215d4def39e"
+    }
+  },
+  "sourceSha256": "4677d68ad7534a595cb0a33337b23f2112425b1a08fadb8d2cd290c0beb5ebf5"
+}

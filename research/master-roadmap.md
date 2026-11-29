@@ -1,4 +1,4 @@
-# SYNAPSE master research roadmap · version 4
+# SYNAPSE master research roadmap · version 5
 
 This file is the authoritative programme sequence reconciled with the final master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
 
@@ -11,7 +11,7 @@ This file is the authoritative programme sequence reconciled with the final mast
 | III-C.3 domestic production ledger | Experiment executed. Locally implemented and independently reconciled. | Keep empirical mapping linked to the earlier ARTHA evidence. The separately approved Mistral proposal remains queued for independent capability verification when trial and smoke gates pass. |
 | III-C.4 workload scheduling | Experiment executed and independently verified. | Preserve the cut conditions, matched deadline comparisons and nonanticipating benchmark. |
 | III-C.5 integrated decisions | Bounded scope complete. v1.11.0 publicly verified. External academic review pending. | Preserve released evidence and prepare an external review package at Programme IV. |
-| III-B.2 dynamic financial systems | Soft and hard funding cases frozen, executed and independently replayed. | Compare a rights reallocation or alternative clearing rule, then examine private inference, strategic adoption and identification. |
+| III-B.2 dynamic financial systems | Soft and hard funding, bilateral rights pricing and dealer quote cases independently replayed. | Introduce costly technology entry and withdrawal under matched dealer institutions, then connect signal dependence and private price inference to multi-period funding. |
 | III-D historical and empirical economics | Existing descriptive evidence and a failed corridor identification gate. | Reconcile geography, units, timing and comparators. Close descriptively if linkage remains infeasible. |
 | III-E architecture of artificial cognition | Existing functional and archival studies, with advanced investigation pending. | Freeze capable-model measurement before any targeted replication. Separate claims about behavior from experience and check human ethics before participant research. |
 | III-F epistemology and scientific discovery | Existing finite and adaptive evidence. Claim-specific adequacy pending. | Equal-budget matched sentinel and omitted-mechanism validation. Distinguish false acceptance and withholding. |
@@ -20,7 +20,7 @@ This file is the authoritative programme sequence reconciled with the final mast
 
 ## Next executable research decision
 
-Preserve v1.11.0 at `f7c0aa5`. The [hard-collateral dossier](iii-b2-hard-collateral-dossier.md) compares matched one-sided stability under fixed rights. Next freeze a clearing rule that prices reallocation. Compare how an explicit scarcity mark affects both allocation and legacy funding before adding private beliefs or technology entry.
+Preserve v1.11.0 at `f7c0aa5`. Use the [rights and liquidity dossier](iii-b2-rights-and-liquidity-dossier.md) for the next tranche. Freeze a small entry-and-withdrawal game where technology acquisition changes the private value of information, with adoption costs and dealer pricing held explicit. Keep strategic choices, correlated errors and cash effects separate before combining them.
 
 ## Final directive governance
 
