@@ -8,6 +8,7 @@ import {fileURLToPath} from "node:url";
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
+const claimCount = JSON.parse(readFileSync(new URL("../research/claim-ledger.json", import.meta.url), "utf8")).claims.length;
 const mime = new Map([["html", "text/html"], ["mjs", "text/javascript"], ["css", "text/css"], ["json", "application/json"], ["md", "text/plain"]]);
 const server = createServer((request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname;
@@ -553,12 +554,22 @@ try {
       await page.locator("#catalogue-direction").selectOption("Inconclusive");
       assert.deepEqual(await page.locator("#studies article:not([hidden]) h2").allTextContents(),["CONVERGENCE","NOESIS"]);
       await page.getByRole("link",{name:"Explore the claim ledger"}).click();
-      await page.locator("#claims-count").filter({hasText:"20 claims"}).waitFor();
+      await page.locator("#claims-count").filter({hasText:new RegExp("^" + claimCount + " claims$")}).waitFor();
       await page.locator("#claim-lab option[value='ARTHA']").waitFor({state:"attached"});
       await page.locator("#claim-lab").selectOption("ARTHA");
-      assert.match(await page.locator("#claim-results article:not([hidden])").textContent(),/59\.59%/);
+      assert.match(await page.locator("#artha-capped-bundle:not([hidden])").textContent(),/59\.59%/);
       await page.locator("#claim-class").selectOption("F");
       assert.match(await page.locator("#claims-count").textContent(),/0 claims/);
+      await page.locator("#claim-class").selectOption("C");
+      await page.locator("#claim-lab").selectOption("NEXUS");
+      const temporalClaim = page.locator("#nexus-temporal-service-and-investment:not([hidden])");
+      assert.deepEqual(await temporalClaim.locator("dd").allTextContents(), ["3","6","37/8","7/2"]);
+      if (width === 1440) {
+        const archive = await temporalClaim.getByRole("link",{name:"Archive",exact:true}).getAttribute("href");
+        const response = await page.request.get(new URL(archive,base).href);
+        assert.ok(response.ok());
+        assert.equal((await response.json()).summary.disjointBlindChoices, 6);
+      }
       const indexResponse=page.waitForResponse(new URL("data/research-index.json",base).href);
       assert.equal((await page.goto(new URL("knowledge.html?q=electrification",base).href)).status(),200);
       const searchIndex=await indexResponse;
