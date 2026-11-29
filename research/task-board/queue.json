@@ -406,6 +406,28 @@
       "handoff": "Use only internally. Review scope and compare to exact weighted histories and repeated quote fixtures.",
       "localEvidence": "research/iii-b2-adoption-and-inference-dossier.md",
       "completionMethod": "verified local joint-likelihood reference after GLM header timeout"
+    },
+    {
+      "id": "iii-b2-wealth-settlement",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "lightning",
+      "revision": "82b952bd7213d4ffae9c695881dba35aa9d17d2e",
+      "depends": [],
+      "purpose": "Independently check two trader cash settlements including negative payoff and acquisition fees.",
+      "specification": "research/iii-b2-endogenous-wealth/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-wealth-settlement.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 2048,
+      "models": [
+        "lightning"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Implement only the approved small synthetic exact-arithmetic function. Raw Python source only.",
+      "handoff": "Keep NVIDIA trial output internal. Independently review accepted source against signed payoff and fee fixtures."
     }
   ]
 }
