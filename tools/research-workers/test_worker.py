@@ -70,7 +70,9 @@ class WorkerChecks(unittest.TestCase):
             with patch.multiple(worker,ROOT=repo,LOCAL=local,BOARD=board), patch.object(
                 worker,"hosted",return_value=(fake,{"model":"test-double","requests":0})
             ) as call:
-                worker.put(local/"reports/smoke-lightning.json",[{"passed":True}])
+                worker.put(local/"reports/smoke-lightning.json",[
+                    {"passed":True,"model":worker.MODELS["lightning"],"requests":1}
+                ])
                 result=worker.execute(task,{task["id"]:task})
                 self.assertEqual(result["state"],"awaiting scientific review",result)
                 self.assertFalse((repo/task["allowed"]).exists())
@@ -78,6 +80,7 @@ class WorkerChecks(unittest.TestCase):
                 self.assertEqual(result["changedFiles"],[task["allowed"]])
                 state,record=worker.task_state(task)
                 record["state"]="automated checks pending"
+                record["runs"].append({"requests":1,"retryUntil":time.time()+600})
                 worker.put(state,record)
                 checked=worker.execute(task,{task["id"]:task},resume=True)
                 self.assertEqual(checked["candidateSHA256"],result["candidateSHA256"])

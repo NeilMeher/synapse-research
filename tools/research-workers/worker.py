@@ -371,18 +371,11 @@ def execute(task, tasks, resume=False):
         raise Blocked("Task has no executable approval")
     if any(task_state(tasks[x])[1]["state"] not in ("approved","completed") for x in task["depends"]):
         raise Blocked("Task dependencies are incomplete")
-    if task["worker"]!="local":
-        check_provider_cooldown()
-        smoke=LOCAL/"reports"/f"smoke-{task['worker']}.json"
-        if not smoke.exists() or not any(r.get("passed") is True for r in read(smoke)):
-            raise Blocked("This model needs a passing synthetic smoke check")
     current = state["state"]
     if current!="ready for worker" and not (resume and current in ("blocked","in progress","automated checks pending")):
         raise Blocked("Task is already running, checked, or needs explicit resume")
     if not (1<=task["maxRuns"]<=2 and 1<=task["timeoutSeconds"]<=90):
         raise Blocked("Task is outside the execution budget")
-    if (state["runs"] and state["runs"][-1].get("retryUntil",0)>time.time()):
-        raise Blocked("Provider cooldown is still in effect")
     if git("rev-parse",task["revision"]+"^{commit}") != task["revision"]:
         raise Blocked("Starting commit is not pinned")
     state.update(owner_fields)
@@ -401,8 +394,6 @@ def execute(task, tasks, resume=False):
         else:
             if task.get("external")!="synthetic" or task["worker"] not in MODELS or task["check"]!="units":
                 raise Blocked("This trial runner only approves the exact synthetic data fixture")
-            if len(state["runs"])>=task["maxRuns"]:
-                raise Blocked("Per-task run budget exhausted")
             work, branch = worktree(task)
             target = safe_target(work,task["allowed"])
             actual=git("status","--porcelain","--untracked-files=all",cwd=work).splitlines()
@@ -414,6 +405,11 @@ def execute(task, tasks, resume=False):
                     raise Blocked("A candidate already exists")
                 verify_units(source,target.read_text(encoding="utf-8"))
             else:
+                check_provider_cooldown()
+                if not has_smoke(task["worker"]):
+                    raise Blocked("This model needs a passing synthetic smoke check")
+                if len(state["runs"])>=task["maxRuns"]:
+                    raise Blocked("Per-task run budget exhausted")
                 state["runs"].append({"kind":"assistant-development","stage":"started","requests":"pending"})
                 put(path,state)
                 response, report = hosted(task["worker"],task["prompt"]+"\n"+json.dumps(source),task["timeoutSeconds"])
@@ -442,6 +438,24 @@ def execute(task, tasks, resume=False):
         state["blocker"]=str(error) if isinstance(error,Blocked) else type(error).__name__
     put(path,state)
     return state
+
+
+def has_smoke(role):
+    path=LOCAL/"reports"/f"smoke-{role}.json"
+    return path.exists() and any(
+        run.get("passed") is True and isinstance(run.get("model"),str)
+        and run["model"]==MODELS.get(role) and run.get("requests")==1
+        for run in read(path)
+    )
+
+
+def is_runnable(task,tasks):
+    return (
+        task_state(task)[1]["state"]=="ready for worker"
+        and all(task_state(tasks[x])[1]["state"] in ("approved","completed") for x in task["depends"])
+        and (task["worker"]=="local" or task["worker"] in MODELS
+             and provider_cooldown()<=time.time() and has_smoke(task["worker"]))
+    )
 
 
 def main():
@@ -497,16 +511,8 @@ def main():
             for t in tasks.values():
                 if len(value)>=2:
                     break
-                if task_state(t)[1]["state"]!="ready for worker" or any(
-                    task_state(tasks[x])[1]["state"] not in ("approved","completed") for x in t["depends"]
-                ):
+                if not is_runnable(t,tasks):
                     continue
-                if t["worker"]!="local":
-                    probe=LOCAL/"reports"/f"smoke-{t['worker']}.json"
-                    if provider_cooldown()>time.time() or not probe.exists() or not any(
-                        r.get("passed") is True for r in read(probe)
-                    ):
-                        continue
                 result=execute(t,tasks)
                 value.append({"id":t["id"],"state":result["state"]})
                 if result["state"]=="blocked":
@@ -515,8 +521,7 @@ def main():
     else:
         task=tasks.get(args.name) if args.name else None
         if action=="next":
-            task=next((t for t in tasks.values() if task_state(t)[1]["state"]=="ready for worker"
-                       and all(task_state(tasks[x])[1]["state"] in ("approved","completed") for x in t["depends"])),None)
+            task=next((t for t in tasks.values() if is_runnable(t,tasks)),None)
         if task is None:
             raise Blocked("No matching approved task")
         if action=="show":
