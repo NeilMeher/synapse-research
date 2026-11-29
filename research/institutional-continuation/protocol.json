@@ -1,0 +1,187 @@
+{
+  "id": "institutional-continuation-game-001",
+  "evidence": "A",
+  "stage": "exact",
+  "periods": 2,
+  "budget": 1,
+  "tolerance": 1e-10,
+  "prior": "1/2",
+  "discount": "3/4",
+  "effortCost": 1,
+  "advance": 1,
+  "price": 3,
+  "initialValue": 3,
+  "deliveryValue": 7,
+  "delivery": {
+    "shirk": [
+      "1/4",
+      "3/4"
+    ],
+    "work": [
+      "1/2",
+      "1"
+    ]
+  },
+  "buyer1": {
+    "cash": 12,
+    "price": 3,
+    "cost": 1,
+    "value": [
+      0,
+      "14/5"
+    ]
+  },
+  "buyer2": {
+    "cash": 16,
+    "price": 16,
+    "cost": 16,
+    "value": [
+      0,
+      34
+    ]
+  },
+  "sellerCash": 0,
+  "accuracy": {
+    "T": "9/10",
+    "E": "3/4"
+  },
+  "opportunityCost": "1/4",
+  "tie": {
+    "seller": "shirk",
+    "buyer": "decline"
+  },
+  "primary": [
+    "none",
+    "transit",
+    "effort"
+  ],
+  "cases": [
+    {
+      "id": "none",
+      "channel": "none"
+    },
+    {
+      "id": "transit",
+      "channel": "T"
+    },
+    {
+      "id": "effort",
+      "channel": "E",
+      "announced": true,
+      "rule": "report"
+    },
+    {
+      "id": "transit-announced",
+      "channel": "T",
+      "announced": true
+    },
+    {
+      "id": "transit-chance",
+      "channel": "T",
+      "accuracy": "1/2"
+    },
+    {
+      "id": "transit-copy",
+      "channel": "T",
+      "copy": true
+    },
+    {
+      "id": "effort-no-incentive",
+      "channel": "E",
+      "announced": true
+    },
+    {
+      "id": "effort-unannounced",
+      "channel": "E"
+    },
+    {
+      "id": "effort-no-commitment",
+      "channel": "E",
+      "announced": true,
+      "promise": "report"
+    },
+    {
+      "id": "effort-chance",
+      "channel": "E",
+      "announced": true,
+      "rule": "report",
+      "accuracy": "1/2"
+    },
+    {
+      "id": "effort-discount-tie",
+      "channel": "E",
+      "announced": true,
+      "rule": "report",
+      "discount": "1/2"
+    },
+    {
+      "id": "effort-low-patience",
+      "channel": "E",
+      "announced": true,
+      "rule": "report",
+      "discount": "1/4"
+    },
+    {
+      "id": "effort-no-capital",
+      "channel": "E",
+      "announced": true,
+      "rule": "report",
+      "advance": 0,
+      "price": 2,
+      "escrow": true
+    },
+    {
+      "id": "effort-seller-capital",
+      "channel": "E",
+      "announced": true,
+      "rule": "report",
+      "advance": 0,
+      "price": 2,
+      "sellerCash": 1,
+      "escrow": true
+    },
+    {
+      "id": "effort-cannot-withhold",
+      "channel": "E",
+      "announced": true,
+      "promise": "report",
+      "buyer1Value": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "delivery-covenant",
+      "channel": "none",
+      "rule": "delivery"
+    },
+    {
+      "id": "delivery-higher-price",
+      "channel": "none",
+      "rule": "delivery",
+      "price": 4
+    },
+    {
+      "id": "transit-wrong-prior",
+      "channel": "T",
+      "buyer2Prior": "9/10"
+    },
+    {
+      "id": "none-wrong-prior",
+      "channel": "none",
+      "buyer2Prior": "9/10"
+    },
+    {
+      "id": "transit-costly",
+      "channel": "T",
+      "opportunityCost": 5
+    },
+    {
+      "id": "effort-costly",
+      "channel": "E",
+      "announced": true,
+      "rule": "report",
+      "opportunityCost": 5
+    }
+  ]
+}
