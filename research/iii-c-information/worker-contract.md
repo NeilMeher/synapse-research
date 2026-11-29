@@ -1,0 +1,7 @@
+# III-C exact one-look decision kernel
+
+Return plain Python source defining a pure numerical solve(data) at module scope. The standard-library fractions.Fraction is permitted. No files, tools, network, external dependencies, or examples.
+
+The input dict has exactly the keys prior, payoffs, likelihoods. prior is a nonempty list of nonnegative rational strings summing to one. payoffs is a nonempty dict mapping action names to lists of signed rational strings, one per state in prior order. likelihoods is a nonempty dict mapping signal names to lists of rational strings in that same state order. At each state the likelihoods are nonnegative and sum to one. Inputs use canonical integer strings or fractions with a positive denominator. Keep the input unchanged.
+
+For blind commitment, maximize the prior mean payoff. For observed signals, maximize the unnormalized joint expected payoff separately at every positive-mass signal and sum those maxima. Return exactly {"blindValue": rational string, "signalValue": rational string, "evsi": rational string, "blindActions": [sorted action names tied at the optimum], "signalActions": {signal: [sorted action names tied at that signal]}}. For a zero-mass signal return an empty list. Encode reduced rational values as strings with no /1. Reject invalid shapes, probabilities, numbers and mismatched lengths with ValueError. Use exact arithmetic throughout. Return source only.

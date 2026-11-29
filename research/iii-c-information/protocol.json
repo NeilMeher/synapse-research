@@ -1,0 +1,63 @@
+{
+  "id": "iii-c-imperfect-information-001",
+  "sourceRevision": "164c9c3c9bdc81421700bff98d30e1daa28373ee",
+  "sourceResultsSha256": "7e6f395b1821fa60d646d344e34859740e309b3e8fc50968afbf39bc07051107",
+  "target": "ample/ample/high",
+  "accuracies": [
+    "1/2",
+    "3/4",
+    "9/10",
+    "21/23",
+    "11/12",
+    "19/20",
+    "22/23",
+    "24/25",
+    "39/40",
+    "49/50",
+    "1"
+  ],
+  "fees": [
+    "0",
+    "1/8",
+    "1/4",
+    "3/8",
+    "1/2"
+  ],
+  "controls": [
+    "concurrency",
+    "full_revelation"
+  ],
+  "counterexample": {
+    "prior": [
+      "1/2",
+      "1/2"
+    ],
+    "payoffs": {
+      "hold": [
+        "0",
+        "0"
+      ],
+      "risky": [
+        "-2",
+        "4"
+      ]
+    },
+    "added": {
+      "sure": [
+        "3",
+        "3"
+      ]
+    },
+    "accuracy": "3/4",
+    "negative_investment_payoffs": {
+      "hold": [
+        "0",
+        "0"
+      ],
+      "buy": [
+        "-2",
+        "-1"
+      ]
+    }
+  }
+}
