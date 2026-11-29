@@ -1,0 +1,40 @@
+{
+  "id": "iii-c-supplier-dependence-001",
+  "uptime": "3/4",
+  "jointUptime": [
+    "1/2",
+    "9/16",
+    "5/8",
+    "11/16",
+    "3/4"
+  ],
+  "premiums": [
+    "0",
+    "1/2",
+    "1"
+  ],
+  "alternativeQuality": [
+    "1",
+    "1/2"
+  ],
+  "baseDeliveredCost": "3",
+  "failedDeposit": "1",
+  "revenue": {
+    "diminishing": [
+      "6",
+      "9"
+    ],
+    "linear": [
+      "9/2",
+      "9"
+    ],
+    "complementary": [
+      "3",
+      "9"
+    ],
+    "downside": [
+      "1",
+      "2"
+    ]
+  }
+}
