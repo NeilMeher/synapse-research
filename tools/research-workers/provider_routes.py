@@ -12,7 +12,8 @@ BASE = {"openrouter":"https://openrouter.ai/api/v1", "nvidia":"https://integrate
 KEY = {"openrouter":"OPENROUTER_API_KEY", "nvidia":"NVIDIA_API_KEY"}
 KIMI_MODEL = "moonshotai/kimi-k3.1-pro"
 MISTRAL_MODEL = "mistralai/mistral-large-4-1t-a52b"
-MISTRAL_PROFILES = {"smoke":("none",1024),"units":("none",2048),"proposal":("high",4096)}
+MISTRAL_PROFILES = {"smoke":("none",1024),"units":("none",2048),
+                    "proposal":("high",4096),"proposal-direct":("none",2048)}
 ROUTES = {
     "openrouter":{
         "ultra":("nvidia/nemotron-3-ultra-550b-a55b:free","nvidia"),

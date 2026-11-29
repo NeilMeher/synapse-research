@@ -286,6 +286,28 @@
       "assignment": "implementation",
       "prompt": "Implement the approved pure synthetic exact interface. Return raw Python source only, no fences.",
       "handoff": "Keep direct NVIDIA trial output in the internal isolated worktree. Independently check the cash accounts before any acceptance."
+    },
+    {
+      "id": "iii-b2-rights-settlement",
+      "state": "ready for worker",
+      "worker": "mistral",
+      "revision": "0e937b5321aed6bbcbedc673b38ce0b9f5f2b804",
+      "depends": [],
+      "purpose": "Implement the exact payment for a fixed bilateral right transfer under escrow.",
+      "specification": "research/iii-b2-transferable-rights/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-rights-settlement.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 2048,
+      "models": [
+        "mistral"
+      ],
+      "assignment": "implementation",
+      "prompt": "Implement the approved tiny pure numerical contract. Return plain Python source only.",
+      "handoff": "Retain trial source in the internal worktree. Compare exact settlement results against an independent oracle.",
+      "class": "B"
     }
   ]
 }

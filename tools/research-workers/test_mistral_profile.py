@@ -25,7 +25,7 @@ def reply():
 
 class MistralProfileChecks(unittest.TestCase):
     def test_documented_profile_uses_only_approved_text_controls(self):
-        for task_kind, reason, cap in (("smoke","none",1024),("units","none",2048),("proposal","high",4096)):
+        for task_kind, reason, cap in (("smoke","none",1024),("units","none",2048),("proposal","high",4096),("proposal-direct","none",2048)):
             self.assertEqual(worker.output_budget("nvidia",task_kind,"mistral"),cap)
             body = provider_routes.payload("nvidia",MODEL,None,worker.SYNTHETIC_SMOKE,cap,task_kind=task_kind)
             expected={"model":MODEL,"messages":[{"role":"user","content":[

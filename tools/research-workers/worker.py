@@ -39,7 +39,7 @@ SYNTHETIC_SMOKE = (
     'Do not read or write any file, call a tool, or claim that tests were run.\n'
     '{"width":7,"height":6,"code":"public-fixture"}'
 )
-TOKEN_BUDGET = {"smoke":1024,"units":4096,"proposal":8192}
+TOKEN_BUDGET = {"smoke":1024,"units":4096,"proposal":8192,"proposal-direct":2048}
 ROLLING_LIMITS = {"openrouter": (12,4), "nvidia": (30,5)}  # (24-hour, minute), local checkout limits.
 KIMI_RETEST_TIMEOUT = 85
 BASELINE = (
@@ -583,6 +583,7 @@ def candidate_contract(task):
         "iii-c-temporal-cuts":"research/iii-c-temporal/worker-contract.md",
         "iii-b2-symmetric-call":"research/iii-b2-strategic-call/worker-contract.md",
         "iii-b2-cap-cash":"research/iii-b2-hard-collateral/worker-contract.md",
+        "iii-b2-rights-settlement":"research/iii-b2-transferable-rights/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path
@@ -650,13 +651,16 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
                 raise Blocked("No approved model with a passing smoke and a distinct counterpart family")
     if model_role is not None:
         prompt,check,checks=candidate_contract(task)
-        output_limit=output_budget(provider,task["check"],model_role)
+        task_kind=task["check"]
+        if provider=="nvidia" and model_role=="mistral" and task["id"]=="iii-b2-rights-settlement":
+            task_kind="proposal-direct"
+        output_limit=output_budget(provider,task_kind,model_role)
         requested=task.get("outputTokens",output_limit)
         if type(requested) is not int or not 1024<=requested<=8192:
             raise Blocked("Invalid output budget in the approved task board")
         output_limit=min(output_limit,requested)
         timeout=min(task["timeoutSeconds"],60) if task["check"]=="units" else task["timeoutSeconds"]
-        profile=request_profile(provider,model_role,prompt,output_limit,timeout,task_kind=task["check"])
+        profile=request_profile(provider,model_role,prompt,output_limit,timeout,task_kind=task_kind)
         if not preserved:
             if len(state["runs"])>=task["maxRuns"]:
                 raise Blocked("Per-task run budget exhausted")
@@ -692,7 +696,7 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
                 state["runs"].append(started)
                 put(path,state)
                 response,report=hosted(model_role,prompt,timeout,provider,trial_only,output_limit,
-                                       task_kind=task["check"])
+                                       task_kind=task_kind)
                 state["runs"][-1]={**started,"stage":"returned","finishedEpoch":time.time(),**report}
                 put(path,state)
                 if response is None:
