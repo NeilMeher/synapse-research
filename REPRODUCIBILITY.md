@@ -288,3 +288,7 @@ The study commands compare frozen Git bytes, recompute exact references and repl
 ## III-C temporal dispatch and investment
 
 Run `python -B research/iii-c-temporal/run.py verify` in a Git checkout with the frozen revision in history. It compares cuts with explicit unit assignments, expected-return dispatch with direct enumeration, signal optimization with posterior policy enumeration, and the frozen archive bytes and source digests. No credentials or new responses are needed. [Frozen protocol](research/iii-c-temporal/protocol.md) · [Manifest](research/evidence/iii-c-temporal-investment-001/manifest.json)
+
+## III-B.2 strategic soft-funding call
+
+Run `python -B research/iii-b2-strategic-call/run.py verify` with its freeze commit in Git history. The exact comparison recomputes both optimization paths, cash transfer closure, 40 market cases, 308 unilateral deviations and 12 capital trajectories. The archived bytes require no provider connection. [Dossier](research/iii-b2-strategic-dossier.md)

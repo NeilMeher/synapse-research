@@ -48,3 +48,7 @@ The 16 leading claims now resolve to machine-checked archive fields. Thirteen ve
 ## III-C physical economics
 
 The temporal service case is synthetic C. A cut proof and independent unit allocation verify the deadline mechanism. Independent posterior policy enumeration and two producer-ledger solutions verify the integrated comparison. The bounded technical release and later academic review are distinct gates. [Scientific dossier](iii-c-temporal-dossier.md) · [Programme gates](master-roadmap.md)
+
+## First III-B.2 soft-funding comparison
+
+Evidence C. Independently derived active sets match strategic and efficient allocation. Exact series verifies local derivatives. Known limits are one-sided demand, public edges, and no hard funding cap. Remains a local research checkpoint pending a broader financial release. [Dossier](iii-b2-strategic-dossier.md)

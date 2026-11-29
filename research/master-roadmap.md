@@ -1,4 +1,4 @@
-# SYNAPSE master research roadmap · version 2
+# SYNAPSE master research roadmap · version 3
 
 This file is the authoritative programme sequence reconciled with the final master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
 
@@ -10,8 +10,8 @@ This file is the authoritative programme sequence reconciled with the final mast
 | III-C.2 supplier dependence | Experiment executed. Independently verified for matched uptime and fixed two-rack order size. | Transfer only the validated delivery and cost accounts to a matched physical scenario. |
 | III-C.3 domestic production ledger | Experiment executed. Locally implemented and independently reconciled. | Keep empirical mapping linked to the earlier ARTHA evidence. The separately approved Mistral proposal remains queued for independent capability verification when trial and smoke gates pass. |
 | III-C.4 workload scheduling | Experiment executed and independently verified. | Preserve the cut conditions, matched deadline comparisons and nonanticipating benchmark. |
-| III-C.5 integrated decisions | Bounded science verified, scoped release candidate v1.11.0. External academic review pending. | Verify GitHub Actions, the deployed revision and public evidence hashes. |
-| III-B.2 dynamic financial systems | Next major investigation after III-C. | Freeze optimizing order submission and dealer funding with independent stability and welfare checks. Keep field and AI attribution behind identification gates. |
+| III-C.5 integrated decisions | Bounded scope complete. v1.11.0 publicly verified. External academic review pending. | Preserve released evidence and prepare an external review package at Programme IV. |
+| III-B.2 dynamic financial systems | First strategic soft-funding call frozen, executed and independently replayed. | Introduce a binding dealer collateral cap with a lawful clearing rule, then check one-sided dynamics and transfer closure. Private inference, adoption and identification are later gates. |
 | III-D historical and empirical economics | Existing descriptive evidence and a failed corridor identification gate. | Reconcile geography, units, timing and comparators. Close descriptively if linkage remains infeasible. |
 | III-E architecture of artificial cognition | Existing functional and archival studies, with advanced investigation pending. | Freeze capable-model measurement before any targeted replication. Separate claims about behavior from experience and check human ethics before participant research. |
 | III-F epistemology and scientific discovery | Existing finite and adaptive evidence. Claim-specific adequacy pending. | Equal-budget matched sentinel and omitted-mechanism validation. Distinguish false acceptance and withholding. |
@@ -20,7 +20,7 @@ This file is the authoritative programme sequence reconciled with the final mast
 
 ## Next executable research decision
 
-After the intended III-C release revision and deployment match, begin III-B.2. Reuse the frozen III-B.1 study as a static comparator. Define an endogenous order choice and a dealer's inventory and funding rule before solving a local stability condition. Keep state measurement distinct from information that changes orders and transaction prices. Require no-feedback, unbound funding, stabilizing and destabilizing cases under matched primitive shocks. Keep empirical and AI-attribution statements behind separate identification gates.
+Preserve the verified III-C release at `f7c0aa5`. For III-B.2 the [first funding dossier](iii-b2-strategic-dossier.md) provides the exact unbound comparison. Next add a hard dealer funding cap and explicit clearing or rationing. Register matched unbound, binding and boundary cases. Verify payments, executed quantities, dealer capital, one-sided local stability and welfare before adding private beliefs or technology entry. Keep empirical and AI attribution behind separate identification gates.
 
 ## Final directive governance
 

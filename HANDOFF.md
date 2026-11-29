@@ -273,3 +273,7 @@ The first batch verified the imperfect-information, matched-supplier and domesti
 ## III-C temporal and integrated verification
 
 Use `python -B research/iii-c-temporal/run.py verify`. Freeze `ed87fcf2f314b650b29e1ca46bcc26c3156b8ccb`. Exact archive SHA-256 `704ae6e907ebffc76de1b3ea5358fcb0ee94caef82ffec60c8255770721c8db7`. No provider is required to replay. Continue from the [release gate and III-B.2 entry](research/master-roadmap.md).
+
+## Public III-C and local III-B.2
+
+Public v1.11.0 is `f7c0aa54e2eaf96edaf0dc0dd7ca5b499c5c5ed0`, with both jobs successful in [Actions run 46289400146](https://github.com/NeilMeher/synapse-research/actions/runs/46289400146). Four public III-C manifests and result digests match local archives. The local branch `codex/iii-b2-strategic-market` froze at `83e3817f8a3b381260ac1e714880104f1da2e21b`. Run `python -B research/iii-b2-strategic-call/run.py verify`. Result SHA-256 `b2a311a02307bf92977299c41d8495164e25a550538a42215d12ef1d25cb2f1b`. Continue with the hard dealer-cap comparison in the [financial dossier](research/iii-b2-strategic-dossier.md).

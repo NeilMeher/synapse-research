@@ -104,3 +104,7 @@ The first batch gives exact constrained-commitment controls for information, sup
 ## Programme III-C temporal extension
 
 Classical integral flow supplies exact feasibility and the marginal bottleneck condition. The application compares monetary payoffs and order selection with identical information and physical states under temporal and aggregate service. Six exact reversals include increases and decreases in ordered hardware. Gross signal gains and budget contractions are separately measurable in the synthetic scope. The contribution is applied and locally verified. [Dossier](research/iii-c-temporal-dossier.md)
+
+## First III-B.2 funding tranche
+
+The exact potential and funding feedback use established tools. At a matched auction anchor, a prescribed concession-sensitive legacy book increases the capital return multiplier while fixed depth removes that feedback. The nonlinear boundary attracts from one side and repels from the other. This local synthetic comparison has no field or standalone novelty claim. [Dossier](research/iii-b2-strategic-dossier.md)

@@ -416,6 +416,43 @@
       "assumption": "Homogeneous interruptible integer GPU-hours, one date-zero irreversible order, fixed prices and known distributions.",
       "objection": "A nonanticipating schedule with uncertain future capacity may earn less than the foresight benchmark.",
       "boundary": "Synthetic credit and throughput comparison. No field estimates of project returns, price effects or welfare."
+    },
+    {
+      "id": "reflex-strategic-funding-local-stability",
+      "lab": "REFLEX",
+      "class": "C",
+      "status": "Verified exact model",
+      "study": "iii-b2-strategic-call-001",
+      "archive": "research/evidence/iii-b2-strategic-call-001/results.json",
+      "report": "research/iii-b2-strategic-dossier.md",
+      "protocol": "research/iii-b2-strategic-call/protocol.md",
+      "claim": "In the registered one-sided strategic call, higher exposure to an endogenous price concession moves the capital return from locally attracting to repelling. Matched fixed depth remains attracting.",
+      "metrics": [
+        [
+          "Stable derivative",
+          "/summary/stableSlope",
+          "scalar"
+        ],
+        [
+          "Unstable derivative",
+          "/summary/unstableSlope",
+          "scalar"
+        ],
+        [
+          "Fixed-depth derivative",
+          "/summary/matchedFixedDepthSlope",
+          "scalar"
+        ],
+        [
+          "Boundary second derivative",
+          "/summary/boundaryCurvature",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-b2-strategic-call/run.py verify",
+      "assumption": "Two optimizing buyers, soft convex dealer funding cost, public valuation and a prescribed legacy collateral rule.",
+      "objection": "If price does not enter the legacy collateral mark, this channel is absent. Hard constraints can add nonsmooth behavior.",
+      "boundary": "Synthetic reference anchor and local derivatives. No market crash, live price implication or field attribution."
     }
   ]
 }

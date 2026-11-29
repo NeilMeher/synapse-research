@@ -314,3 +314,7 @@ Three frozen exact studies now cover imperfect verification, matched supplier fa
 ## Programme III-C temporal service
 
 Protocol `ed87fcf` and the independent verifier reconcile 48 schedules and 72 investment cases. Aggregate time pooling yields three false positives and six investment choice reversals. One free Super VL proposal failed the valid empty-input test and is preserved. NVIDIA trial was at 4/4 requests. Scope, bounds, and the publication gate are in the [temporal dossier](research/iii-c-temporal-dossier.md).
+
+## Verified release and first III-B.2 tranche
+
+v1.11.0 is published and Pages serves the exact release commit. The separately branched III-B.2 exact call finds local multipliers 1/2, 1 and 3/2 under matched legacy exposure changes, and 1/2 in the high-exposure fixed-depth control. Independent active sets and quotient series agree, and accepted Super VL code is used for the symmetric cash subroutine. [Dossier](research/iii-b2-strategic-dossier.md) | [Master roadmap](research/master-roadmap.md)

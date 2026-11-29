@@ -240,7 +240,7 @@
     },
     {
       "id": "iii-b2-symmetric-call",
-      "state": "ready for worker",
+      "state": "completed",
       "class": "B",
       "worker": "super",
       "revision": "83e3817f8a3b381260ac1e714880104f1da2e21b",
@@ -258,7 +258,9 @@
       ],
       "assignment": "implementation",
       "prompt": "Implement the approved synthetic interface. Return raw Python source only, no fences.",
-      "handoff": "Verify the isolated proposal against the independently derived two-buyer equilibrium and exact cash closure."
+      "handoff": "Verify the isolated proposal against the independently derived two-buyer equilibrium and exact cash closure.",
+      "localEvidence": "research/iii-b2-strategic-dossier.md",
+      "completionMethod": "verified hosted implementation"
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "evidenceClass": "C exact synthetic scenario",
+  "freeze": {
+    "revision": "83e3817f8a3b381260ac1e714880104f1da2e21b",
+    "sha256": {
+      "research/iii-b2-strategic-call/protocol.json": "f631f9ea4051de2e0ee195f3a2c7a79cbf00f55423af189c8e059c0b26bf46eb",
+      "research/iii-b2-strategic-call/protocol.md": "be638e70099a588c70c1c81f849d84f4da7a2a25fce0e68e6521a5c8f3e297b7",
+      "research/iii-b2-strategic-call/worker-contract.md": "89a399d41fb11d2942cf30284ccbbd67c1ea42206025656280b25c6109b0dbfd"
+    }
+  },
+  "id": "iii-b2-strategic-call-001",
+  "outputs": {
+    "results.json": {
+      "bytes": 21214,
+      "sha256": "b2a311a02307bf92977299c41d8495164e25a550538a42215d12ef1d25cb2f1b"
+    }
+  },
+  "sourceSha256": {
+    "market.py": "a2623a2c326e4c071fc37b197be98b1d622c73264e8af34839dd64aac1090a9f",
+    "reference.py": "220fdf2c6fb4ab5962955b891dff74b796965dac81a04b320a2d90ff42a9d01b",
+    "run.py": "b2fbc9cc03af29580a61c8f3b83ee1d05178635794a3c579396b2429f98b88ee",
+    "symmetric.py": "c21602c37eecbc1a677efd7ab1d88068a52029f3aa0e4b49d7ce94555f1a1d14"
+  }
+}
