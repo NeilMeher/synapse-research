@@ -1,0 +1,14 @@
+{
+  "id": "axiom-institutional-contracts-003",
+  "evidence": "A",
+  "terms": {
+    "price": 4, "value": 8, "effortCost": 2, "transit": 0.75,
+    "secondPrice": 4, "secondValue": 8, "secondCost": 1, "secondTransit": 0.75,
+    "auditCost": 0.25, "buyerOutside": 0, "sellerOutside": 0
+  },
+  "initialCash": [0, 1, 2, 4],
+  "patience": [0, 0.5, 0.75, 1],
+  "accuracy": [0.6, 0.85, 0.95],
+  "advances": [0, 1, 2, 3, 4],
+  "rules": ["none", "always", "delivery", "audit", "lateAudit"]
+}

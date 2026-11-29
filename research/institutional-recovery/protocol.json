@@ -1,0 +1,40 @@
+{
+  "id": "institutional-selective-learning-003",
+  "evidence": "B",
+  "stage": "confirmatory",
+  "horizon": 6,
+  "prior": 0.44,
+  "highDelivery": 0.75,
+  "lowDelivery": 0.25,
+  "value": 12,
+  "price": 8,
+  "setup": 2,
+  "effort": 1,
+  "discount": 0.95,
+  "auditCost": 0.25,
+  "alpha": 0.35,
+  "tolerance": 1e-12,
+  "verificationTolerance": 1e-10,
+  "critical": 1.959963984540054,
+  "supportingFixtures": "research/institutional-recovery/contracts.json",
+  "scenarios": [
+    {"id": "recovering", "restore": 0.12, "fail": 0.05, "accuracy": 0.85, "worlds": 4096, "seed": 2142781973},
+    {"id": "static-type", "restore": 0, "fail": 0, "accuracy": 0.85, "worlds": 768, "seed": 934943677},
+    {"id": "rapid-recovery", "restore": 0.35, "fail": 0.05, "accuracy": 0.85, "worlds": 768, "seed": 316100723},
+    {"id": "uninformative", "restore": 0.12, "fail": 0.05, "accuracy": 0.5, "worlds": 768, "seed": 1520176881}
+  ],
+  "arms": ["trigger", "calendar", "maskedTrigger", "maskedCalendar", "noAudit", "passive"],
+  "primary": {"id": "timing", "scenario": "recovering", "outcome": "buyer", "terms": {"trigger": 1, "calendar": -1}},
+  "secondary": [
+    {"id": "maskedTiming", "scenario": "recovering", "outcome": "buyer", "terms": {"maskedTrigger": 1, "maskedCalendar": -1}},
+    {"id": "increment", "scenario": "recovering", "outcome": "buyer", "terms": {"trigger": 1, "calendar": -1, "maskedTrigger": -1, "maskedCalendar": 1}},
+    {"id": "timingWelfare", "scenario": "recovering", "outcome": "welfare", "terms": {"trigger": 1, "calendar": -1}},
+    {"id": "auditVsFreeChoice", "scenario": "recovering", "outcome": "buyer", "terms": {"trigger": 1, "noAudit": -1}},
+    {"id": "auditVsFreeChoiceWelfare", "scenario": "recovering", "outcome": "welfare", "terms": {"trigger": 1, "noAudit": -1}},
+    {"id": "falseExclusion", "scenario": "recovering", "outcome": "exclusion", "terms": {"trigger": 1, "calendar": -1}},
+    {"id": "restrictedTime", "scenario": "recovering", "outcome": "firstHighTrade", "terms": {"trigger": 1, "calendar": -1}},
+    {"id": "staticTiming", "scenario": "static-type", "outcome": "buyer", "terms": {"trigger": 1, "calendar": -1}},
+    {"id": "rapidTiming", "scenario": "rapid-recovery", "outcome": "buyer", "terms": {"trigger": 1, "calendar": -1}},
+    {"id": "nullInformation", "scenario": "uninformative", "outcome": "buyer", "terms": {"trigger": 1, "maskedTrigger": -1}}
+  ]
+}
