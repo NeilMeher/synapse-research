@@ -1,0 +1,22 @@
+{
+  "evidence_class": "C synthetic finite scenario",
+  "kernel_checks": {
+    "enumerated": 256,
+    "invalid": 12,
+    "upper_boundary": 1
+  },
+  "protocol_revision": "79d648ba50bbaecf61cc72aa4480f4f81d8e39cc",
+  "reference_policies": {
+    "both_sources": 15552,
+    "local_only": 256
+  },
+  "results_sha256": "7e6f395b1821fa60d646d344e34859740e309b3e8fc50968afbf39bc07051107",
+  "sha256": {
+    "capacity.py": "ebc417177774297b7add41ae97c21f1ac6482c79ca4d34b3fce51047fc5c95c7",
+    "protocol.json": "26d73d9fcf9e161d689b2b42e8b4708d39e424ac1035be965ed9d04bd6469dae",
+    "protocol.md": "c0e552fbbfb43190eee6c1d20855e82c16a683c7bd56dac6dd9977b48811e359",
+    "reference.py": "25ddf1f1393ffcfd7e65bef8471907ea43526f625d32af14df7e6bc12a65c6d5",
+    "study.py": "0f52e48f0350d53508e1bb58aff5396581274f4546021773dc77ca1c8d4b717a",
+    "verify.py": "9cee698fbaaf072796dbebcec5212be26eb331773975f14370b034a9732f12f0"
+  }
+}

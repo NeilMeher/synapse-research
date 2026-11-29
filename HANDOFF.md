@@ -261,3 +261,7 @@ The original pilot receipt returned HTTP 200 with a reported cost of $0. Indepen
 ## III-C finite investment completed locally
 
 The completed synthetic milestone has an exact backward-induction engine and a separate policy-enumeration reference. Verify both from the SYNAPSE checkout with `python -B research/investment-iii-c/verify.py`. The old blocked Ultra attempt is still visible through `worker.py review iii-c-investment-engine` and did not produce a candidate. Read the historical limits before dispatching a different approved task. Programme III-B.2 remains the next dedicated finance investigation. [Scientific review](research/investment-iii-c/review.md) · [Worker repair](research/worker-reports/worker-execution-repair.md)
+
+## Integrated III-C slice verified
+
+Run `python -B research/iii-c-integrated/verify.py` from the SYNAPSE checkout. The reviewed Super VL capacity implementation is integrated, and a separate reference reproduces the archived result. The next approved worker task is `iii-c-domestic-ledger`, with Mistral preferred after a live pass and GLM or MiniMax as alternatives. NVIDIA's rolling limit is shared. Review any new output and compare exact accounts before integration. Codex should handle the scientific choice of imperfect verification, partial delivery and supplier substitution under a separate specification. Preserve the exact cases and Programme III-B.2. [Results and limits](research/iii-c-integrated/review.md) · [Worker execution](research/worker-reports/final-activation.md)

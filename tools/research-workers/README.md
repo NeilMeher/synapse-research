@@ -64,3 +64,7 @@ python -B tools/research-workers/worker.py review iii-c-investment-engine
 For a future approved hosted task, `queue` stages checked proposals for scientific review. Each NVIDIA invocation selects at most one task. Override selection with `--model` followed by an allowlisted alias or exact API ID. All Nemotron aliases count as one family across providers.
 
 For an open, blocked task, inspect its receipt using `review TASK`. After the defect is addressed, use `resume TASK --provider openrouter --model ultra` if that model is permitted by the task. A second launch requires a changed request profile and remains subject to the original attempt cap. Pending worktrees and receipts remain available for review. Clear the session key when finished with `Remove-Item Env:OPENROUTER_API_KEY` or `Remove-Item Env:NVIDIA_API_KEY`. [Repair details](../../research/worker-reports/worker-execution-repair.md)
+
+## Integrated III-C queue
+
+The Super VL capacity kernel is complete and prospectively verified. Run `python -B research/iii-c-integrated/verify.py` to recheck the exact archive. The bounded queue still holds `iii-c-domestic-ledger`, with a separate model family preferred. From the authenticated trial-only session, run `python -B tools/research-workers/worker.py queue --provider nvidia --nvidia-trial-only` after an allowed model has passed a live smoke and the shared window permits dispatch. The runner preserves failed attempts and halts at scientific review. [Activation and queue record](../../research/worker-reports/final-activation.md)

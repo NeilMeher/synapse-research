@@ -1,193 +1,189 @@
 {
-    "tasks":  [
-                  {
-                      "id":  "iii-c-units-pilot",
-                      "state":  "ready for worker",
-                      "class":  "E",
-                      "worker":  "lightning",
-                      "revision":  "4f58ede97e10c0680e31ab07563cb224ce768665",
-                      "depends":  [
-
-                                  ],
-                      "purpose":  "Produce a small synthetic input/output fixture for physical unit validation.",
-                      "specification":  "research/specifications/iii-c-units-pilot.md",
-                      "input":  "research/specifications/iii-c-units-input.json",
-                      "allowed":  "tests/fixtures/iii-c-units-pilot.json",
-                      "prohibited":  [
-                                         "results/",
-                                         "research/evidence/",
-                                         "empirical/archives/",
-                                         "frozen protocols",
-                                         "all paths apart from the allowed output"
-                                     ],
-                      "external":  "synthetic",
-                      "prompt":  "Use only the input object below. For each case, compute kw × pue × hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
-                      "check":  "units",
-                      "maxRuns":  2,
-                      "timeoutSeconds":  75,
-                      "handoff":  "Await scientific review. Expected values are rederived locally."
-                  },
-                  {
-                      "id":  "iii-c-baseline-replay",
-                      "state":  "ready for worker",
-                      "class":  "F",
-                      "worker":  "local",
-                      "revision":  "4f58ede97e10c0680e31ab07563cb224ce768665",
-                      "depends":  [
-
-                                  ],
-                      "purpose":  "Independently replay the existing infrastructure estimates and archive identities.",
-                      "specification":  "research/infrastructure-capacity-protocol.md",
-                      "check":  "baseline",
-                      "maxRuns":  2,
-                      "timeoutSeconds":  60,
-                      "handoff":  "Record the actual three exit codes."
-                  },
-                  {
-                      "id":  "iii-c-investment-contract",
-                      "state":  "approved",
-                      "class":  "A",
-                      "worker":  "codex",
-                      "revision":  "4f58ede97e10c0680e31ab07563cb224ce768665",
-                      "depends":  [
-                                      "iii-c-baseline-replay"
-                                  ],
-                      "purpose":  "Approve the finite one-rack action and payoff contract in synthetic date-zero units.",
-                      "specification":  "research/specifications/iii-c-investment-worker-contract.md"
-                  },
-                  {
-                      "id":  "iii-c-investment-engine",
-                      "state":  "completed",
-                      "localEvidence":  "research/investment-iii-c/review.md",
-                      "class":  "B",
-                      "worker":  "kimi",
-                      "revision":  "4f58ede97e10c0680e31ab07563cb224ce768665",
-                      "depends":  [
-                                      "iii-c-investment-contract",
-                                      "iii-c-units-pilot"
-                                  ],
-                      "purpose":  "Implement the approved action-value recursion in an assigned candidate file.",
-                      "specification":  "research/specifications/iii-c-investment-worker-contract.md",
-                      "external":  "synthetic",
-                      "allowed":  "research/worker-proposals/iii-c-investment-engine.py",
-                      "check":  "proposal",
-                      "maxRuns":  2,
-                      "timeoutSeconds":  75,
-                      "handoff":  "Await source review, exact boundary cases and independent comparison before execution or integration.",
-                      "assignment":  "implementation",
-                      "counterpart":  "iii-c-investment-reference",
-                      "models":  [
-                                     "kimi",
-                                     "mistral",
-                                     "glm",
-                                     "minimax",
-                                     "ultra",
-                                     "super"
-                                 ],
-                      "prompt":  "Implement the specification below by backward induction over the two decision stages. Write only raw Python source."
-                  },
-                  {
-                      "id":  "iii-c-investment-reference",
-                      "state":  "completed",
-                      "localEvidence":  "research/investment-iii-c/review.md",
-                      "class":  "B",
-                      "worker":  "glm",
-                      "revision":  "4f58ede97e10c0680e31ab07563cb224ce768665",
-                      "depends":  [
-                                      "iii-c-investment-contract",
-                                      "iii-c-units-pilot"
-                                  ],
-                      "purpose":  "Independently enumerate exact state paths from the approved typed contract.",
-                      "specification":  "research/specifications/iii-c-investment-worker-contract.md",
-                      "external":  "synthetic",
-                      "allowed":  "research/worker-proposals/iii-c-investment-reference.py",
-                      "check":  "proposal",
-                      "maxRuns":  2,
-                      "timeoutSeconds":  75,
-                      "handoff":  "Await source review, exact boundary cases and independent comparison before execution or integration.",
-                      "assignment":  "independent-reference",
-                      "counterpart":  "iii-c-investment-engine",
-                      "models":  [
-                                     "glm",
-                                     "minimax",
-                                     "mistral",
-                                     "kimi",
-                                     "laguna",
-                                     "super"
-                                 ],
-                      "prompt":  "Independently implement the specification below by explicitly enumerating complete contingent policies. Select all tied optimal actions. Write only raw Python source."
-                  },
-                  {
-                      "id":  "iii-c-investment-review",
-                      "state":  "completed",
-                      "localEvidence":  "research/investment-iii-c/review.md",
-                      "class":  "G",
-                      "worker":  "codex",
-                      "revision":  "4f58ede97e10c0680e31ab07563cb224ce768665",
-                      "depends":  [
-                                      "iii-c-investment-engine",
-                                      "iii-c-investment-reference"
-                                  ],
-                      "purpose":  "Resolve discrepancies, feasibility gates and scientific claims before integration.",
-                      "specification":  "research/specifications/iii-c-first-investment-boundary.md"
-                  },
-                  {
-                      "id":  "iii-c-cap-kernel",
-                      "state":  "ready for worker",
-                      "class":  "B",
-                      "worker":  "super",
-                      "revision":  "79d648ba50bbaecf61cc72aa4480f4f81d8e39cc",
-                      "depends":  [
-                                      "iii-c-investment-review"
-                                  ],
-                      "purpose":  "Implement the eight-resource exact cap and binding kernel.",
-                      "specification":  "research/iii-c-integrated/capacity-worker-contract.md",
-                      "external":  "synthetic",
-                      "allowed":  "research/worker-proposals/iii-c-cap-kernel.py",
-                      "check":  "proposal",
-                      "maxRuns":  2,
-                      "timeoutSeconds":  75,
-                      "outputTokens":  4096,
-                      "handoff":  "Review the isolated source before executing. Verify exact cases and immutability.",
-                      "assignment":  "implementation",
-                      "models":  [
-                                     "super",
-                                     "ultra",
-                                     "kimi",
-                                     "mistral",
-                                     "glm",
-                                     "lightning"
-                                 ],
-                      "prompt":  "Implement only the approved synthetic numerical interface. Return plain Python source."
-                  },
-                  {
-                      "id":  "iii-c-domestic-ledger",
-                      "state":  "ready for worker",
-                      "class":  "B",
-                      "worker":  "mistral",
-                      "revision":  "79d648ba50bbaecf61cc72aa4480f4f81d8e39cc",
-                      "depends":  [
-                                      "iii-c-cap-kernel"
-                                  ],
-                      "purpose":  "Implement an independent two-sector accounting module for sensitivity follow-up.",
-                      "specification":  "research/iii-c-integrated/domestic-worker-contract.md",
-                      "external":  "synthetic",
-                      "allowed":  "research/worker-proposals/iii-c-domestic-ledger.py",
-                      "check":  "proposal",
-                      "maxRuns":  2,
-                      "timeoutSeconds":  75,
-                      "outputTokens":  4096,
-                      "handoff":  "Review the isolated source before executing. Verify exact cases and immutability.",
-                      "assignment":  "independent-ledger",
-                      "models":  [
-                                     "mistral",
-                                     "glm",
-                                     "minimax",
-                                     "kimi",
-                                     "ultra",
-                                     "super"
-                                 ],
-                      "prompt":  "Implement only the approved synthetic numerical interface. Return plain Python source."
-                  }
-              ]
+  "tasks": [
+    {
+      "id": "iii-c-units-pilot",
+      "state": "ready for worker",
+      "class": "E",
+      "worker": "lightning",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [],
+      "purpose": "Produce a small synthetic input/output fixture for physical unit validation.",
+      "specification": "research/specifications/iii-c-units-pilot.md",
+      "input": "research/specifications/iii-c-units-input.json",
+      "allowed": "tests/fixtures/iii-c-units-pilot.json",
+      "prohibited": [
+        "results/",
+        "research/evidence/",
+        "empirical/archives/",
+        "frozen protocols",
+        "all paths apart from the allowed output"
+      ],
+      "external": "synthetic",
+      "prompt": "Use only the input object below. For each case, compute kw × pue × hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
+      "check": "units",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "handoff": "Await scientific review. Expected values are rederived locally."
+    },
+    {
+      "id": "iii-c-baseline-replay",
+      "state": "ready for worker",
+      "class": "F",
+      "worker": "local",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [],
+      "purpose": "Independently replay the existing infrastructure estimates and archive identities.",
+      "specification": "research/infrastructure-capacity-protocol.md",
+      "check": "baseline",
+      "maxRuns": 2,
+      "timeoutSeconds": 60,
+      "handoff": "Record the actual three exit codes."
+    },
+    {
+      "id": "iii-c-investment-contract",
+      "state": "approved",
+      "class": "A",
+      "worker": "codex",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-baseline-replay"
+      ],
+      "purpose": "Approve the finite one-rack action and payoff contract in synthetic date-zero units.",
+      "specification": "research/specifications/iii-c-investment-worker-contract.md"
+    },
+    {
+      "id": "iii-c-investment-engine",
+      "state": "completed",
+      "localEvidence": "research/investment-iii-c/review.md",
+      "class": "B",
+      "worker": "kimi",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-investment-contract",
+        "iii-c-units-pilot"
+      ],
+      "purpose": "Implement the approved action-value recursion in an assigned candidate file.",
+      "specification": "research/specifications/iii-c-investment-worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-investment-engine.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "handoff": "Await source review, exact boundary cases and independent comparison before execution or integration.",
+      "assignment": "implementation",
+      "counterpart": "iii-c-investment-reference",
+      "models": [
+        "kimi",
+        "mistral",
+        "glm",
+        "minimax",
+        "ultra",
+        "super"
+      ],
+      "prompt": "Implement the specification below by backward induction over the two decision stages. Write only raw Python source."
+    },
+    {
+      "id": "iii-c-investment-reference",
+      "state": "completed",
+      "localEvidence": "research/investment-iii-c/review.md",
+      "class": "B",
+      "worker": "glm",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-investment-contract",
+        "iii-c-units-pilot"
+      ],
+      "purpose": "Independently enumerate exact state paths from the approved typed contract.",
+      "specification": "research/specifications/iii-c-investment-worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-investment-reference.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "handoff": "Await source review, exact boundary cases and independent comparison before execution or integration.",
+      "assignment": "independent-reference",
+      "counterpart": "iii-c-investment-engine",
+      "models": [
+        "glm",
+        "minimax",
+        "mistral",
+        "kimi",
+        "laguna",
+        "super"
+      ],
+      "prompt": "Independently implement the specification below by explicitly enumerating complete contingent policies. Select all tied optimal actions. Write only raw Python source."
+    },
+    {
+      "id": "iii-c-investment-review",
+      "state": "completed",
+      "localEvidence": "research/investment-iii-c/review.md",
+      "class": "G",
+      "worker": "codex",
+      "revision": "4f58ede97e10c0680e31ab07563cb224ce768665",
+      "depends": [
+        "iii-c-investment-engine",
+        "iii-c-investment-reference"
+      ],
+      "purpose": "Resolve discrepancies, feasibility gates and scientific claims before integration.",
+      "specification": "research/specifications/iii-c-first-investment-boundary.md"
+    },
+    {
+      "id": "iii-c-cap-kernel",
+      "state": "completed",
+      "class": "B",
+      "worker": "super",
+      "revision": "79d648ba50bbaecf61cc72aa4480f4f81d8e39cc",
+      "depends": [
+        "iii-c-investment-review"
+      ],
+      "purpose": "Implement the eight-resource exact cap and binding kernel.",
+      "specification": "research/iii-c-integrated/capacity-worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-cap-kernel.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "outputTokens": 4096,
+      "handoff": "Review the isolated source before executing. Verify exact cases and immutability.",
+      "assignment": "implementation",
+      "models": [
+        "super",
+        "ultra",
+        "kimi",
+        "mistral",
+        "glm",
+        "lightning"
+      ],
+      "prompt": "Implement only the approved synthetic numerical interface. Return plain Python source.",
+      "localEvidence": "research/iii-c-integrated/review.md",
+      "completionMethod": "verified hosted implementation"
+    },
+    {
+      "id": "iii-c-domestic-ledger",
+      "state": "ready for worker",
+      "class": "B",
+      "worker": "mistral",
+      "revision": "79d648ba50bbaecf61cc72aa4480f4f81d8e39cc",
+      "depends": [
+        "iii-c-cap-kernel"
+      ],
+      "purpose": "Implement an independent two-sector accounting module for sensitivity follow-up.",
+      "specification": "research/iii-c-integrated/domestic-worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-domestic-ledger.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "outputTokens": 4096,
+      "handoff": "Review the isolated source before executing. Verify exact cases and immutability.",
+      "assignment": "independent-ledger",
+      "models": [
+        "mistral",
+        "glm",
+        "minimax",
+        "kimi"
+      ],
+      "prompt": "Implement only the approved synthetic numerical interface. Return plain Python source."
+    }
+  ]
 }

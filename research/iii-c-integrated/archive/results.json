@@ -1,0 +1,337 @@
+{
+  "both_sources": {
+    "blind_action_values": {
+      "alternative:1": "3",
+      "alternative:2": "-3/4",
+      "alternative:3": "-6",
+      "hold": "0",
+      "local:1": "4",
+      "local:2": "-4",
+      "local:3": "-6"
+    },
+    "blind_best": [
+      "local:1"
+    ],
+    "blind_ranges": {
+      "gross_output": [
+        "2200/217",
+        "2200/217"
+      ],
+      "imports": [
+        "1",
+        "1"
+      ],
+      "racks": [
+        "1",
+        "1"
+      ],
+      "value_added": [
+        "6",
+        "6"
+      ]
+    },
+    "blind_value": "4",
+    "break_even_fee": "1/2",
+    "choice_at_fee": "tie",
+    "conditional_best": {
+      "ample/ample/high": [
+        "alternative:2"
+      ],
+      "ample/ample/low": [
+        "local:1",
+        "alternative:2"
+      ],
+      "ample/tight/high": [
+        "local:1"
+      ],
+      "ample/tight/low": [
+        "local:1"
+      ],
+      "scarce/ample/high": [
+        "local:1"
+      ],
+      "scarce/ample/low": [
+        "local:1",
+        "alternative:2"
+      ],
+      "scarce/tight/high": [
+        "local:1"
+      ],
+      "scarce/tight/low": [
+        "local:1"
+      ]
+    },
+    "fee_sensitivity": {
+      "0": "verify",
+      "1/2": "tie",
+      "5/8": "unverified"
+    },
+    "funded_plan_counts": {
+      "ample/ample/high": 3,
+      "ample/ample/low": 3,
+      "ample/tight/high": 2,
+      "ample/tight/low": 2,
+      "scarce/ample/high": 2,
+      "scarce/ample/low": 3,
+      "scarce/tight/high": 2,
+      "scarce/tight/low": 2
+    },
+    "net_advantage": "0",
+    "verification_gross": "9/2",
+    "verification_net": "4",
+    "verified_ranges": {
+      "gross_output": [
+        "10",
+        "2190/217"
+      ],
+      "imports": [
+        "17/8",
+        "35/8"
+      ],
+      "racks": [
+        "9/8",
+        "11/8"
+      ],
+      "value_added": [
+        "6",
+        "6"
+      ]
+    }
+  },
+  "concurrency_cap_delta": {
+    "ample/ample": {
+      "alternative": 0,
+      "local": 0
+    },
+    "ample/tight": {
+      "alternative": 0,
+      "local": 0
+    },
+    "scarce/ample": {
+      "alternative": -1,
+      "local": 0
+    },
+    "scarce/tight": {
+      "alternative": 0,
+      "local": 0
+    }
+  },
+  "local_only": {
+    "blind_action_values": {
+      "hold": "0",
+      "local:1": "4",
+      "local:2": "-4",
+      "local:3": "-6"
+    },
+    "blind_best": [
+      "local:1"
+    ],
+    "blind_ranges": {
+      "gross_output": [
+        "2200/217",
+        "2200/217"
+      ],
+      "imports": [
+        "1",
+        "1"
+      ],
+      "racks": [
+        "1",
+        "1"
+      ],
+      "value_added": [
+        "6",
+        "6"
+      ]
+    },
+    "blind_value": "4",
+    "break_even_fee": "0",
+    "choice_at_fee": "unverified",
+    "conditional_best": {
+      "ample/ample/high": [
+        "local:1"
+      ],
+      "ample/ample/low": [
+        "local:1"
+      ],
+      "ample/tight/high": [
+        "local:1"
+      ],
+      "ample/tight/low": [
+        "local:1"
+      ],
+      "scarce/ample/high": [
+        "local:1"
+      ],
+      "scarce/ample/low": [
+        "local:1"
+      ],
+      "scarce/tight/high": [
+        "local:1"
+      ],
+      "scarce/tight/low": [
+        "local:1"
+      ]
+    },
+    "fee_sensitivity": {
+      "0": "tie",
+      "1/2": "unverified",
+      "1/8": "unverified"
+    },
+    "funded_plan_counts": {
+      "ample/ample/high": 1,
+      "ample/ample/low": 1,
+      "ample/tight/high": 1,
+      "ample/tight/low": 1,
+      "scarce/ample/high": 1,
+      "scarce/ample/low": 1,
+      "scarce/tight/high": 1,
+      "scarce/tight/low": 1
+    },
+    "net_advantage": "-1/2",
+    "verification_gross": "4",
+    "verification_net": "7/2",
+    "verified_ranges": {
+      "gross_output": [
+        "2200/217",
+        "2200/217"
+      ],
+      "imports": [
+        "1",
+        "1"
+      ],
+      "racks": [
+        "1",
+        "1"
+      ],
+      "value_added": [
+        "6",
+        "6"
+      ]
+    }
+  },
+  "state_caps": {
+    "ample/ample/high": {
+      "alternative": {
+        "binding": [
+          "network",
+          "power",
+          "producer1"
+        ],
+        "cap": 2
+      },
+      "local": {
+        "binding": [
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "ample/ample/low": {
+      "alternative": {
+        "binding": [
+          "producer1"
+        ],
+        "cap": 2
+      },
+      "local": {
+        "binding": [
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "ample/tight/high": {
+      "alternative": {
+        "binding": [
+          "capital"
+        ],
+        "cap": 1
+      },
+      "local": {
+        "binding": [
+          "capital",
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "ample/tight/low": {
+      "alternative": {
+        "binding": [
+          "capital"
+        ],
+        "cap": 1
+      },
+      "local": {
+        "binding": [
+          "capital",
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "scarce/ample/high": {
+      "alternative": {
+        "binding": [
+          "power"
+        ],
+        "cap": 1
+      },
+      "local": {
+        "binding": [
+          "power",
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "scarce/ample/low": {
+      "alternative": {
+        "binding": [
+          "power",
+          "producer1"
+        ],
+        "cap": 2
+      },
+      "local": {
+        "binding": [
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "scarce/tight/high": {
+      "alternative": {
+        "binding": [
+          "capital",
+          "power"
+        ],
+        "cap": 1
+      },
+      "local": {
+        "binding": [
+          "capital",
+          "power",
+          "producer0"
+        ],
+        "cap": 1
+      }
+    },
+    "scarce/tight/low": {
+      "alternative": {
+        "binding": [
+          "capital"
+        ],
+        "cap": 1
+      },
+      "local": {
+        "binding": [
+          "capital",
+          "producer0"
+        ],
+        "cap": 1
+      }
+    }
+  }
+}

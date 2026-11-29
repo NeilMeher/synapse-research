@@ -409,7 +409,7 @@ def task_state(task):
             state["previousWorkerState"]=state["state"]
             if "blocker" in state:
                 state["previousWorkerBlocker"]=state.pop("blocker")
-        state.update({"state":"completed","completionMethod":"verified local work",
+        state.update({"state":"completed","completionMethod":task.get("completionMethod","verified local work"),
                       "localEvidence":task["localEvidence"]})
     return path,state
 
@@ -740,7 +740,7 @@ def main():
         until=provider_cooldown(provider)
         value=[{"id":t["id"],"worker":t["worker"],"class":t["class"],
                 "state":task_state(t)[1]["state"],
-                **({"completionMethod":"verified local work"} if t.get("localEvidence") else {}),
+                **({"completionMethod":t.get("completionMethod","verified local work")} if t.get("localEvidence") else {}),
                 "pendingDependencies":[d for d in t["depends"]
                                        if task_state(tasks[d])[1]["state"] not in ("approved","completed")],
                 **({"providerCooldownUTC":datetime.fromtimestamp(until,UTC).isoformat(timespec="seconds")}
