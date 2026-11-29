@@ -342,3 +342,7 @@ MiniMax and GLM passed their trial-only smokes. Both assigned reference tasks ti
 ## III-B.2 final bounded financial scope
 
 The wealth tree reconciles 312 exact environments, 20,178 deviations and 37,094 evaluated branches. An independent read-only check verifies 2,870 selected settlement rows. In a separately registered near-fee case, favourable cash settlement creates affordability with probability 3/8 under funding pricing and 1/2 with dealer-led pricing. The wallet reset removes both crossings. Six primary-grid cases reverse initial rank through differential fees. The complete synthetic dossier defines the contribution and outside review gates. [Synthesis](research/iii-b2-financial-synthesis.md)
+
+## III-D public freight source concordance
+
+The bounded historical comparison identifies reported starts for both named sections and reconciles the 16 monthly network train-count observations in the operator’s 2021–22 report. Two months differ across the operator’s reporting vintages. The reviewed sources yield zero repeated comparable pre-opening observations and zero eligible untreated donors. Close the public-source causal branch descriptively. The v1.12.0 financial release is publicly verified at commit `9054a88cadb7b375b4c735eaac6f8e391fa9b610`. [Source concordance](research/iii-d-freight-source-concordance.md) · [Verified release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.12.0)

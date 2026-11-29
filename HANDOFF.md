@@ -293,3 +293,7 @@ The adoption freeze is `63e9e91fc63935bc6a35cb95ff0bb2fb2c9620cd` and archive SH
 ## III-B.2 wealth and release scope
 
 Replay `python -B research/iii-b2-endogenous-wealth/run.py verify`, `python -B research/iii-b2-endogenous-wealth/access.py verify` and `python -B research/iii-b2-endogenous-wealth/audit.py`. Main freeze `82b952bd7213d4ffae9c695881dba35aa9d17d2e`, hash `7c6c3fe0c7ba59873835a94ee2f78d4d9f22d58602d199b895f0a4279f40489d`. Boundary freeze `ffe3fc0dfad59d72348561d12adf36232ebea4a5`, hash `f3bfecc1562d66940d0cc93f2b4b94ec9703dd5fd886007b3e397989ec177a2d`. Proceed to the matched historical eligibility gate after publication. [Dossier](research/iii-b2-financial-synthesis.md)
+
+## III-D public freight source concordance
+
+The bounded historical comparison identifies reported starts for both named sections and reconciles the 16 monthly network train-count observations in the operator’s 2021–22 report. Two months differ across the operator’s reporting vintages. The reviewed sources yield zero repeated comparable pre-opening observations and zero eligible untreated donors. Close the public-source causal branch descriptively. The v1.12.0 financial release is publicly verified at commit `9054a88cadb7b375b4c735eaac6f8e391fa9b610`. [Source concordance](research/iii-d-freight-source-concordance.md) · [Verified release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.12.0)

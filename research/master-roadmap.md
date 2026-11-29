@@ -1,4 +1,4 @@
-# SYNAPSE master research roadmap · version 7
+# SYNAPSE master research roadmap · version 8
 
 This file is the authoritative programme sequence reconciled with the final master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
 
@@ -11,8 +11,8 @@ This file is the authoritative programme sequence reconciled with the final mast
 | III-C.3 domestic production ledger | Experiment executed. Locally implemented and independently reconciled. | Keep empirical mapping linked to the earlier ARTHA evidence. The separately approved Mistral proposal remains queued for independent capability verification when trial and smoke gates pass. |
 | III-C.4 workload scheduling | Experiment executed and independently verified. | Preserve the cut conditions, matched deadline comparisons and nonanticipating benchmark. |
 | III-C.5 integrated decisions | Bounded scope complete. v1.11.0 publicly verified. External academic review pending. | Preserve released evidence and prepare an external review package at Programme IV. |
-| III-B.2 dynamic financial systems | Registered synthetic scope complete, including realised wealth and information access. | Preserve verified release evidence and obtain external specialist review before manuscript submission. |
-| III-D historical and empirical economics | Existing descriptive evidence and a failed corridor identification gate. | Reconcile geography, units, timing and comparators. Close descriptively if linkage remains infeasible. |
+| III-B.2 dynamic financial systems | Registered synthetic scope complete and publicly verified in v1.12.0. | Preserve verified release evidence and obtain external specialist review before manuscript submission. |
+| III-D historical and empirical economics | Public-source freight comparison closed descriptively after the [source concordance](iii-d-freight-source-concordance.md). | Causal comparison requires a licensed fixed-market panel with repeated pre-opening outcomes and defensible unexposed donors. |
 | III-E architecture of artificial cognition | Existing functional and archival studies, with advanced investigation pending. | Freeze capable-model measurement before any targeted replication. Separate claims about behavior from experience and check human ethics before participant research. |
 | III-F epistemology and scientific discovery | Existing finite and adaptive evidence. Claim-specific adequacy pending. | Equal-budget matched sentinel and omitted-mechanism validation. Distinguish false acceptance and withholding. |
 | III-G mathematical unification | Mathematical design pending prior programme results. | Compare exact shared mechanisms and non-transfers with closest theory. |
@@ -20,7 +20,7 @@ This file is the authoritative programme sequence reconciled with the final mast
 
 ## Next executable research decision
 
-The [III-B.2 synthesis](iii-b2-financial-synthesis.md) closes the registered synthetic mechanism. The next Programme III-D comparison requires verified commercial start, recurring corridor-level outcomes and matched untreated donors. Keep existing descriptive sources and the negative identification gate.
+The [III-B.2 synthesis](iii-b2-financial-synthesis.md) closes the registered synthetic mechanism. The [III-D source concordance](iii-d-freight-source-concordance.md) extends the historical record and finds no eligible causal panel in the reviewed sources. The next research decision is the smallest registered III-E measurement comparison supported by the archived model evidence and current access.
 
 ## Final directive governance
 
