@@ -308,6 +308,28 @@
       "prompt": "Implement the approved tiny pure numerical contract. Return plain Python source only.",
       "handoff": "Retain trial source in the internal worktree. Compare exact settlement results against an independent oracle.",
       "class": "B"
+    },
+    {
+      "id": "iii-b2-dealer-quote-cash",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "super",
+      "revision": "2a989ada10addc40dfd8a212939b2562f928636a",
+      "depends": [],
+      "purpose": "Implement an exact numerical check of the committed seller's bounded optimum.",
+      "specification": "research/iii-b2-dealer-quote/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-dealer-quote-cash.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 1536,
+      "models": [
+        "super"
+      ],
+      "assignment": "implementation",
+      "prompt": "Implement only the small synthetic function. Return raw Python source only.",
+      "handoff": "Review source scope and compare to independent objective maximization and boundary fixtures."
     }
   ]
 }
