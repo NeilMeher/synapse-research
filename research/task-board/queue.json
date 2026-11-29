@@ -184,6 +184,31 @@
         "kimi"
       ],
       "prompt": "Implement only the approved synthetic numerical interface. Return plain Python source."
+    },
+    {
+      "id": "iii-c-evsi-kernel",
+      "state": "ready for worker",
+      "class": "B",
+      "worker": "super",
+      "revision": "19461fc5867f6004d1cd8e9ff26d87245884a85d",
+      "depends": [
+        "iii-c-cap-kernel"
+      ],
+      "purpose": "Implement the synthetic exact one-look decision kernel.",
+      "specification": "research/iii-c-information/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-c-evsi-kernel.py",
+      "check": "proposal",
+      "maxRuns": 2,
+      "timeoutSeconds": 75,
+      "outputTokens": 4096,
+      "handoff": "Review source and reconcile every value against exhaustive policies.",
+      "assignment": "implementation",
+      "models": [
+        "super",
+        "ultra"
+      ],
+      "prompt": "Implement the approved synthetic exact numerical interface only. Return plain Python source."
     }
   ]
 }
