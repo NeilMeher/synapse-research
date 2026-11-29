@@ -330,6 +330,28 @@
       "assignment": "implementation",
       "prompt": "Implement only the small synthetic function. Return raw Python source only.",
       "handoff": "Review source scope and compare to independent objective maximization and boundary fixtures."
+    },
+    {
+      "id": "iii-b2-rights-settlement-reference",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "lightning",
+      "revision": "0e937b5321aed6bbcbedc673b38ce0b9f5f2b804",
+      "depends": [],
+      "purpose": "Check exact escrow and individual rationality in the sealed bilateral payment subproblem.",
+      "specification": "research/iii-b2-transferable-rights/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-b2-rights-settlement-reference.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 60,
+      "outputTokens": 1536,
+      "models": [
+        "lightning"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Solve only the approved small synthetic Python contract. Return raw source without fences.",
+      "handoff": "Review the isolated source and compare exact payments against endpoint and vertex enumeration."
     }
   ]
 }
