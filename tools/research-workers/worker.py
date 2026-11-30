@@ -590,6 +590,7 @@ def candidate_contract(task):
         "iii-b2-quote-posterior":"research/iii-b2-price-inference/worker-contract.md",
         "iii-b2-wealth-settlement":"research/iii-b2-endogenous-wealth/worker-contract.md",
         "iii-e-audit-loss":"research/iii-e-cognition/worker-contract.md",
+        "iii-f-sentinel-odds":"research/iii-f-adaptive/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path
@@ -659,11 +660,12 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
         prompt,check,checks=candidate_contract(task)
         task_kind=task["check"]
         if (provider=="nvidia" and model_role=="mistral"
-            and task["id"] in ("iii-b2-rights-settlement","iii-e-audit-loss")):
+            and task["id"] in ("iii-b2-rights-settlement","iii-e-audit-loss","iii-f-sentinel-odds")):
             task_kind="proposal-direct"
         output_limit=output_budget(provider,task_kind,model_role)
         requested=task.get("outputTokens",output_limit)
-        if type(requested) is not int or not 1024<=requested<=8192:
+        minimum = 256 if task_kind=="proposal-direct" else 1024
+        if type(requested) is not int or not minimum<=requested<=8192:
             raise Blocked("Invalid output budget in the approved task board")
         output_limit=min(output_limit,requested)
         timeout=min(task["timeoutSeconds"],60) if task["check"]=="units" else task["timeoutSeconds"]

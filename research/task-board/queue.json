@@ -454,6 +454,28 @@
       "handoff": "Keep trial candidate internal. Compare a static review against independent exact fixtures.",
       "localEvidence": "research/iii-e-cognition-dossier.md",
       "completionMethod": "independent finite action enumeration after direct Mistral response-header timeout"
+    },
+    {
+      "id": "iii-f-sentinel-odds",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "mistral",
+      "revision": "7dc03eaf83505e4101beb947d86a2873df66127b",
+      "depends": [],
+      "purpose": "Supply a tiny independent rational sentinel likelihood check for internal evaluation.",
+      "specification": "research/iii-f-adaptive/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-f-sentinel-odds.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 50,
+      "outputTokens": 512,
+      "models": [
+        "mistral"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Implement this small exact contract.",
+      "handoff": "Keep trial output internal. Compare the function against the independently sealed rational fixtures."
     }
   ]
 }
