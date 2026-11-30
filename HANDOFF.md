@@ -301,3 +301,7 @@ The bounded historical comparison identifies reported starts for both named sect
 ## III-E exact cognition and scoped transition
 
 Exact design freeze `cd4a9808d8b598acf5b2204976f96f1bf3ba5d57`. Instrument freeze `265767d2ee68a855218f3fa5ac1c6d89016b167a`. Exact result hash `dd598b8b800fba78ee7dd779b8ea31d17ae9436e164a0496f5b97aa11ba236cb`. Next freeze the III-F equal-budget omitted-mechanism sentinel comparison. [Dossier](research/iii-e-cognition-dossier.md) · [Roadmap](research/master-roadmap.md)
+
+## III-F first exact comparison
+
+Synthetic claim-targeted sentinels improved separation from a specified harmful omission and preserved true claims under the irrelevant anomaly relative to generic checks. Copied checks do not compound evidence. A blind omitted mechanism remains observationally equivalent to the valid case. All 40 reporting cells independently checked. v1.13.0 remains the public III-D/III-E release at `1a0a57da3b39c1790d524a8593c780960699c70b`. [III-F local result](research/iii-f-sentinel-results.md) · [Public release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.13.0)

@@ -350,3 +350,7 @@ The bounded historical comparison identifies reported starts for both named sect
 ## III-E cognition and measurement
 
 The registered exact comparison and its independent reference verified all panel likelihood and decision rows, 45 source-versus-world audit cases and 31 hidden-state response histories. The internal 12-request feasibility study opened its evaluation gate. The held-aside instrument yields no discriminability estimate. Trial material stays in the private receipt area. This checkpoint closes the scoped measurement work and leaves a suitably powered capable-model confirmation open. [Dossier](research/iii-e-cognition-dossier.md)
+
+## III-F first exact comparison
+
+Synthetic claim-targeted sentinels improved separation from a specified harmful omission and preserved true claims under the irrelevant anomaly relative to generic checks. Copied checks do not compound evidence. A blind omitted mechanism remains observationally equivalent to the valid case. All 40 reporting cells independently checked. v1.13.0 remains the public III-D/III-E release at `1a0a57da3b39c1790d524a8593c780960699c70b`. [III-F local result](research/iii-f-sentinel-results.md) · [Public release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.13.0)

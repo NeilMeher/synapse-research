@@ -1,0 +1,21 @@
+{
+  "evidenceClass": "A exact finite mathematics",
+  "freeze": {
+    "revision": "98f6f272f0acc4351ce330d6eeccd503895c98e7",
+    "sha256": {
+      "protocol.json": "d8b4ea6502f4ae463120aa0546243bd932e1871764bfb153d3453b2cfc24332e",
+      "protocol.md": "1353f32169f06dc3d385d864fdb10049172656d1739ae8934356ce09ae2c5ec4"
+    }
+  },
+  "id": "iii-f-sentinel-adequacy-001",
+  "outputs": {
+    "results.json": {
+      "bytes": 7743,
+      "sha256": "972f5443d2fa9c8d3387e039703ec048738f504d85402a7868ee12d063d947f9"
+    }
+  },
+  "sourceSha256": {
+    "reference.py": "630bb2be29444419971fa229989f088be479b60674b833cf363685cc4ae296f8",
+    "run.py": "615c0cd099ad0f0c2102530bfe312066c447c3b22981d0cb9358be7e72040709"
+  }
+}

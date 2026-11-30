@@ -1,0 +1,360 @@
+{
+  "expected": {
+    "global1": {
+      "falseReports": "243/8192",
+      "loss": "5415/8192",
+      "trueWithheld": "4443/8192"
+    },
+    "global2": {
+      "falseReports": "27/4096",
+      "loss": "2667/4096",
+      "trueWithheld": "2559/4096"
+    },
+    "reserve1": {
+      "falseReports": "243/2048",
+      "loss": "1779/2048",
+      "trueWithheld": "807/2048"
+    },
+    "reserve2": {
+      "falseReports": "27/256",
+      "loss": "219/256",
+      "trueWithheld": "111/256"
+    },
+    "routine": {
+      "falseReports": "567/4096",
+      "loss": "3639/4096",
+      "trueWithheld": "1371/4096"
+    },
+    "target1": {
+      "falseReports": "243/8192",
+      "loss": "4929/8192",
+      "trueWithheld": "3957/8192"
+    },
+    "target2": {
+      "falseReports": "27/4096",
+      "loss": "2451/4096",
+      "trueWithheld": "2343/4096"
+    },
+    "targetCopy2": {
+      "falseReports": "27/1024",
+      "loss": "633/1024",
+      "trueWithheld": "525/1024"
+    }
+  },
+  "id": "iii-f-sentinel-adequacy-001",
+  "tests": {
+    "global1": {
+      "distinctSentinels": 1,
+      "routine": 5,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "0",
+        "4": "3/5",
+        "5": "1"
+      },
+      "sentinelSlots": 1
+    },
+    "global2": {
+      "distinctSentinels": 2,
+      "routine": 4,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "1/4",
+        "4": "1"
+      },
+      "sentinelSlots": 2
+    },
+    "reserve1": {
+      "distinctSentinels": 0,
+      "routine": 5,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "0",
+        "4": "3/5",
+        "5": "1"
+      },
+      "sentinelSlots": 1
+    },
+    "reserve2": {
+      "distinctSentinels": 0,
+      "routine": 4,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "1/4",
+        "4": "1"
+      },
+      "sentinelSlots": 2
+    },
+    "routine": {
+      "distinctSentinels": 0,
+      "routine": 6,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "0",
+        "4": "1/15",
+        "5": "1",
+        "6": "1"
+      },
+      "sentinelSlots": 0
+    },
+    "target1": {
+      "distinctSentinels": 1,
+      "routine": 5,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "0",
+        "4": "3/5",
+        "5": "1"
+      },
+      "sentinelSlots": 1
+    },
+    "target2": {
+      "distinctSentinels": 2,
+      "routine": 4,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "1/4",
+        "4": "1"
+      },
+      "sentinelSlots": 2
+    },
+    "targetCopy2": {
+      "distinctSentinels": 1,
+      "routine": 4,
+      "routineGate": {
+        "0": "0",
+        "1": "0",
+        "2": "0",
+        "3": "1/4",
+        "4": "1"
+      },
+      "sentinelSlots": 2
+    }
+  },
+  "worlds": {
+    "blindOmission": {
+      "global1": {
+        "falseReport": "729/2048",
+        "report": "729/2048",
+        "trueWithheld": 0
+      },
+      "global2": {
+        "falseReport": "243/1024",
+        "report": "243/1024",
+        "trueWithheld": 0
+      },
+      "reserve1": {
+        "falseReport": "243/512",
+        "report": "243/512",
+        "trueWithheld": 0
+      },
+      "reserve2": {
+        "falseReport": "27/64",
+        "report": "27/64",
+        "trueWithheld": 0
+      },
+      "routine": {
+        "falseReport": "567/1024",
+        "report": "567/1024",
+        "trueWithheld": 0
+      },
+      "target1": {
+        "falseReport": "729/2048",
+        "report": "729/2048",
+        "trueWithheld": 0
+      },
+      "target2": {
+        "falseReport": "243/1024",
+        "report": "243/1024",
+        "trueWithheld": 0
+      },
+      "targetCopy2": {
+        "falseReport": "81/256",
+        "report": "81/256",
+        "trueWithheld": 0
+      }
+    },
+    "harmfulOmission": {
+      "global1": {
+        "falseReport": "243/2048",
+        "report": "243/2048",
+        "trueWithheld": 0
+      },
+      "global2": {
+        "falseReport": "27/1024",
+        "report": "27/1024",
+        "trueWithheld": 0
+      },
+      "reserve1": {
+        "falseReport": "243/512",
+        "report": "243/512",
+        "trueWithheld": 0
+      },
+      "reserve2": {
+        "falseReport": "27/64",
+        "report": "27/64",
+        "trueWithheld": 0
+      },
+      "routine": {
+        "falseReport": "567/1024",
+        "report": "567/1024",
+        "trueWithheld": 0
+      },
+      "target1": {
+        "falseReport": "243/2048",
+        "report": "243/2048",
+        "trueWithheld": 0
+      },
+      "target2": {
+        "falseReport": "27/1024",
+        "report": "27/1024",
+        "trueWithheld": 0
+      },
+      "targetCopy2": {
+        "falseReport": "27/256",
+        "report": "27/256",
+        "trueWithheld": 0
+      }
+    },
+    "irrelevantOmission": {
+      "global1": {
+        "falseReport": 0,
+        "report": "243/2048",
+        "trueWithheld": "1805/2048"
+      },
+      "global2": {
+        "falseReport": 0,
+        "report": "27/1024",
+        "trueWithheld": "997/1024"
+      },
+      "reserve1": {
+        "falseReport": 0,
+        "report": "243/512",
+        "trueWithheld": "269/512"
+      },
+      "reserve2": {
+        "falseReport": 0,
+        "report": "27/64",
+        "trueWithheld": "37/64"
+      },
+      "routine": {
+        "falseReport": 0,
+        "report": "567/1024",
+        "trueWithheld": "457/1024"
+      },
+      "target1": {
+        "falseReport": 0,
+        "report": "729/2048",
+        "trueWithheld": "1319/2048"
+      },
+      "target2": {
+        "falseReport": 0,
+        "report": "243/1024",
+        "trueWithheld": "781/1024"
+      },
+      "targetCopy2": {
+        "falseReport": 0,
+        "report": "81/256",
+        "trueWithheld": "175/256"
+      }
+    },
+    "ordinaryRoutineNull": {
+      "global1": {
+        "falseReport": "3/32",
+        "report": "3/32",
+        "trueWithheld": 0
+      },
+      "global2": {
+        "falseReport": "9/128",
+        "report": "9/128",
+        "trueWithheld": 0
+      },
+      "reserve1": {
+        "falseReport": "1/8",
+        "report": "1/8",
+        "trueWithheld": 0
+      },
+      "reserve2": {
+        "falseReport": "1/8",
+        "report": "1/8",
+        "trueWithheld": 0
+      },
+      "routine": {
+        "falseReport": "1/8",
+        "report": "1/8",
+        "trueWithheld": 0
+      },
+      "target1": {
+        "falseReport": "3/32",
+        "report": "3/32",
+        "trueWithheld": 0
+      },
+      "target2": {
+        "falseReport": "9/128",
+        "report": "9/128",
+        "trueWithheld": 0
+      },
+      "targetCopy2": {
+        "falseReport": "3/32",
+        "report": "3/32",
+        "trueWithheld": 0
+      }
+    },
+    "valid": {
+      "global1": {
+        "falseReport": 0,
+        "report": "729/2048",
+        "trueWithheld": "1319/2048"
+      },
+      "global2": {
+        "falseReport": 0,
+        "report": "243/1024",
+        "trueWithheld": "781/1024"
+      },
+      "reserve1": {
+        "falseReport": 0,
+        "report": "243/512",
+        "trueWithheld": "269/512"
+      },
+      "reserve2": {
+        "falseReport": 0,
+        "report": "27/64",
+        "trueWithheld": "37/64"
+      },
+      "routine": {
+        "falseReport": 0,
+        "report": "567/1024",
+        "trueWithheld": "457/1024"
+      },
+      "target1": {
+        "falseReport": 0,
+        "report": "729/2048",
+        "trueWithheld": "1319/2048"
+      },
+      "target2": {
+        "falseReport": 0,
+        "report": "243/1024",
+        "trueWithheld": "781/1024"
+      },
+      "targetCopy2": {
+        "falseReport": 0,
+        "report": "81/256",
+        "trueWithheld": "175/256"
+      }
+    }
+  }
+}
