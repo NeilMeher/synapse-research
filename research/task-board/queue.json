@@ -458,7 +458,7 @@
     {
       "id": "iii-f-sentinel-odds",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "mistral",
       "revision": "7dc03eaf83505e4101beb947d86a2873df66127b",
       "depends": [],
@@ -475,7 +475,9 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Implement this small exact contract.",
-      "handoff": "Keep trial output internal. Compare the function against the independently sealed rational fixtures."
+      "handoff": "Keep trial output internal. Compare the function against the independently sealed rational fixtures.",
+      "localEvidence": "research/iii-f-adaptive-dossier.md",
+      "completionMethod": "independent direct-likelihood reference after direct Mistral output exhaustion"
     }
   ]
 }

@@ -783,6 +783,70 @@
       "report": "research/iii-e-cognition-dossier.md",
       "protocol": "research/iii-e-cognition/protocol.md",
       "verification": "python -B research/iii-e-cognition/reference.py"
+    },
+    {
+      "id": "episteme-claim-specific-sentinel",
+      "lab": "EPISTEME",
+      "study": "iii-f-sentinel-adequacy-001",
+      "archive": "research/evidence/iii-f-sentinel-adequacy-001/results.json",
+      "report": "research/iii-f-sentinel-results.md",
+      "protocol": "research/iii-f-sentinel/protocol.md",
+      "claim": "Two independent target-aligned checks reject the registered harmful omission more effectively than two uses of a copied observation. A blind omission remains observationally equivalent.",
+      "metrics": [
+        [
+          "Independent checks false reporting",
+          "/worlds/harmfulOmission/target2/report",
+          "scalar"
+        ],
+        [
+          "Copied check false reporting",
+          "/worlds/harmfulOmission/targetCopy2/report",
+          "scalar"
+        ],
+        [
+          "Blind omission false reporting",
+          "/worlds/blindOmission/target2/report",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-f-sentinel/reference.py",
+      "assumption": "Registered exact six-slot fixture and same randomized ordinary-null size.",
+      "objection": "A different omission may give the same evidence as a valid claim.",
+      "boundary": "Exact synthetic evidence with known distinct-record structure.",
+      "class": "A",
+      "status": "Verified exact finite mechanism"
+    },
+    {
+      "id": "scientia-adaptive-sentinel-budget",
+      "lab": "SCIENTIA",
+      "study": "iii-f-adaptive-verification-001",
+      "archive": "research/evidence/iii-f-adaptive-verification-001/results.json",
+      "report": "research/iii-f-adaptive-dossier.md",
+      "protocol": "research/iii-f-adaptive/protocol.md",
+      "claim": "Two-step audit allocation minimizes nominal decision loss, but under the blind sentinel law it performs worse than uniform allocation.",
+      "metrics": [
+        [
+          "Nominal adaptive loss",
+          "/results/nominal/independent/adaptive/outcomes/loss",
+          "scalar"
+        ],
+        [
+          "Blind adaptive loss",
+          "/results/blind/independent/adaptive/outcomes/loss",
+          "scalar"
+        ],
+        [
+          "Blind uniform loss",
+          "/results/blind/independent/uniform/outcomes/loss",
+          "scalar"
+        ]
+      ],
+      "verification": "python -B research/iii-f-adaptive/reference.py",
+      "assumption": "Matched discovery, fresh routine confirmation and two audit slots with specified prior and loss.",
+      "objection": "Changing costs, available channels or misspecification can change the comparison.",
+      "boundary": "Finite decision analysis, without a general false-discovery guarantee for transport claims.",
+      "class": "A",
+      "status": "Verified exact finite mechanism"
     }
   ]
 }

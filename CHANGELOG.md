@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.14.0 · The economics of scientific evidence
+
+- Publish exact claim-specific adequacy and adaptive verification under equal budgets.
+- Keep copied evidence, blind omissions, withholding and misspecification harms visible.
+- Add an independently verified scientific dossier and two claim-ledger records.
+
 ## v1.13.0 · Artificial belief and consequential verification
 
 - Add the exact matched cognition study, its independent reference, and three claim-ledger records on verification ranking, source change and duplicate evidence.

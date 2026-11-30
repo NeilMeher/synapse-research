@@ -1,0 +1,16 @@
+# Mistral compact implementation evaluation
+
+| Request | UTF-8 input bytes, locally preserved or reconstructed | Output cap and reasoning request | Actual result |
+| --- | ---: | --- | --- |
+| III-E synthetic evaluation, 12 calls | 252–396; provider prompt 91–123 tokens | 256; effort omitted | Eleven valid final answers in 11.29–32.53 s. Provider supplied reasoning content for all eleven despite omitted effort. The truncated call spent 255 of 256 completion tokens on reasoning. |
+| Hard-collateral cash implementation | 927; provider prompt 216 tokens | 2,048; high | HTTP 200, length, 2,047 reasoning tokens, 75.28 s. |
+| Rights payment and III-E audit loss | 714 and 1,136 | 2,048 and 1,024; both omitted | Response-header timeout at respective 60 s and 45 s transport limits, 69.01 and 55.35 s end to end. No HTTP response or measured prompt tokens. |
+| III-F sentinel posterior scorer | 542; provider prompt 125 tokens | 512; omitted | HTTP 200, exact model, length, 511 reasoning tokens, 36.52 s, no accepted candidate. |
+
+All of these used the qualified text-parts, nonstreaming response profile, with different final-output demands. The reasoning effort field omitted in several tasks is documented as serving `none`, but actual returned reasoning contradicts relying on omission as a budget guard. The successful pilot validates short structured answers under that setup. It did not establish adequate code-generation budget. The timeouts supply no evidence of truncation or parameter rejection. The compact III-F scorer did establish truncation under the smaller cap. Receipts preserve the distinction.
+
+NVIDIA documents Mistral SSE with separate reasoning and content deltas and a terminal event. This can expose progress after headers arrive. It cannot guarantee earlier connection or header delivery, and it does not increase the generation ceiling. No adapter change was necessary. For a distinct tiny scientific fixture, explicit documented `none` and a cap justified separately for final output and measured reasoning are appropriate. A proposal needs matching model identity, complete output, static restrictions and independent exact acceptance. Direct trial material stays internal.
+
+OpenRouter Super VL previously staged the III-C capacity kernel in 17.52 s with reported $0 and passed the later local acceptance. Lightning previously completed the units fixture in 131.14 s with reported $0. Those are different tasks and indicate accepted utility, not a head-to-head throughput result. The configured OpenRouter route remained at its local 12/12 rolling-day ceiling. Direct Lightning had qualification but no comparable accepted scientific kernel on that route. Mistral saved no integration effort in III-F, and no paid call or fallback was used. Use Super for compact kernels and Lightning for small data checks when the verified route has capacity. No new experimental inference was run.
+
+[Mistral API, request body, budget and streaming](https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/apireference) · [Trial terms §§1.2–1.4](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) · [Prior productive worker record](final-activation.md)

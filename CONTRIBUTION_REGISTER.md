@@ -116,3 +116,7 @@ The local scientific contribution is an independently replayed set of exact comp
 ### Programme III-E cognitive decisions
 
 Incremental Brier information and rank-based audit choice use standard projections and decision theory. The matched routing counterexample, exact world/source ambiguity and equal-cost collective control provide a scoped candidate computational contribution. The architecture matrix identifies which functional claims need intervention. Existing and feasibility model evidence does not establish hidden states or subjective experience. [Dossier](research/iii-e-cognition-dossier.md)
+
+### Programme III-F adaptive evidence
+
+The exact allocation study applies established Bayesian experiment design and selective inference. Its matched harmful, copied and blind controls show when relevance and independence matter beyond routine success and where nominal policy gains fail. [Dossier](research/iii-f-adaptive-dossier.md)

@@ -354,3 +354,7 @@ The registered exact comparison and its independent reference verified all panel
 ## III-F first exact comparison
 
 Synthetic claim-targeted sentinels improved separation from a specified harmful omission and preserved true claims under the irrelevant anomaly relative to generic checks. Copied checks do not compound evidence. A blind omitted mechanism remains observationally equivalent to the valid case. All 40 reporting cells independently checked. v1.13.0 remains the public III-D/III-E release at `1a0a57da3b39c1790d524a8593c780960699c70b`. [III-F local result](research/iii-f-sentinel-results.md) · [Public release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.13.0)
+
+## III-F adaptive verification closure
+
+The immutable prior sentinel comparison replayed exactly. The 12-slot adaptive design checked 243 contexts and 28 policy cells with an independent rational reference. The nominal loss benefit over uniform reverses when the harmful omission shares the valid audit law. Hosted scoring did not produce an accepted candidate. [Dossier](research/iii-f-adaptive-dossier.md) · [Worker comparison](research/worker-reports/iii-f-worker-evaluation.md)

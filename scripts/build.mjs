@@ -304,7 +304,8 @@ for(const [dir,files] of [["echo-moments",["protocol.json","compute.py","referen
   ["iii-b2-price-inference",["protocol.md","protocol.json","run.py"]],
   ["iii-b2-endogenous-wealth",["protocol.md","protocol.json","worker-contract.md","market.py","run.py","audit.py","access-protocol.md","access-protocol.json","access.py"]],
   ["iii-e-cognition",["protocol.md","protocol.json","model-feasibility.json","model_pilot.py","worker-contract.md","run.py","reference.py","pilot_audit.py"]],
-  ["iii-f-sentinel",["protocol.md","protocol.json","run.py","reference.py"]]]){
+  ["iii-f-sentinel",["protocol.md","protocol.json","run.py","reference.py"]],
+  ["iii-f-adaptive",["protocol.md","protocol.json","worker-contract.md","run.py","reference.py"]]]){
   for(const name of files){
     const path="research/"+dir+"/"+name;
     copies.push([path,path]);
@@ -344,7 +345,7 @@ for (const file of ["REPRODUCIBILITY.md", "PORTFOLIO_AUDIT.md", "CONTRIBUTION_RE
 copies.push(["LICENSE","LICENSE"]);
 const iiiCStudies = ["iii-c-imperfect-information-001","iii-c-supplier-dependence-001","iii-c-import-accounts-001","iii-c-temporal-investment-001"];
 const inventory = archiveInventory();
-for(const id of [...iiiCStudies,"iii-b2-strategic-call-001","iii-b2-hard-collateral-001","iii-b2-transferable-rights-001","iii-b2-dealer-quote-001","iii-b2-technology-adoption-001","iii-b2-price-inference-001","iii-b2-endogenous-wealth-001","iii-b2-wealth-boundary-001","iii-e-cognitive-decisions-001","iii-f-sentinel-adequacy-001"]){
+for(const id of [...iiiCStudies,"iii-b2-strategic-call-001","iii-b2-hard-collateral-001","iii-b2-transferable-rights-001","iii-b2-dealer-quote-001","iii-b2-technology-adoption-001","iii-b2-price-inference-001","iii-b2-endogenous-wealth-001","iii-b2-wealth-boundary-001","iii-e-cognitive-decisions-001","iii-f-sentinel-adequacy-001","iii-f-adaptive-verification-001"]){
   const entry=inventory.research.find(item=>item.id===id);
   if(!entry)throw new Error("Missing verified advanced programme evidence "+id);
   for(const path of [entry.manifest,...entry.outputs.map(output=>output.path)])copies.push([path,path]);

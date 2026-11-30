@@ -312,3 +312,7 @@ Use the wealth runner and access runner with the `verify` argument, plus the sta
 ## III-E exact cognition
 
 Run `python -B research/iii-e-cognition/run.py verify` for the exact output hash and `python -B research/iii-e-cognition/reference.py` for the independent integer and closed-form checks. Run `python -B research/iii-e-cognition/model_pilot.py` for the offline design, semantic-answer and format checks. The local trial audit reads preserved ignored provider receipts and is separate from the public bundle. The historical concordance documents the source editions, units and negative eligibility decision. [Dossier](research/iii-e-cognition-dossier.md) · [Historical concordance](research/iii-d-freight-source-concordance.md)
+
+## III-F exact verification
+
+Run `python -B research/iii-f-sentinel/run.py verify` and `python -B research/iii-f-sentinel/reference.py` for the first matched comparison. Run `python -B research/iii-f-adaptive/run.py verify` and `python -B research/iii-f-adaptive/reference.py` for fresh post-discovery confirmation and adaptive allocation. Both references use exact fractions. [Dossier](research/iii-f-adaptive-dossier.md)
