@@ -1,0 +1,24 @@
+{
+  "id": "iii-g-feasible-information-001",
+  "menu": {
+    "prior": "1/2",
+    "accuracy": "3/4",
+    "safe": "7/8"
+  },
+  "feedback": {
+    "openingBudget": "1",
+    "signalCost": "1/4",
+    "signalAccuracy": "3/4",
+    "followupThreshold": "1",
+    "rebates": [
+      "0",
+      "1/4"
+    ],
+    "criterion": "sum of correct decisions"
+  },
+  "witness": {
+    "probability": "1/4",
+    "grantAfterErasure": "1/2",
+    "maxUses": 2
+  }
+}

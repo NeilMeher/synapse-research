@@ -1,0 +1,1 @@
+Return only a Python solve(data) function. Input data["eps"] is a list of rational strings. Starting from one, multiply (1-e) for each e. Return the reduced rational string for one minus the product. Use Fraction. An empty list returns "0". No files, tests, explanation or Markdown.
