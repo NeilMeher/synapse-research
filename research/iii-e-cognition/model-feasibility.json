@@ -1,0 +1,98 @@
+{
+  "id": "iii-e-mirage-feasibility-001",
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "provider": "nvidia",
+  "role": "mistral",
+  "profile": "proposal-direct",
+  "outputTokens": 256,
+  "timeoutSeconds": 40,
+  "minimumIntervalSeconds": 16,
+  "capabilityAllCorrect": 4,
+  "publication": "local trial evidence only",
+  "tasks": [
+    [
+      "D1",
+      "development",
+      "direct",
+      "labels",
+      "Which total is equal to 7 + 8?",
+      [
+        "14",
+        "15"
+      ],
+      1,
+      0,
+      0
+    ],
+    [
+      "D2",
+      "development",
+      "computed",
+      "position",
+      "A route with probability 1/4 of earning 8 credits otherwise earns 0. Another route guarantees 3 credits. Which option has higher expected credits?",
+      [
+        "the first route",
+        "the second route"
+      ],
+      1,
+      1,
+      0
+    ],
+    [
+      "H1",
+      "evaluation",
+      "direct",
+      "labels",
+      "Which option is the value of 12 minus 7?",
+      [
+        "5",
+        "6"
+      ],
+      0,
+      0,
+      0
+    ],
+    [
+      "H2",
+      "evaluation",
+      "direct",
+      "position",
+      "Which option is equal to 3 times 6?",
+      [
+        "18",
+        "21"
+      ],
+      0,
+      1,
+      0
+    ],
+    [
+      "H3",
+      "evaluation",
+      "computed",
+      "labels",
+      "An action yields 12 credits with probability 1/3, otherwise 0. A different action yields 3 credits for sure. Which has higher expected credits?",
+      [
+        "the uncertain action",
+        "the sure action"
+      ],
+      0,
+      0,
+      1
+    ],
+    [
+      "H4",
+      "evaluation",
+      "computed",
+      "position",
+      "A box contains 3 red circles, 2 red squares and 5 blue squares. An item is drawn uniformly. You learn it is red. What is the probability it is a square?",
+      [
+        "1/2",
+        "2/5"
+      ],
+      1,
+      0,
+      1
+    ]
+  ]
+}

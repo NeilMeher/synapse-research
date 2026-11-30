@@ -1,0 +1,66 @@
+{
+  "id": "iii-e-cognitive-decisions-001",
+  "routing": {
+    "baseError": [
+      "1/4",
+      "1/2"
+    ],
+    "signalAccuracy": "3/4",
+    "dependence": [
+      "independent",
+      "duplicate"
+    ],
+    "auditCost": "1/16",
+    "abstainCost": "2/5",
+    "ranks": [
+      "difficulty",
+      "confidence",
+      "monotone",
+      "calibratedConstant",
+      "disagreement",
+      "random",
+      "oracle"
+    ],
+    "exactTie": "uniform"
+  },
+  "memory": {
+    "switchProbability": "1/4",
+    "auditAccuracy": [
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "auditCost": [
+      "0",
+      "1/16",
+      "1/4"
+    ],
+    "measurement": [
+      "none",
+      "initial",
+      "current",
+      "timelyDateTwo"
+    ],
+    "priorWorldDrift": "1/2"
+  },
+  "collective": {
+    "accuracies": [
+      "4/5",
+      "3/4",
+      "3/4"
+    ],
+    "dependence": [
+      "independent",
+      "duplicate"
+    ],
+    "additionalBundleCost": "1/16"
+  },
+  "transducer": {
+    "inputs": [
+      0,
+      1
+    ],
+    "maxExhaustiveLength": 4,
+    "hiddenCycle": 3
+  }
+}
