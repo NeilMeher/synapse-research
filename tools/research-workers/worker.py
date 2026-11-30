@@ -39,7 +39,7 @@ SYNTHETIC_SMOKE = (
     'Do not read or write any file, call a tool, or claim that tests were run.\n'
     '{"width":7,"height":6,"code":"public-fixture"}'
 )
-TOKEN_BUDGET = {"smoke":1024,"units":4096,"proposal":8192,"proposal-direct":2048}
+TOKEN_BUDGET = {"smoke":1024,"units":4096,"proposal":8192,"proposal-direct":2048,"proposal-explicit-none":1024}
 ROLLING_LIMITS = {"openrouter": (12,4), "nvidia": (30,5)}  # (24-hour, minute), local checkout limits.
 KIMI_RETEST_TIMEOUT = 85
 BASELINE = (
@@ -275,6 +275,8 @@ def request_profile(provider, role, prompt, output_limit, timeout, *, task_kind=
         transport={"responseMode":"json","messageFormat":"text-parts","reasoningEffort":mistral[0],
                    "connectTimeoutSeconds":min(10,timeout),
                    "headerTimeoutSeconds":timeout,"readTimeoutSeconds":timeout}
+        if task_kind=="proposal-explicit-none":
+            transport["reasoningFieldExplicit"]=True
         fields.append(transport)
     return {"requestProfileSHA256":digest(json.dumps(fields).encode("utf-8")),
             "outputTokenLimit":output_limit,"requestTimeoutSeconds":timeout,**transport}
@@ -591,6 +593,7 @@ def candidate_contract(task):
         "iii-b2-wealth-settlement":"research/iii-b2-endogenous-wealth/worker-contract.md",
         "iii-e-audit-loss":"research/iii-e-cognition/worker-contract.md",
         "iii-f-sentinel-odds":"research/iii-f-adaptive/worker-contract.md",
+        "iii-g-witness-product":"research/iii-g-information/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path
@@ -662,6 +665,8 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
         if (provider=="nvidia" and model_role=="mistral"
             and task["id"] in ("iii-b2-rights-settlement","iii-e-audit-loss","iii-f-sentinel-odds")):
             task_kind="proposal-direct"
+        if provider=="nvidia" and model_role=="mistral" and task["id"]=="iii-g-witness-product":
+            task_kind="proposal-explicit-none"
         output_limit=output_budget(provider,task_kind,model_role)
         requested=task.get("outputTokens",output_limit)
         minimum = 256 if task_kind=="proposal-direct" else 1024

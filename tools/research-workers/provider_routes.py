@@ -13,7 +13,8 @@ KEY = {"openrouter":"OPENROUTER_API_KEY", "nvidia":"NVIDIA_API_KEY"}
 KIMI_MODEL = "moonshotai/kimi-k3.1-pro"
 MISTRAL_MODEL = "mistralai/mistral-large-4-1t-a52b"
 MISTRAL_PROFILES = {"smoke":("none",1024),"units":("none",2048),
-                    "proposal":("high",4096),"proposal-direct":("none",2048)}
+                    "proposal":("high",4096),"proposal-direct":("none",2048),
+                    "proposal-explicit-none":("none",1024)}
 ROUTES = {
     "openrouter":{
         "ultra":("nvidia/nemotron-3-ultra-550b-a55b:free","nvidia"),
@@ -244,7 +245,7 @@ def payload(provider, model, tag, prompt, output_limit, *, task_kind="smoke"):
         if type(output_limit) is not int or not 1<=output_limit<=ceiling:
             raise Blocked("Mistral output limit exceeds the approved task profile")
         body["messages"][0]["content"]=[{"type":"text","text":prompt}]
-        if effort!="none":
+        if effort!="none" or task_kind=="proposal-explicit-none":
             body["reasoning_effort"]=effort
     if provider=="openrouter":
         body["provider"]={"only":[tag],"order":[tag],"allow_fallbacks":False,

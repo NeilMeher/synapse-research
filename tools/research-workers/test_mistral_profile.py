@@ -45,6 +45,17 @@ class MistralProfileChecks(unittest.TestCase):
         self.assertEqual(proposal["reasoningEffort"],"high")
         self.assertNotEqual(proposal["requestProfileSHA256"],smoke["requestProfileSHA256"])
 
+    def test_bounded_explicit_none_profile(self):
+        profile = "proposal-explicit-none"
+        body = provider_routes.payload("nvidia",MODEL,None,"synthetic",1024,task_kind=profile)
+        self.assertEqual((body["stream"],body["reasoning_effort"],body["max_tokens"]), (False,"none",1024))
+        explicit = worker.request_profile("nvidia","mistral","synthetic",1024,65,task_kind=profile)
+        omitted = worker.request_profile("nvidia","mistral","synthetic",1024,65,task_kind="proposal-direct")
+        self.assertTrue(explicit["reasoningFieldExplicit"])
+        self.assertNotEqual(explicit["requestProfileSHA256"],omitted["requestProfileSHA256"])
+        with self.assertRaises(provider_routes.Blocked):
+            provider_routes.payload("nvidia",MODEL,None,"synthetic",1025,task_kind=profile)
+
     def test_hosted_proposal_uses_json_and_discards_reasoning_text(self):
         route = {"model":MODEL,"upstream":"Nvidia","endpoint":None}
         with (patch.object(worker,"preflight",return_value={"mistral":route}),

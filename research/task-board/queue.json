@@ -478,6 +478,28 @@
       "handoff": "Keep trial output internal. Compare the function against the independently sealed rational fixtures.",
       "localEvidence": "research/iii-f-adaptive-dossier.md",
       "completionMethod": "independent direct-likelihood reference after direct Mistral output exhaustion"
+    },
+    {
+      "id": "iii-g-witness-product",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "mistral",
+      "revision": "c57490a5e57766ec5745a5b0b0dbc26b6ec4da55",
+      "depends": [],
+      "purpose": "Independently implement the finite common-mass product fixture.",
+      "specification": "research/iii-g-information/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-g-witness-product.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 65,
+      "outputTokens": 1024,
+      "models": [
+        "mistral"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Write only the requested small function.",
+      "handoff": "Keep trial output internal. Accept only after static review and an exact check including the empty product."
     }
   ]
 }
