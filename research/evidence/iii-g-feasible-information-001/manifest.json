@@ -1,0 +1,22 @@
+{
+  "evidenceClass": "A exact finite mathematics",
+  "freeze": {
+    "revision": "c57490a5e57766ec5745a5b0b0dbc26b6ec4da55",
+    "sha256": {
+      "protocol.json": "950a0a9f9a8b20609f62041bb54d2188b59094f5c6f499ce1d0aec9f23e8333b",
+      "protocol.md": "5b7c15ee4a2f0cd816b2d9612a1650d9bd758b432d8f93a5c857633b5a7b4788",
+      "worker-contract.md": "eaabbbe3969afb09f4a1675d821d39ae41790a2ea9b2b11b299294a2923049d2"
+    }
+  },
+  "id": "iii-g-feasible-information-001",
+  "outputs": {
+    "results.json": {
+      "bytes": 2971,
+      "sha256": "736f37d285eb659e379aef5b113b7123690ca65c7b6746927558a5bc56dd5280"
+    }
+  },
+  "sourceSha256": {
+    "reference.py": "5fe8067eb6412a85c3b1880c7e3ab9ea8758a23a92b5c8ecae10a53a236fb70b",
+    "run.py": "e805b5a45f52d541f6c3119950874e0bdc7418ac7a8d1cba15119d3d2c8de627"
+  }
+}

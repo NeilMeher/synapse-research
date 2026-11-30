@@ -1,0 +1,146 @@
+{
+  "feedback": {
+    "fixed": {
+      "acquire": {
+        "date1Correct": "3/4",
+        "date2Access": "0",
+        "lifetime": "5/4"
+      },
+      "optionalValue": "0",
+      "skip": {
+        "date1Correct": "1/2",
+        "date2Access": "1",
+        "lifetime": "3/2"
+      },
+      "takingDifference": "-1/4"
+    },
+    "free": {
+      "acquire": {
+        "date1Correct": "3/4",
+        "date2Access": "1",
+        "lifetime": "7/4"
+      },
+      "optionalValue": "1/4",
+      "skip": {
+        "date1Correct": "1/2",
+        "date2Access": "1",
+        "lifetime": "3/2"
+      },
+      "takingDifference": "1/4"
+    },
+    "rebated": {
+      "acquire": {
+        "date1Correct": "3/4",
+        "date2Access": "3/4",
+        "lifetime": "13/8"
+      },
+      "optionalValue": "1/8",
+      "skip": {
+        "date1Correct": "1/2",
+        "date2Access": "1",
+        "lifetime": "3/2"
+      },
+      "takingDifference": "1/8"
+    }
+  },
+  "id": "iii-g-feasible-information-001",
+  "menu": {
+    "bothGuesses": {
+      "baseline": "1/2",
+      "signalValue": "1/4",
+      "withSignal": "3/4"
+    },
+    "oneGuess": {
+      "baseline": "1/2",
+      "signalValue": "0",
+      "withSignal": "1/2"
+    },
+    "safeAct": {
+      "baseline": "7/8",
+      "signalValue": "0",
+      "withSignal": "7/8"
+    },
+    "safeSubstitute": "-1/4",
+    "supportComplement": "1/4"
+  },
+  "witness": {
+    "contingent": {
+      "laws": [
+        {
+          "0/stop": "1/4",
+          "1/stop": "0",
+          "?/denied": "3/8",
+          "?/grant/0": "3/32",
+          "?/grant/1": "0",
+          "?/grant/?": "9/32"
+        },
+        {
+          "0/stop": "0",
+          "1/stop": "1/4",
+          "?/denied": "3/8",
+          "?/grant/0": "0",
+          "?/grant/1": "3/32",
+          "?/grant/?": "9/32"
+        }
+      ],
+      "minimumError": "21/64",
+      "tv": "11/32"
+    },
+    "copy": {
+      "laws": [
+        {
+          "0/0": "1/4",
+          "1/1": "0",
+          "?/?": "3/4"
+        },
+        {
+          "0/0": "0",
+          "1/1": "1/4",
+          "?/?": "3/4"
+        }
+      ],
+      "minimumError": "3/8",
+      "tv": "1/4"
+    },
+    "independent": {
+      "laws": [
+        {
+          "0/grant/0": "1/16",
+          "0/grant/?": "3/16",
+          "1/grant/1": "0",
+          "1/grant/?": "0",
+          "?/grant/0": "3/16",
+          "?/grant/1": "0",
+          "?/grant/?": "9/16"
+        },
+        {
+          "0/grant/0": "0",
+          "0/grant/?": "0",
+          "1/grant/1": "1/16",
+          "1/grant/?": "3/16",
+          "?/grant/0": "0",
+          "?/grant/1": "3/16",
+          "?/grant/?": "9/16"
+        }
+      ],
+      "minimumError": "9/32",
+      "tv": "7/16"
+    },
+    "single": {
+      "laws": [
+        {
+          "0": "1/4",
+          "1": "0",
+          "?": "3/4"
+        },
+        {
+          "0": "0",
+          "1": "1/4",
+          "?": "3/4"
+        }
+      ],
+      "minimumError": "3/8",
+      "tv": "1/4"
+    }
+  }
+}
