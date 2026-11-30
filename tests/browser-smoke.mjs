@@ -593,6 +593,23 @@ try {
         console.log("Reader DOMContentLoaded at 1440px · "+Math.round(navigation)+" ms");
       }
 
+      if(width===390){
+        assert.equal((await page.goto(new URL("reader.html?report=review",base).href)).status(),200);
+        await page.locator("#study-paper h1").filter({hasText:/external specialist review package/i}).waitFor();
+        const nav=page.getByRole("navigation",{name:"Evidence and downloads"});
+        for(const [label,title] of [
+          ["Monograph",/architecture of evidence/i],
+          ["Metacognition manuscript",/consequential metacognition/i],
+          ["Collateral manuscript",/collateral, price feedback/i],
+        ]){
+          await nav.getByRole("link",{name:label,exact:true}).click();
+          await page.locator("#study-paper h1").filter({hasText:title}).waitFor();
+          assert.match(await page.locator("#reader-status").textContent(),/Independent review pending/);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        }
+        console.log("Final monograph, review package and both manuscript readers passed at 390px");
+      }
+
       assert.equal((await page.goto(new URL("observatory.html",base).href)).status(),200);
       await page.getByText(/128 planned model requests/).waitFor();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
