@@ -1,10 +1,10 @@
 # Changelog
 
-## v1.15.0 · Programme research freeze
+## v1.15.0 · Bounded research foundation
 
 - Publish the mathematical monograph, two candidate manuscripts, an external specialist review package and final atlas links.
 - Add independently verified decision-menu, budget and adaptive transcript fixtures.
-- Freeze the bounded catalogue, keep historical and worker evidence intact, and record pending academic review.
+- Preserve the completed bounded studies, keep historical and worker evidence intact, and record pending academic review. The advanced research programme remains open.
 
 ## v1.14.0 · The economics of scientific evidence
 
