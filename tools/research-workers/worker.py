@@ -589,6 +589,7 @@ def candidate_contract(task):
         "iii-b2-adoption-equilibria":"research/iii-b2-technology-adoption/worker-contract.md",
         "iii-b2-quote-posterior":"research/iii-b2-price-inference/worker-contract.md",
         "iii-b2-wealth-settlement":"research/iii-b2-endogenous-wealth/worker-contract.md",
+        "iii-e-audit-loss":"research/iii-e-cognition/worker-contract.md",
     }
     path=specs.get(task["id"])
     if (task["check"]!="proposal" or path is None or task["specification"]!=path
@@ -657,7 +658,8 @@ def execute(task, tasks, resume=False, provider="opencode", trial_only=False, ov
     if model_role is not None:
         prompt,check,checks=candidate_contract(task)
         task_kind=task["check"]
-        if provider=="nvidia" and model_role=="mistral" and task["id"]=="iii-b2-rights-settlement":
+        if (provider=="nvidia" and model_role=="mistral"
+            and task["id"] in ("iii-b2-rights-settlement","iii-e-audit-loss")):
             task_kind="proposal-direct"
         output_limit=output_budget(provider,task_kind,model_role)
         requested=task.get("outputTokens",output_limit)

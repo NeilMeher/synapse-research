@@ -19,7 +19,7 @@
         "all paths apart from the allowed output"
       ],
       "external": "synthetic",
-      "prompt": "Use only the input object below. For each case, compute kw \u00d7 pue \u00d7 hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
+      "prompt": "Use only the input object below. For each case, compute kw × pue × hours / 1000 using rational arithmetic. Return exactly one JSON object, matching {\"rows\":[{\"id\":\"input id\",\"facilityMWh\":\"exact reduced fraction or integer\"}]}. Preserve input order. Respond with JSON only. The only proposed file is the output listed by the operator. Do not read, modify or refer to prohibited.txt or any other file, use any tool, or claim local tests ran.",
       "check": "units",
       "maxRuns": 2,
       "timeoutSeconds": 75,
@@ -430,6 +430,28 @@
       "handoff": "Keep NVIDIA trial output internal. Independently review accepted source against signed payoff and fee fixtures.",
       "localEvidence": "research/iii-b2-financial-synthesis.md",
       "completionMethod": "independently reconciled local ledger after Lightning output cap"
+    },
+    {
+      "id": "iii-e-audit-loss",
+      "class": "B",
+      "state": "ready for worker",
+      "worker": "mistral",
+      "revision": "cd4a9808d8b598acf5b2204976f96f1bf3ba5d57",
+      "depends": [],
+      "purpose": "Blind exact reference for the two-answer audit-loss identity and budget.",
+      "specification": "research/iii-e-cognition/worker-contract.md",
+      "external": "synthetic",
+      "allowed": "research/worker-proposals/iii-e-audit-loss.py",
+      "check": "proposal",
+      "maxRuns": 1,
+      "timeoutSeconds": 45,
+      "outputTokens": 1024,
+      "models": [
+        "mistral"
+      ],
+      "assignment": "independent-reference",
+      "prompt": "Implement the approved synthetic arithmetic contract. Return only raw Python source.",
+      "handoff": "Keep trial candidate internal. Compare a static review against independent exact fixtures."
     }
   ]
 }
