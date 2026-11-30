@@ -1,0 +1,22 @@
+{
+  "evidenceClass": "A exact finite mathematics",
+  "freeze": {
+    "revision": "cd4a9808d8b598acf5b2204976f96f1bf3ba5d57",
+    "sha256": {
+      "protocol.json": "0f08029003828f4e625e736890a628d9ba9270aed0b7665d83284da7ab093fb2",
+      "protocol.md": "c233fb781506796af444dc3ee4592dab587e82360f5059dd3a07dc7be912eb15",
+      "worker-contract.md": "0e5076aae01263b417992c2c2c714f3f98e66ad303146968d36cb9e32df42343"
+    }
+  },
+  "id": "iii-e-cognitive-decisions-001",
+  "outputs": {
+    "results.json": {
+      "bytes": 27824,
+      "sha256": "dd598b8b800fba78ee7dd779b8ea31d17ae9436e164a0496f5b97aa11ba236cb"
+    }
+  },
+  "sourceSha256": {
+    "reference.py": "bcdf3b4762feab32780ee6f30dbb8496974273a1b3daaac6af05dde1c91a1827",
+    "run.py": "2add9ca4c364e08659ca5dfda4f9b3f10fe08ebb5550d679f653f634a175eacc"
+  }
+}

@@ -308,3 +308,7 @@ Run `python -B research/iii-b2-technology-adoption/run.py verify` and `python -B
 ## III-B.2 endogenous wealth and final synthesis
 
 Use the wealth runner and access runner with the `verify` argument, plus the standalone `audit.py` settlement check in `research/iii-b2-endogenous-wealth`. The frozen inputs and earlier references must be in checkout history. The main grid and separately registered affordability follow-on replay in exact rational arithmetic. [Synthesis and limits](research/iii-b2-financial-synthesis.md)
+
+## III-E exact cognition
+
+Run `python -B research/iii-e-cognition/run.py verify` for the exact output hash and `python -B research/iii-e-cognition/reference.py` for the independent integer and closed-form checks. Run `python -B research/iii-e-cognition/model_pilot.py` for the offline design, semantic-answer and format checks. The local trial audit reads preserved ignored provider receipts and is separate from the public bundle. The historical concordance documents the source editions, units and negative eligibility decision. [Dossier](research/iii-e-cognition-dossier.md) · [Historical concordance](research/iii-d-freight-source-concordance.md)

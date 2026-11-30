@@ -434,7 +434,7 @@
     {
       "id": "iii-e-audit-loss",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "mistral",
       "revision": "cd4a9808d8b598acf5b2204976f96f1bf3ba5d57",
       "depends": [],
@@ -451,7 +451,9 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Implement the approved synthetic arithmetic contract. Return only raw Python source.",
-      "handoff": "Keep trial candidate internal. Compare a static review against independent exact fixtures."
+      "handoff": "Keep trial candidate internal. Compare a static review against independent exact fixtures.",
+      "localEvidence": "research/iii-e-cognition-dossier.md",
+      "completionMethod": "independent finite action enumeration after direct Mistral response-header timeout"
     }
   ]
 }

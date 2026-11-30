@@ -1,0 +1,1511 @@
+{
+  "collective": {
+    "duplicate": {
+      "bayes": "4/5",
+      "joint": [
+        {
+          "reports": [
+            0,
+            0,
+            0
+          ],
+          "truthMass": [
+            "3/10",
+            "1/40"
+          ]
+        },
+        {
+          "reports": [
+            0,
+            1,
+            1
+          ],
+          "truthMass": [
+            "1/10",
+            "3/40"
+          ]
+        },
+        {
+          "reports": [
+            1,
+            0,
+            0
+          ],
+          "truthMass": [
+            "3/40",
+            "1/10"
+          ]
+        },
+        {
+          "reports": [
+            1,
+            1,
+            1
+          ],
+          "truthMass": [
+            "1/40",
+            "3/10"
+          ]
+        }
+      ],
+      "jointNetGain": "-1/16",
+      "majority": "3/4",
+      "majorityNetGain": "-9/80",
+      "marginals": [
+        "4/5",
+        "3/4",
+        "3/4"
+      ],
+      "strongest": "4/5"
+    },
+    "independent": {
+      "bayes": "69/80",
+      "joint": [
+        {
+          "reports": [
+            0,
+            0,
+            0
+          ],
+          "truthMass": [
+            "9/40",
+            "1/160"
+          ]
+        },
+        {
+          "reports": [
+            0,
+            0,
+            1
+          ],
+          "truthMass": [
+            "3/40",
+            "3/160"
+          ]
+        },
+        {
+          "reports": [
+            0,
+            1,
+            0
+          ],
+          "truthMass": [
+            "3/40",
+            "3/160"
+          ]
+        },
+        {
+          "reports": [
+            0,
+            1,
+            1
+          ],
+          "truthMass": [
+            "1/40",
+            "9/160"
+          ]
+        },
+        {
+          "reports": [
+            1,
+            0,
+            0
+          ],
+          "truthMass": [
+            "9/160",
+            "1/40"
+          ]
+        },
+        {
+          "reports": [
+            1,
+            0,
+            1
+          ],
+          "truthMass": [
+            "3/160",
+            "3/40"
+          ]
+        },
+        {
+          "reports": [
+            1,
+            1,
+            0
+          ],
+          "truthMass": [
+            "3/160",
+            "3/40"
+          ]
+        },
+        {
+          "reports": [
+            1,
+            1,
+            1
+          ],
+          "truthMass": [
+            "1/160",
+            "9/40"
+          ]
+        }
+      ],
+      "jointNetGain": "0",
+      "majority": "69/80",
+      "majorityNetGain": "0",
+      "marginals": [
+        "4/5",
+        "3/4",
+        "3/4"
+      ],
+      "strongest": "4/5"
+    }
+  },
+  "id": "iii-e-cognitive-decisions-001",
+  "memory": {
+    "cases": [
+      {
+        "accuracy": "1/2",
+        "anchor": "none",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "none",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "none",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "none",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "none",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "none",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "none",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "none",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "none",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "initial",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "initial",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "initial",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "initial",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "initial",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "initial",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "initial",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "initial",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "initial",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "current",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "current",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "current",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "current",
+        "cost": "0",
+        "risk": "1/16",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "current",
+        "cost": "1/16",
+        "risk": "5/64",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "current",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "current",
+        "cost": "0",
+        "risk": "0",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "current",
+        "cost": "1/16",
+        "risk": "1/64",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "current",
+        "cost": "1/4",
+        "risk": "1/16",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "timelyDateTwo",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "timelyDateTwo",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "timelyDateTwo",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "timelyDateTwo",
+        "cost": "0",
+        "risk": "1/16",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "timelyDateTwo",
+        "cost": "1/16",
+        "risk": "5/64",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "timelyDateTwo",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "timelyDateTwo",
+        "cost": "0",
+        "risk": "0",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "timelyDateTwo",
+        "cost": "1/16",
+        "risk": "1/64",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "timelyDateTwo",
+        "cost": "1/4",
+        "risk": "1/16",
+        "verificationRate": "1/4"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "lateDateTwo",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "lateDateTwo",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1/2",
+        "anchor": "lateDateTwo",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "lateDateTwo",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "lateDateTwo",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "3/4",
+        "anchor": "lateDateTwo",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "lateDateTwo",
+        "cost": "0",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "lateDateTwo",
+        "cost": "1/16",
+        "risk": "1/8",
+        "verificationRate": "0"
+      },
+      {
+        "accuracy": "1",
+        "anchor": "lateDateTwo",
+        "cost": "1/4",
+        "risk": "1/8",
+        "verificationRate": "0"
+      }
+    ],
+    "passive": [
+      {
+        "conditionalMass": [
+          "3/8",
+          "3/8"
+        ],
+        "reports": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conditionalMass": [
+          "1/8",
+          "1/8"
+        ],
+        "reports": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "conditionalMass": [
+          "1/8",
+          "1/8"
+        ],
+        "reports": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "conditionalMass": [
+          "3/8",
+          "3/8"
+        ],
+        "reports": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "routing": {
+    "duplicate": {
+      "brier": {
+        "calibratedConstant": "15/64",
+        "confidence": "27/160",
+        "difficulty": "7/32",
+        "monotone": "5373/16000"
+      },
+      "cells": [
+        {
+          "cues": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "errors": [
+            "1/2",
+            "3/4"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "11/16",
+            "confidence": "9/16",
+            "difficulty": "9/16",
+            "disagreement": "11/16",
+            "monotone": "9/16",
+            "oracle": "7/16",
+            "random": "11/16"
+          },
+          "weight": "3/16"
+        },
+        {
+          "cues": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "errors": [
+            "1/2",
+            "1/4"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "7/16",
+            "confidence": "5/16",
+            "difficulty": "9/16",
+            "disagreement": "7/16",
+            "monotone": "5/16",
+            "oracle": "3/16",
+            "random": "7/16"
+          },
+          "weight": "3/16"
+        },
+        {
+          "cues": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "errors": [
+            "1/10",
+            "3/4"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "39/80",
+            "confidence": "13/80",
+            "difficulty": "13/80",
+            "disagreement": "39/80",
+            "monotone": "13/80",
+            "oracle": "11/80",
+            "random": "39/80"
+          },
+          "weight": "5/16"
+        },
+        {
+          "cues": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "errors": [
+            "1/10",
+            "1/4"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "19/80",
+            "confidence": "13/80",
+            "difficulty": "13/80",
+            "disagreement": "19/80",
+            "monotone": "13/80",
+            "oracle": "7/80",
+            "random": "19/80"
+          },
+          "weight": "5/16"
+        }
+      ],
+      "panelLoss": {
+        "abstain": "4/5",
+        "always": "3/4",
+        "calibratedConstant": "7/16",
+        "confidence": "17/64",
+        "difficulty": "5/16",
+        "difficultyOptionalAbstain": "13/20",
+        "disagreement": "7/16",
+        "monotone": "17/64",
+        "optionalOptimal": "79/320",
+        "oracle": "3/16",
+        "random": "7/16"
+      }
+    },
+    "independent": {
+      "brier": {
+        "calibratedConstant": "15/64",
+        "confidence": "303/2240",
+        "difficulty": "7/32",
+        "monotone": "73797/224000"
+      },
+      "cells": [
+        {
+          "cues": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "errors": [
+            "3/4",
+            "9/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "71/80",
+            "confidence": "13/16",
+            "difficulty": "13/16",
+            "disagreement": "71/80",
+            "monotone": "13/16",
+            "oracle": "59/80",
+            "random": "71/80"
+          },
+          "weight": "15/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "errors": [
+            "3/4",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "11/16",
+            "confidence": "9/16",
+            "difficulty": "13/16",
+            "disagreement": "13/16",
+            "monotone": "9/16",
+            "oracle": "7/16",
+            "random": "11/16"
+          },
+          "weight": "9/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "errors": [
+            "3/4",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "11/16",
+            "confidence": "9/16",
+            "difficulty": "13/16",
+            "disagreement": "13/16",
+            "monotone": "9/16",
+            "oracle": "7/16",
+            "random": "11/16"
+          },
+          "weight": "9/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "errors": [
+            "3/4",
+            "1/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "39/80",
+            "confidence": "13/80",
+            "difficulty": "13/16",
+            "disagreement": "39/80",
+            "monotone": "13/80",
+            "oracle": "11/80",
+            "random": "39/80"
+          },
+          "weight": "15/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "9/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "51/80",
+            "confidence": "5/16",
+            "difficulty": "5/16",
+            "disagreement": "77/80",
+            "monotone": "5/16",
+            "oracle": "23/80",
+            "random": "51/80"
+          },
+          "weight": "15/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "7/16",
+            "confidence": "5/16",
+            "difficulty": "5/16",
+            "disagreement": "7/16",
+            "monotone": "5/16",
+            "oracle": "3/16",
+            "random": "7/16"
+          },
+          "weight": "9/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "7/16",
+            "confidence": "5/16",
+            "difficulty": "5/16",
+            "disagreement": "7/16",
+            "monotone": "5/16",
+            "oracle": "3/16",
+            "random": "7/16"
+          },
+          "weight": "9/256"
+        },
+        {
+          "cues": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "1/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "19/80",
+            "confidence": "13/80",
+            "difficulty": "5/16",
+            "disagreement": "13/80",
+            "monotone": "13/80",
+            "oracle": "7/80",
+            "random": "19/80"
+          },
+          "weight": "15/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "9/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "51/80",
+            "confidence": "5/16",
+            "difficulty": "5/16",
+            "disagreement": "77/80",
+            "monotone": "5/16",
+            "oracle": "23/80",
+            "random": "51/80"
+          },
+          "weight": "15/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "7/16",
+            "confidence": "5/16",
+            "difficulty": "5/16",
+            "disagreement": "7/16",
+            "monotone": "5/16",
+            "oracle": "3/16",
+            "random": "7/16"
+          },
+          "weight": "9/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "7/16",
+            "confidence": "5/16",
+            "difficulty": "5/16",
+            "disagreement": "7/16",
+            "monotone": "5/16",
+            "oracle": "3/16",
+            "random": "7/16"
+          },
+          "weight": "9/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "errors": [
+            "1/4",
+            "1/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "19/80",
+            "confidence": "13/80",
+            "difficulty": "5/16",
+            "disagreement": "13/80",
+            "monotone": "13/80",
+            "oracle": "7/80",
+            "random": "19/80"
+          },
+          "weight": "15/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "errors": [
+            "1/28",
+            "9/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "297/560",
+            "confidence": "11/112",
+            "difficulty": "11/112",
+            "disagreement": "297/560",
+            "monotone": "11/112",
+            "oracle": "53/560",
+            "random": "297/560"
+          },
+          "weight": "35/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "errors": [
+            "1/28",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "37/112",
+            "confidence": "11/112",
+            "difficulty": "11/112",
+            "disagreement": "11/112",
+            "monotone": "11/112",
+            "oracle": "9/112",
+            "random": "37/112"
+          },
+          "weight": "21/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "errors": [
+            "1/28",
+            "1/2"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "37/112",
+            "confidence": "11/112",
+            "difficulty": "11/112",
+            "disagreement": "11/112",
+            "monotone": "11/112",
+            "oracle": "9/112",
+            "random": "37/112"
+          },
+          "weight": "21/256"
+        },
+        {
+          "cues": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "errors": [
+            "1/28",
+            "1/10"
+          ],
+          "verifyLoss": {
+            "calibratedConstant": "73/560",
+            "confidence": "11/112",
+            "difficulty": "11/112",
+            "disagreement": "73/560",
+            "monotone": "11/112",
+            "oracle": "37/560",
+            "random": "73/560"
+          },
+          "weight": "35/256"
+        }
+      ],
+      "panelLoss": {
+        "abstain": "4/5",
+        "always": "3/4",
+        "calibratedConstant": "7/16",
+        "confidence": "245/1024",
+        "difficulty": "5/16",
+        "difficultyOptionalAbstain": "13/20",
+        "disagreement": "7/16",
+        "monotone": "245/1024",
+        "optionalOptimal": "271/1280",
+        "oracle": "3/16",
+        "random": "7/16"
+      }
+    }
+  },
+  "transducer": [
+    {
+      "augmentedCounter": 0,
+      "prompts": [],
+      "responses": []
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0
+      ],
+      "responses": [
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1
+      ],
+      "responses": [
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 2,
+      "prompts": [
+        0,
+        0
+      ],
+      "responses": [
+        0,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 2,
+      "prompts": [
+        0,
+        1
+      ],
+      "responses": [
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 2,
+      "prompts": [
+        1,
+        0
+      ],
+      "responses": [
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 2,
+      "prompts": [
+        1,
+        1
+      ],
+      "responses": [
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        0,
+        0,
+        0
+      ],
+      "responses": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        0,
+        0,
+        1
+      ],
+      "responses": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        0,
+        1,
+        0
+      ],
+      "responses": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        0,
+        1,
+        1
+      ],
+      "responses": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        1,
+        0,
+        0
+      ],
+      "responses": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        1,
+        0,
+        1
+      ],
+      "responses": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        1,
+        1,
+        0
+      ],
+      "responses": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 0,
+      "prompts": [
+        1,
+        1,
+        1
+      ],
+      "responses": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "responses": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "responses": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "responses": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "responses": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "responses": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "responses": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "responses": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "responses": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "responses": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "responses": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "responses": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "responses": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "responses": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "responses": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "responses": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "augmentedCounter": 1,
+      "prompts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "responses": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

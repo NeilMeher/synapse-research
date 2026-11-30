@@ -54,3 +54,7 @@ The current [master research roadmap](research/master-roadmap.md) records the ve
 [Programme III-C synthesis](research/iii-c-temporal-dossier.md) links the frozen scheduling and investment contrast with the existing information, supplier and producer-account studies.
 
 The [III-B.2 financial dossier](research/iii-b2-financial-synthesis.md) links the exact market and information studies with the new two-date wealth evidence, manuscript scope and CHRONOS identification handoff.
+
+### Artificial belief and its limits
+
+[Programme III-E](research/iii-e-cognition-dossier.md) connects confidence, memory, verification and collective decisions with an exact finite archive. The [III-D freight concordance](research/iii-d-freight-source-concordance.md) records why the reviewed historical data do not support a matched causal estimate.

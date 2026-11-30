@@ -297,3 +297,7 @@ Replay `python -B research/iii-b2-endogenous-wealth/run.py verify`, `python -B r
 ## III-D public freight source concordance
 
 The bounded historical comparison identifies reported starts for both named sections and reconciles the 16 monthly network train-count observations in the operator’s 2021–22 report. Two months differ across the operator’s reporting vintages. The reviewed sources yield zero repeated comparable pre-opening observations and zero eligible untreated donors. Close the public-source causal branch descriptively. The v1.12.0 financial release is publicly verified at commit `9054a88cadb7b375b4c735eaac6f8e391fa9b610`. [Source concordance](research/iii-d-freight-source-concordance.md) · [Verified release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.12.0)
+
+## III-E exact cognition and scoped transition
+
+Exact design freeze `cd4a9808d8b598acf5b2204976f96f1bf3ba5d57`. Instrument freeze `265767d2ee68a855218f3fa5ac1c6d89016b167a`. Exact result hash `dd598b8b800fba78ee7dd779b8ea31d17ae9436e164a0496f5b97aa11ba236cb`. Next freeze the III-F equal-budget omitted-mechanism sentinel comparison. [Dossier](research/iii-e-cognition-dossier.md) · [Roadmap](research/master-roadmap.md)

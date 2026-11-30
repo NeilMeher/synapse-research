@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.13.0 · Artificial belief and consequential verification
+
+- Add the exact matched cognition study, its independent reference, and three claim-ledger records on verification ranking, source change and duplicate evidence.
+- Publish the cognitive architecture dossier and theory-to-measurement matrix with the historical freight concordance.
+- Preserve the empirical and architectural measurement limits. Direct trial material remains internal.
+
 ## v1.12.0 - Financial fragility and access to information
 
 - Archive exact strategic orders, hard collateral, rights reallocation, dealer pricing, costly adoption, overlapping price inference and realised wealth.

@@ -1,4 +1,4 @@
-# SYNAPSE master research roadmap · version 8
+# SYNAPSE master research roadmap · version 9
 
 This file is the authoritative programme sequence reconciled with the final master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
 
@@ -13,14 +13,14 @@ This file is the authoritative programme sequence reconciled with the final mast
 | III-C.5 integrated decisions | Bounded scope complete. v1.11.0 publicly verified. External academic review pending. | Preserve released evidence and prepare an external review package at Programme IV. |
 | III-B.2 dynamic financial systems | Registered synthetic scope complete and publicly verified in v1.12.0. | Preserve verified release evidence and obtain external specialist review before manuscript submission. |
 | III-D historical and empirical economics | Public-source freight comparison closed descriptively after the [source concordance](iii-d-freight-source-concordance.md). | Causal comparison requires a licensed fixed-market panel with repeated pre-opening outcomes and defensible unexposed donors. |
-| III-E architecture of artificial cognition | Existing functional and archival studies, with advanced investigation pending. | Freeze capable-model measurement before any targeted replication. Separate claims about behavior from experience and check human ethics before participant research. |
+| III-E architecture of artificial cognition | Registered exact cognitive and internal instrument-feasibility scope complete. | Retain the capable-model discrimination question and architectural intervention limits for any distinct follow-on. |
 | III-F epistemology and scientific discovery | Existing finite and adaptive evidence. Claim-specific adequacy pending. | Equal-budget matched sentinel and omitted-mechanism validation. Distinguish false acceptance and withholding. |
 | III-G mathematical unification | Mathematical design pending prior programme results. | Compare exact shared mechanisms and non-transfers with closest theory. |
 | IV research freeze and publication | Programme-wide freeze pending. | Audit claim ledger, prepare defensible manuscript candidates and monograph, and obtain real independent academic review. |
 
 ## Next executable research decision
 
-The [III-B.2 synthesis](iii-b2-financial-synthesis.md) closes the registered synthetic mechanism. The [III-D source concordance](iii-d-freight-source-concordance.md) extends the historical record and finds no eligible causal panel in the reviewed sources. The next research decision is the smallest registered III-E measurement comparison supported by the archived model evidence and current access.
+The [III-B.2 synthesis](iii-b2-financial-synthesis.md) closes the registered synthetic mechanism. The [III-D source concordance](iii-d-freight-source-concordance.md) extends the historical record and finds no eligible causal panel in the reviewed sources. The [III-E dossier](iii-e-cognition-dossier.md) completes the exact cognition and instrument feasibility scope. The next research decision is the registered equal-budget III-F sentinel comparison against an omitted mechanism.
 
 ## Final directive governance
 

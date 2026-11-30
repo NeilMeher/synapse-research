@@ -13,154 +13,418 @@
   },
   "claims": [
     {
-      "id": "mirage-measurement", "lab": "MIRAGE", "class": "F", "status": "Technical measurement report",
-      "study": "mirage-measurement-synthesis-001", "archive": "research/evidence/mirage-measurement-synthesis-001/estimand-register.json",
-      "report": "research/mirage-measurement-synthesis.md", "protocol": "research/mirage-measurement-protocol.md",
+      "id": "mirage-measurement",
+      "lab": "MIRAGE",
+      "class": "F",
+      "status": "Technical measurement report",
+      "study": "mirage-measurement-synthesis-001",
+      "archive": "research/evidence/mirage-measurement-synthesis-001/estimand-register.json",
+      "report": "research/mirage-measurement-synthesis.md",
+      "protocol": "research/mirage-measurement-protocol.md",
       "claim": "The replay separates answer coverage, scorable confidence and full-plan performance. The matched cross-model replication generated zero responses.",
-      "metrics": [["Replayed requests", "/archivedRequests", "count"], ["Matched requests executed", "/matchedMIRAGE003/executed", "count"]],
+      "metrics": [
+        [
+          "Replayed requests",
+          "/archivedRequests",
+          "count"
+        ],
+        [
+          "Matched requests executed",
+          "/matchedMIRAGE003/executed",
+          "count"
+        ]
+      ],
       "verification": "python -B research/mirage-measurement/replay.py verify",
       "assumption": "Canonical content and exact parsing are aligned to the original prompts.",
       "objection": "Response extraction and missingness can change the denominator.",
       "boundary": "The archives support bounded functional measurement. The capability controls cannot identify model or device effects."
     },
     {
-      "id": "morpheus-audit-loss", "lab": "MORPHEUS", "class": "B", "status": "Candidate methodology paper",
-      "study": "morpheus-adaptive-reliability-confirmatory-002", "archive": "research/evidence/morpheus-adaptive-reliability-confirmatory-002/summary.json",
-      "report": "research/morpheus-audit-confirmatory-results.md", "protocol": "research/morpheus-confirmatory-protocol.md",
+      "id": "morpheus-audit-loss",
+      "lab": "MORPHEUS",
+      "class": "B",
+      "status": "Candidate methodology paper",
+      "study": "morpheus-adaptive-reliability-confirmatory-002",
+      "archive": "research/evidence/morpheus-adaptive-reliability-confirmatory-002/summary.json",
+      "report": "research/morpheus-audit-confirmatory-results.md",
+      "protocol": "research/morpheus-confirmatory-protocol.md",
       "claim": "During registered bursts, corrected EWMA had lower full-history decision loss than corrected cumulative updating.",
-      "metrics": [["Paired loss difference", "/contrasts/correctedMemory/estimate", "pp"], ["95% paired interval", "/contrasts/correctedMemory/interval95", "pp"]],
+      "metrics": [
+        [
+          "Paired loss difference",
+          "/contrasts/correctedMemory/estimate",
+          "pp"
+        ],
+        [
+          "95% paired interval",
+          "/contrasts/correctedMemory/interval95",
+          "pp"
+        ]
+      ],
       "verification": "python -B research/morpheus-confirmatory/reference.py",
       "assumption": "Bounded histories and known audit-channel correction.",
       "objection": "Misspecified audit noise or stationary conditions can erase the gain.",
       "boundary": "This contrast leaves stationary and recovery penalties visible. No field reliability calibration is present."
     },
     {
-      "id": "axiom-strategic-commitment", "lab": "AXIOM", "class": "A", "status": "Exact companion fixture",
-      "study": "axiom-strategic-settlement-001", "archive": "research/evidence/axiom-strategic-settlement-001/commitment.json",
-      "report": "research/axiom-strategic-settlement.md", "protocol": "research/axiom-strategic/protocol.json",
+      "id": "axiom-strategic-commitment",
+      "lab": "AXIOM",
+      "class": "A",
+      "status": "Exact companion fixture",
+      "study": "axiom-strategic-settlement-001",
+      "archive": "research/evidence/axiom-strategic-settlement-001/commitment.json",
+      "report": "research/axiom-strategic-settlement.md",
+      "protocol": "research/axiom-strategic/protocol.json",
       "claim": "The buyer's maximin value is unchanged across the finite audit grid in the registered price and action menu.",
-      "metrics": [["Audit and cost settings", "/cases", "length"], ["First setting buyer value", "/cases/0/buyerMaximin", "scalar"]],
+      "metrics": [
+        [
+          "Audit and cost settings",
+          "/cases",
+          "length"
+        ],
+        [
+          "First setting buyer value",
+          "/cases/0/buyerMaximin",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/axiom-strategic/run.py verify",
       "assumption": "Buyer commitment is credible and the seller responds within the enumerated menu.",
       "objection": "Renegotiation or a wider menu could change the optimum.",
       "boundary": "Exact rational calculation. Results apply to the stated game with complete prescribed settlement rules."
     },
     {
-      "id": "echo-majority", "lab": "ECHO", "class": "F", "status": "Candidate technical report",
-      "study": "echo-public-empirical-001", "archive": "empirical/archives/echo-public-empirical-001/results.json",
-      "report": "papers/echo-public.md", "protocol": "research/echo-public-protocol.md",
+      "id": "echo-majority",
+      "lab": "ECHO",
+      "class": "F",
+      "status": "Candidate technical report",
+      "study": "echo-public-empirical-001",
+      "archive": "empirical/archives/echo-public-empirical-001/results.json",
+      "report": "papers/echo-public.md",
+      "protocol": "research/echo-public-protocol.md",
       "claim": "Seven-member strict majority had lower full-plan accuracy than the calibration-selected individual on held-out questions.",
-      "metrics": [["Held-out items", "/n", "count"], ["Paired accuracy change", "/primary/estimate", "pp"], ["Paired interval", "/primary/interval", "pp"]],
+      "metrics": [
+        [
+          "Held-out items",
+          "/n",
+          "count"
+        ],
+        [
+          "Paired accuracy change",
+          "/primary/estimate",
+          "pp"
+        ],
+        [
+          "Paired interval",
+          "/primary/interval",
+          "pp"
+        ]
+      ],
       "verification": "python -B empirical/echo-public/reference.py",
       "assumption": "Canonicalized question groups were separated prospectively in the research split.",
       "objection": "Availability, extraction, language, model quality and benchmark exposure can differ.",
       "boundary": "Frozen public predictions from selected tasks. A bilingual causal explanation would require separate validation."
     },
     {
-      "id": "civilizations-reentry", "lab": "GAME OF CIVILIZATIONS", "class": "B", "status": "Candidate integrated mechanism paper",
-      "study": "institutional-trust-dynamics-001", "archive": "research/evidence/institutional-trust-dynamics-001/summary.json",
-      "report": "research/institutional-trust-results.md", "protocol": "research/institutional-trust-protocol.md",
+      "id": "civilizations-reentry",
+      "lab": "GAME OF CIVILIZATIONS",
+      "class": "B",
+      "status": "Candidate integrated mechanism paper",
+      "study": "institutional-trust-dynamics-001",
+      "archive": "research/evidence/institutional-trust-dynamics-001/summary.json",
+      "report": "research/institutional-trust-results.md",
+      "protocol": "research/institutional-trust-protocol.md",
       "claim": "At the same audit cost, observed probes restored supplier offers relative to masked probes after temporary failure.",
-      "metrics": [["Offer-share change", "/contrasts/reentry/estimate", "pp"], ["95% paired interval", "/contrasts/reentry/interval95", "pp"], ["Welfare change, utility ticks", "/contrasts/welfare/estimate", "scalar"]],
+      "metrics": [
+        [
+          "Offer-share change",
+          "/contrasts/reentry/estimate",
+          "pp"
+        ],
+        [
+          "95% paired interval",
+          "/contrasts/reentry/interval95",
+          "pp"
+        ],
+        [
+          "Welfare change, utility ticks",
+          "/contrasts/welfare/estimate",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/institutional-trust/reference.py",
       "assumption": "A two-supplier world, fixed probe opportunities, myopic effort and conserved settlement.",
       "objection": "The gain could reverse under renegotiation, audit selection or different outside options.",
       "boundary": "The offer result and aggregate modeled welfare coexist with individual losses. Real procurement effect remains unknown."
     },
     {
-      "id": "institutional-inspection-timing", "lab": "GAME OF CIVILIZATIONS", "class": "B", "status": "Registered institutional mechanism",
-      "study": "institutional-selective-learning-003", "archive": "research/evidence/institutional-selective-learning-003/summary.json",
-      "report": "research/institutional-v3-results.md", "protocol": "research/institutional-recovery-protocol.md",
+      "id": "institutional-inspection-timing",
+      "lab": "GAME OF CIVILIZATIONS",
+      "class": "B",
+      "status": "Registered institutional mechanism",
+      "study": "institutional-selective-learning-003",
+      "archive": "research/evidence/institutional-selective-learning-003/summary.json",
+      "report": "research/institutional-v3-results.md",
+      "protocol": "research/institutional-recovery-protocol.md",
       "claim": "History-dependent timing raised buyer payoff against the best reserved slot in a recovering regime with one mandatory inspection. The zero-inspection planner achieved higher payoff.",
-      "metrics": [["Timing difference, utility units", "/contrasts/timing/estimate", "scalar"], ["95% paired interval", "/contrasts/timing/interval", "scalar"], ["Relative to zero inspections", "/contrasts/auditVsFreeChoice/estimate", "scalar"]],
+      "metrics": [
+        [
+          "Timing difference, utility units",
+          "/contrasts/timing/estimate",
+          "scalar"
+        ],
+        [
+          "95% paired interval",
+          "/contrasts/timing/interval",
+          "scalar"
+        ],
+        [
+          "Relative to zero inspections",
+          "/contrasts/auditVsFreeChoice/estimate",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/institutional-recovery/reference.py",
       "assumption": "Known action-specific emissions, identical inspection fees and fixed contingent delivery incentives.",
       "objection": "Flexible timing preserves trading opportunities even when readings are masked.",
       "boundary": "Synthetic benchmark. The four-policy interaction is inconclusive and actual supplier audit responses remain unmeasured."
     },
     {
-      "id": "axiom-advance-and-renewal", "lab": "AXIOM", "class": "A", "status": "Verified restricted commitment model",
-      "study": "axiom-institutional-contracts-003", "archive": "research/evidence/institutional-selective-learning-003/fixtures.json",
-      "report": "research/institutional-v3-mathematics.md", "protocol": "research/institutional-recovery/contracts.json",
+      "id": "axiom-advance-and-renewal",
+      "lab": "AXIOM",
+      "class": "A",
+      "status": "Verified restricted commitment model",
+      "study": "axiom-institutional-contracts-003",
+      "archive": "research/evidence/institutional-selective-learning-003/fixtures.json",
+      "report": "research/institutional-v3-mathematics.md",
+      "protocol": "research/institutional-recovery/contracts.json",
       "claim": "A two-unit advance with a committed follow-up after delivery implements work for a zero-cash supplier at discount .75.",
-      "metrics": [["Advance, cash units", "/contracts/7/rows/12/advance", "scalar"], ["Guaranteed buyer utility", "/contracts/7/rows/12/guaranteedBuyer", "scalar"]],
+      "metrics": [
+        [
+          "Advance, cash units",
+          "/contracts/7/rows/12/advance",
+          "scalar"
+        ],
+        [
+          "Guaranteed buyer utility",
+          "/contracts/7/rows/12/guaranteedBuyer",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/institutional-recovery/reference.py",
       "assumption": "Buyer commits to the stated two-period menu with an independent next opportunity.",
       "objection": "Renegotiation, borrowing or a wider offer menu could change the feasible choice.",
       "boundary": "Exact conditional response and conserved transfers. The committed policy supplies no equilibrium claim for a game with renegotiation."
     },
     {
-      "id": "chronos-haul", "lab": "CHRONOS", "class": "D", "status": "Descriptive source note",
-      "study": "nexus-ai-transition-002", "archive": "research/evidence/nexus-ai-transition-002/summary.json",
-      "report": "research/infrastructure-capacity-results.md", "protocol": "research/chronos-causal-readiness.md",
+      "id": "chronos-haul",
+      "lab": "CHRONOS",
+      "class": "D",
+      "status": "Descriptive source note",
+      "study": "nexus-ai-transition-002",
+      "archive": "research/evidence/nexus-ai-transition-002/summary.json",
+      "report": "research/infrastructure-capacity-results.md",
+      "protocol": "research/chronos-causal-readiness.md",
       "claim": "Derived national mean revenue-freight haul fell between the two compatible Board fiscal years.",
-      "metrics": [["2023–24 mean haul, km", "/history/national/0/meanHaulKm", "scalar"], ["2024–25 mean haul, km", "/history/national/1/meanHaulKm", "scalar"], ["Eligible linked corridor rows", "/history/matchedTreatmentOutcomeRows", "count"]],
+      "metrics": [
+        [
+          "2023–24 mean haul, km",
+          "/history/national/0/meanHaulKm",
+          "scalar"
+        ],
+        [
+          "2024–25 mean haul, km",
+          "/history/national/1/meanHaulKm",
+          "scalar"
+        ],
+        [
+          "Eligible linked corridor rows",
+          "/history/matchedTreatmentOutcomeRows",
+          "count"
+        ]
+      ],
       "verification": "python -B scripts/extract_chronos.py --check; python -B research/infrastructure-capacity/reference.py",
       "assumption": "Revenue tonnes and net tonne-km have matched national and fiscal-year coverage.",
       "objection": "Changing shipment mix, service patterns and scope can shift aggregate haul.",
       "boundary": "Observed aggregates and derived arithmetic. Corridor treatment and comparable outcome join remains unavailable."
     },
     {
-      "id": "noesis-decision-value", "lab": "NOESIS", "class": "A", "status": "Discovery paper component",
-      "study": "noesis-corrected-discovery-002", "archive": "research/evidence/noesis-corrected-discovery-002/evaluation.json",
-      "report": "research/noesis-finite-results.md", "protocol": "research/noesis-finite-protocol.md",
+      "id": "noesis-decision-value",
+      "lab": "NOESIS",
+      "class": "A",
+      "status": "Discovery paper component",
+      "study": "noesis-corrected-discovery-002",
+      "archive": "research/evidence/noesis-corrected-discovery-002/evaluation.json",
+      "report": "research/noesis-finite-results.md",
+      "protocol": "research/noesis-finite-protocol.md",
       "claim": "Expected decision-value acquisition and family-information acquisition produced identical primary focal decision loss.",
-      "metrics": [["Exact primary difference", "/primaryDifference", "scalar"], ["Checked traces", "/tracesChecked", "count"]],
+      "metrics": [
+        [
+          "Exact primary difference",
+          "/primaryDifference",
+          "scalar"
+        ],
+        [
+          "Checked traces",
+          "/tracesChecked",
+          "count"
+        ]
+      ],
       "verification": "python -B research/noesis-finite/study.py verify",
       "assumption": "Four coherent fitted model-amplitude states, fixed loss and disjoint evaluation points.",
       "objection": "Changing the chosen action, loss, prior or omitted generator could reverse the ranking.",
       "boundary": "Finite exact example. The original Gaussian disagreement proxy is preserved as a separate study."
     },
     {
-      "id": "scientia-optional-looks", "lab": "SCIENTIA", "class": "A", "status": "Exact discovery companion",
-      "study": "scientia-adaptive-verification-002", "archive": "research/evidence/scientia-adaptive-verification-002/sequential-and-integrated.json",
-      "report": "research/scientia-adaptive-results.md", "protocol": "research/scientia-adaptive-protocol.md",
+      "id": "scientia-optional-looks",
+      "lab": "SCIENTIA",
+      "class": "A",
+      "status": "Exact discovery companion",
+      "study": "scientia-adaptive-verification-002",
+      "archive": "research/evidence/scientia-adaptive-verification-002/sequential-and-integrated.json",
+      "report": "research/scientia-adaptive-results.md",
+      "protocol": "research/scientia-adaptive-protocol.md",
       "claim": "Unadjusted peeking across up to eight fair Bernoulli rounds has higher exact false-report probability than the fixed or evidence-process procedure.",
-      "metrics": [["Unadjusted looks", "/scenarios/8/1~12/peek/report", "scalar"], ["Fixed look", "/scenarios/8/1~12/fixed/report", "scalar"], ["Evidence process", "/scenarios/8/1~12/evidence/report", "scalar"]],
+      "metrics": [
+        [
+          "Unadjusted looks",
+          "/scenarios/8/1~12/peek/report",
+          "scalar"
+        ],
+        [
+          "Fixed look",
+          "/scenarios/8/1~12/fixed/report",
+          "scalar"
+        ],
+        [
+          "Evidence process",
+          "/scenarios/8/1~12/evidence/report",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/scientia-adaptive/run.py verify",
       "assumption": "Conditional Bernoulli null for fresh observations given the stopping history.",
       "objection": "Copied evidence violates the conditional null and breaks the guarantee.",
       "boundary": "Exact registered stopping rule. The historical Gaussian-tail discrepancy remains archived."
     },
     {
-      "id": "reflex-shared-signals", "lab": "REFLEX", "class": "B", "status": "Market mechanism technical report",
-      "study": "market-information-fragility-001", "archive": "research/evidence/market-information-fragility-001/summary.json",
-      "report": "research/market-fragility-results.md", "protocol": "research/market-fragility-protocol.md",
+      "id": "reflex-shared-signals",
+      "lab": "REFLEX",
+      "class": "B",
+      "status": "Market mechanism technical report",
+      "study": "market-information-fragility-001",
+      "archive": "research/evidence/market-information-fragility-001/summary.json",
+      "report": "research/market-fragility-results.md",
+      "protocol": "research/market-fragility-protocol.md",
       "claim": "Shared errors increased closing-price error versus independent joint signals with the same marginals.",
-      "metrics": [["Paired pricing error, ticks", "/contrasts/reflex/estimate", "scalar"], ["95% paired interval, ticks", "/contrasts/reflex/interval95", "scalar"]],
+      "metrics": [
+        [
+          "Paired pricing error, ticks",
+          "/contrasts/reflex/estimate",
+          "scalar"
+        ],
+        [
+          "95% paired interval, ticks",
+          "/contrasts/reflex/interval95",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/market-fragility/reference.py",
       "assumption": "Prescribed liquidity, integer price impact and fixed signal accuracy.",
       "objection": "The higher-order laws affect order timing and nonlinear execution. Their tail ranking need not transfer to prices.",
       "boundary": "Synthetic market. Zero impact and non-binding thin depth are retained controls."
     },
     {
-      "id": "alpha-capital", "lab": "ALPHA DECAY", "class": "B", "status": "Market mechanism technical report",
-      "study": "market-information-fragility-001", "archive": "research/evidence/market-information-fragility-001/summary.json",
-      "report": "research/market-fragility-results.md", "protocol": "research/market-fragility-protocol.md",
+      "id": "alpha-capital",
+      "lab": "ALPHA DECAY",
+      "class": "B",
+      "status": "Market mechanism technical report",
+      "study": "market-information-fragility-001",
+      "archive": "research/evidence/market-information-fragility-001/summary.json",
+      "report": "research/market-fragility-results.md",
+      "protocol": "research/market-fragility-protocol.md",
       "claim": "At fixed headcount and impact two, increasing capital share from 25% to 50% reduced net marked return.",
-      "metrics": [["Paired change, basis points", "/contrasts/capital/estimate", "scalar"], ["95% paired interval", "/contrasts/capital/interval95", "scalar"], ["Fixed-capital headcount effect", "/contrasts/headcount/estimate", "scalar"]],
+      "metrics": [
+        [
+          "Paired change, basis points",
+          "/contrasts/capital/estimate",
+          "scalar"
+        ],
+        [
+          "95% paired interval",
+          "/contrasts/capital/interval95",
+          "scalar"
+        ],
+        [
+          "Fixed-capital headcount effect",
+          "/contrasts/headcount/estimate",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/market-fragility/reference.py",
       "assumption": "Synthetic position marks use a common terminal fundamental and include fees.",
       "objection": "Other fee rules, different constraints and strategy switching can make headcount matter.",
       "boundary": "Conditional strategy capacity. No risk-adjusted return for a traded asset is estimated."
     },
     {
-      "id": "artha-capped-bundle", "lab": "ARTHA", "class": "C", "status": "Physical-economy technical report",
-      "study": "nexus-ai-transition-002", "archive": "research/evidence/nexus-ai-transition-002/summary.json",
-      "report": "research/infrastructure-capacity-results.md", "protocol": "research/infrastructure-capacity-protocol.md",
+      "id": "artha-capped-bundle",
+      "lab": "ARTHA",
+      "class": "C",
+      "status": "Physical-economy technical report",
+      "study": "nexus-ai-transition-002",
+      "archive": "research/evidence/nexus-ai-transition-002/summary.json",
+      "report": "research/infrastructure-capacity-results.md",
+      "protocol": "research/infrastructure-capacity-protocol.md",
       "claim": "The hypothetical c14 spare-output ceiling makes the five-rack order bundle infeasible at fixed sourcing.",
-      "metrics": [["Output required, million USD", "/cases/3/candidates/4/delivery/bounds/0/required", "scalar"], ["Divisible bundle proportion", "/cases/3/candidates/4/delivery/share", "fraction"], ["Feasible whole racks", "/cases/3/selectedRacks", "count"]],
+      "metrics": [
+        [
+          "Output required, million USD",
+          "/cases/3/candidates/4/delivery/bounds/0/required",
+          "scalar"
+        ],
+        [
+          "Divisible bundle proportion",
+          "/cases/3/candidates/4/delivery/share",
+          "fraction"
+        ],
+        [
+          "Feasible whole racks",
+          "/cases/3/selectedRacks",
+          "count"
+        ]
+      ],
       "verification": "python -B research/infrastructure-capacity/reference.py",
       "assumption": "Fixed ADB coefficients, a proportional bundle and an imposed c14 capacity.",
       "objection": "Actual suppliers could substitute inputs, reallocate production or change prices.",
       "boundary": "Deterministic import and output accounts. The ADB inputs are observed, and the actual capacity limit is unknown."
     },
     {
-      "id": "energia-limits", "lab": "ENERGIA", "class": "C", "status": "Physical-economy technical report",
-      "study": "nexus-ai-transition-002", "archive": "research/evidence/nexus-ai-transition-002/summary.json",
-      "report": "research/infrastructure-capacity-results.md", "protocol": "research/infrastructure-capacity-protocol.md",
+      "id": "energia-limits",
+      "lab": "ENERGIA",
+      "class": "C",
+      "status": "Physical-economy technical report",
+      "study": "nexus-ai-transition-002",
+      "archive": "research/evidence/nexus-ai-transition-002/summary.json",
+      "report": "research/infrastructure-capacity-results.md",
+      "protocol": "research/infrastructure-capacity-protocol.md",
       "claim": "Improved design raised feasible size. Grid-only expansion after the efficiency improvement left capital binding.",
-      "metrics": [["Baseline racks", "/cases/0/selectedRacks", "count"], ["Efficient racks", "/cases/2/selectedRacks", "count"], ["Grid upgrade racks", "/cases/4/selectedRacks", "count"]],
+      "metrics": [
+        [
+          "Baseline racks",
+          "/cases/0/selectedRacks",
+          "count"
+        ],
+        [
+          "Efficient racks",
+          "/cases/2/selectedRacks",
+          "count"
+        ],
+        [
+          "Grid upgrade racks",
+          "/cases/4/selectedRacks",
+          "count"
+        ]
+      ],
       "verification": "python -B research/infrastructure-capacity/reference.py",
       "assumption": "Facility demand, PUE, water, network and finance constraints follow the frozen envelopes.",
       "objection": "Coincident peak, scheduler feasibility and water supply may add other bottlenecks.",
@@ -236,44 +500,113 @@
       "boundary": "Exact market accounting and prediction scores for this market. No observed financial or AI adoption effect."
     },
     {
-      "id": "convergence-primary", "lab": "CONVERGENCE", "class": "B", "status": "Archived inconclusive comparison",
-      "study": "convergence-confirmatory-001", "archive": "results/convergence-confirmatory.json",
-      "report": "papers/convergence.md", "protocol": "research/convergence-confirmatory.md",
+      "id": "convergence-primary",
+      "lab": "CONVERGENCE",
+      "class": "B",
+      "status": "Archived inconclusive comparison",
+      "study": "convergence-confirmatory-001",
+      "archive": "results/convergence-confirmatory.json",
+      "report": "papers/convergence.md",
+      "protocol": "research/convergence-confirmatory.md",
       "claim": "Both registered primary intervals include zero.",
-      "metrics": [["Dependence interval", "/contrasts/0/interval", "scalar"], ["Confidence-by-dependence interval", "/contrasts/1/interval", "scalar"]],
+      "metrics": [
+        [
+          "Dependence interval",
+          "/contrasts/0/interval",
+          "scalar"
+        ],
+        [
+          "Confidence-by-dependence interval",
+          "/contrasts/1/interval",
+          "scalar"
+        ]
+      ],
       "verification": "python -B scripts/reference_convergence.py",
       "assumption": "Matched common shocks, fixed synthetic confidence and execution.",
       "objection": "Use of calibrated real signals or longer dynamics can change risk.",
       "boundary": "Intervals do not resolve direction in these synthetic outcomes."
     },
     {
-      "id": "episteme-adequacy", "lab": "EPISTEME", "class": "B", "status": "Candidate discovery paper",
-      "study": "episteme-dependent-multiclaim-002", "archive": "research/evidence/episteme-dependent-multiclaim-002/summary.json",
-      "report": "research/episteme-multiclaim-results.md", "protocol": "research/episteme-multiclaim-protocol.md",
+      "id": "episteme-adequacy",
+      "lab": "EPISTEME",
+      "class": "B",
+      "status": "Candidate discovery paper",
+      "study": "episteme-dependent-multiclaim-002",
+      "archive": "research/evidence/episteme-dependent-multiclaim-002/summary.json",
+      "report": "research/episteme-multiclaim-results.md",
+      "protocol": "research/episteme-multiclaim-protocol.md",
       "claim": "The omnibus adequacy gate suppressed true local directional reports under the registered strong sentinel shift.",
-      "metrics": [["True reports per programme", "/contrasts/primary/estimate", "scalar"], ["95% paired interval", "/contrasts/primary/interval95", "scalar"]],
+      "metrics": [
+        [
+          "True reports per programme",
+          "/contrasts/primary/estimate",
+          "scalar"
+        ],
+        [
+          "95% paired interval",
+          "/contrasts/primary/interval95",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/episteme-multiclaim/reference.py",
       "assumption": "Three claims fixed after discovery, equal paid slots, independent sentinel during valid validation.",
       "objection": "A local gate or a different scientific loss could favor a different procedure.",
       "boundary": "The signal at one site tells us little about the omitted cubic generator at other sites."
     },
     {
-      "id": "polis-settlement", "lab": "POLIS", "class": "B", "status": "Institutional companion",
-      "study": "polis2-confirmatory-001", "archive": "results/polis2-confirmatory.json",
-      "report": "research/polis2-audit.md", "protocol": "research/polis2-confirmatory.md",
+      "id": "polis-settlement",
+      "lab": "POLIS",
+      "class": "B",
+      "status": "Institutional companion",
+      "study": "polis2-confirmatory-001",
+      "archive": "results/polis2-confirmatory.json",
+      "report": "research/polis2-audit.md",
+      "protocol": "research/polis2-confirmatory.md",
       "claim": "The registered contract-by-policy interaction changed resource satisfaction. Contingent joint and fixed policies made identical choices in the stated menu.",
-      "metrics": [["Matched interaction", "/interaction/estimate", "pp"], ["95% interval", "/interaction/interval", "pp"], ["Matched contingent choices, worlds", "/cells/5/sameJointFixed", "count"]],
+      "metrics": [
+        [
+          "Matched interaction",
+          "/interaction/estimate",
+          "pp"
+        ],
+        [
+          "95% interval",
+          "/interaction/interval",
+          "pp"
+        ],
+        [
+          "Matched contingent choices, worlds",
+          "/cells/5/sameJointFixed",
+          "count"
+        ]
+      ],
       "verification": "python -B scripts/reference_polis2.py",
       "assumption": "Prescribed surplus, feasible resource transfers and registered valuation rules.",
       "objection": "Interchanging the settlement contract changes the strategic opportunity set.",
       "boundary": "Equality applies to this menu, decision rule and matched environments."
     },
     {
-      "id": "nexus-npv-and-output", "lab": "NEXUS", "class": "C", "status": "Physical-economy technical report",
-      "study": "nexus-ai-transition-002", "archive": "research/evidence/nexus-ai-transition-002/summary.json",
-      "report": "research/infrastructure-capacity-results.md", "protocol": "research/infrastructure-capacity-protocol.md",
+      "id": "nexus-npv-and-output",
+      "lab": "NEXUS",
+      "class": "C",
+      "status": "Physical-economy technical report",
+      "study": "nexus-ai-transition-002",
+      "archive": "research/evidence/nexus-ai-transition-002/summary.json",
+      "report": "research/infrastructure-capacity-results.md",
+      "protocol": "research/infrastructure-capacity-protocol.md",
       "claim": "The efficient high-domestic case has negative private project NPV and positive modeled domestic value added.",
-      "metrics": [["Project NPV, USD", "/cases/2/candidates/4/finance/projectNPV", "usd"], ["Domestic value added, million USD", "/cases/2/candidates/4/economy/valueAdded", "scalar"]],
+      "metrics": [
+        [
+          "Project NPV, USD",
+          "/cases/2/candidates/4/finance/projectNPV",
+          "usd"
+        ],
+        [
+          "Domestic value added, million USD",
+          "/cases/2/candidates/4/economy/valueAdded",
+          "scalar"
+        ]
+      ],
       "verification": "python -B research/infrastructure-capacity/reference.py",
       "assumption": "Disjoint initial procurement mapped at a common scenario producer-value basis.",
       "objection": "No opportunity cost or counterfactual welfare calculation values the economic effects.",
@@ -682,6 +1015,107 @@
       "assumption": "Separately frozen near-fee wallet, known fee and explicit treasury reset.",
       "objection": "Affordability is distinct from the equilibrium decision to renew.",
       "boundary": "Finite synthetic positive and negative settlements only."
+    },
+    {
+      "id": "mirage-verification-ranking",
+      "lab": "MIRAGE",
+      "claim": "A strictly monotone overconfident report preserves verification decisions with one required slot. A better-scoring pooled calibrated constant routes verification worse in the registered panel.",
+      "metrics": [
+        [
+          "Posterior or monotone verification loss",
+          "/routing/independent/panelLoss/confidence",
+          "scalar"
+        ],
+        [
+          "Constant-report verification loss",
+          "/routing/independent/panelLoss/calibratedConstant",
+          "scalar"
+        ],
+        [
+          "Difficulty-only verification loss",
+          "/routing/independent/panelLoss/difficulty",
+          "scalar"
+        ]
+      ],
+      "assumption": "Locked answers, equal unit error and audit costs, perfect correction, one required audit per two-item panel.",
+      "objection": "Optional auditing and unequal treatment effects can make absolute probabilities and action-specific values important.",
+      "boundary": "Exact synthetic mechanism. Actual-model pilot does not identify confidence discrimination.",
+      "class": "A",
+      "status": "Verified exact finite mechanism",
+      "study": "iii-e-cognitive-decisions-001",
+      "archive": "research/evidence/iii-e-cognitive-decisions-001/results.json",
+      "report": "research/iii-e-cognition-dossier.md",
+      "protocol": "research/iii-e-cognition/protocol.md",
+      "verification": "python -B research/iii-e-cognition/reference.py"
+    },
+    {
+      "id": "morpheus-source-versus-world-change",
+      "lab": "MORPHEUS",
+      "claim": "A world reversal and a source inversion have identical passive report laws. A timely independent anchor can separate them and improve decisions.",
+      "metrics": [
+        [
+          "Passive decision loss",
+          "/memory/cases/4/risk",
+          "scalar"
+        ],
+        [
+          "Timely anchor decision loss",
+          "/memory/cases/22/risk",
+          "scalar"
+        ],
+        [
+          "Timely anchor verification rate",
+          "/memory/cases/22/verificationRate",
+          "scalar"
+        ]
+      ],
+      "assumption": "One persistent change, equal prior model odds, audit accuracy 3/4, cost 1/16 and decision after three reports.",
+      "objection": "Misspecified audit accuracy, dependent anchors or recurrent regime changes alter the threshold.",
+      "boundary": "Exact finite constructed example. It supplies no inference about persistent memory in an actual language model.",
+      "class": "A",
+      "status": "Verified exact finite mechanism",
+      "study": "iii-e-cognitive-decisions-001",
+      "archive": "research/evidence/iii-e-cognitive-decisions-001/results.json",
+      "report": "research/iii-e-cognition-dossier.md",
+      "protocol": "research/iii-e-cognition/protocol.md",
+      "verification": "python -B research/iii-e-cognition/reference.py"
+    },
+    {
+      "id": "echo-duplicate-verification-value",
+      "lab": "ECHO",
+      "claim": "The same marginal accuracies yield a majority improvement under independent signals and a loss under duplicated signals. The independent gain is exactly exhausted by the registered acquisition cost.",
+      "metrics": [
+        [
+          "Strongest member",
+          "/collective/independent/strongest",
+          "scalar"
+        ],
+        [
+          "Independent majority",
+          "/collective/independent/majority",
+          "scalar"
+        ],
+        [
+          "Duplicate majority",
+          "/collective/duplicate/majority",
+          "scalar"
+        ],
+        [
+          "Independent net value",
+          "/collective/independent/jointNetGain",
+          "scalar"
+        ]
+      ],
+      "assumption": "Binary symmetric signal channels, conditional independence or exact copies, cost 1/16 for the extra pair.",
+      "objection": "Other joint error laws or costs can reverse the comparison.",
+      "boundary": "Exact law; empirical model-family labels do not establish independence.",
+      "class": "A",
+      "status": "Verified exact finite mechanism",
+      "study": "iii-e-cognitive-decisions-001",
+      "archive": "research/evidence/iii-e-cognitive-decisions-001/results.json",
+      "report": "research/iii-e-cognition-dossier.md",
+      "protocol": "research/iii-e-cognition/protocol.md",
+      "verification": "python -B research/iii-e-cognition/reference.py"
     }
   ]
 }

@@ -112,3 +112,7 @@ The exact potential and funding feedback use established tools. At a matched auc
 ## III-B.2 final financial synthesis
 
 The local scientific contribution is an independently replayed set of exact comparisons of how collateral institutions, information and realised funding affect feasible choices, private incentives and welfare. Main wealth effects include lost affordability, fee-driven rank reversal and a separate near-fee positive case. A bounded computational manuscript merits review. No empirical AI attribution or general capital-concentration theorem is claimed. [Financial dossier](research/iii-b2-financial-synthesis.md)
+
+### Programme III-E cognitive decisions
+
+Incremental Brier information and rank-based audit choice use standard projections and decision theory. The matched routing counterexample, exact world/source ambiguity and equal-cost collective control provide a scoped candidate computational contribution. The architecture matrix identifies which functional claims need intervention. Existing and feasibility model evidence does not establish hidden states or subjective experience. [Dossier](research/iii-e-cognition-dossier.md)

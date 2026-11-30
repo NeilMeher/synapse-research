@@ -134,6 +134,9 @@ jobs:
       - run: python -B research/iii-b2-endogenous-wealth/run.py verify
       - run: python -B research/iii-b2-endogenous-wealth/access.py verify
       - run: python -B research/iii-b2-endogenous-wealth/audit.py
+      - run: python -B research/iii-e-cognition/run.py verify
+      - run: python -B research/iii-e-cognition/reference.py
+      - run: python -B research/iii-e-cognition/model_pilot.py
       - run: node scripts/programme-evidence.mjs verify
       - run: npm run build
       - name: Install browser QA tooling

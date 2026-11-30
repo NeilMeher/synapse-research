@@ -346,3 +346,7 @@ The wealth tree reconciles 312 exact environments, 20,178 deviations and 37,094 
 ## III-D public freight source concordance
 
 The bounded historical comparison identifies reported starts for both named sections and reconciles the 16 monthly network train-count observations in the operator’s 2021–22 report. Two months differ across the operator’s reporting vintages. The reviewed sources yield zero repeated comparable pre-opening observations and zero eligible untreated donors. Close the public-source causal branch descriptively. The v1.12.0 financial release is publicly verified at commit `9054a88cadb7b375b4c735eaac6f8e391fa9b610`. [Source concordance](research/iii-d-freight-source-concordance.md) · [Verified release](https://github.com/NeilMeher/synapse-research/releases/tag/v1.12.0)
+
+## III-E cognition and measurement
+
+The registered exact comparison and its independent reference verified all panel likelihood and decision rows, 45 source-versus-world audit cases and 31 hidden-state response histories. The internal 12-request feasibility study opened its evaluation gate. The held-aside instrument yields no discriminability estimate. Trial material stays in the private receipt area. This checkpoint closes the scoped measurement work and leaves a suitably powered capable-model confirmation open. [Dossier](research/iii-e-cognition-dossier.md)
