@@ -1,0 +1,73 @@
+{
+  "id": "iii-f-adaptive-verification-001",
+  "amount": {
+    "discoveryPerCandidate": 2,
+    "routinePerSelected": 2,
+    "selected": 2,
+    "auditSlots": 2,
+    "totalSlots": 12
+  },
+  "candidates": {
+    "A": [
+      "3/8",
+      "1/2",
+      "1/8"
+    ],
+    "B": [
+      "5/8",
+      "1/8",
+      "1/4"
+    ],
+    "C": [
+      "1/2",
+      "1/4",
+      "1/4"
+    ]
+  },
+  "types": [
+    "V",
+    "H",
+    "N"
+  ],
+  "discovery": [
+    "3/4",
+    "7/8",
+    "1/4"
+  ],
+  "routine": [
+    "3/4",
+    "3/4",
+    "1/2"
+  ],
+  "sentinel": [
+    "3/4",
+    "1/4",
+    "3/4"
+  ],
+  "blindSentinel": [
+    "3/4",
+    "3/4",
+    "3/4"
+  ],
+  "cost": {
+    "falseReport": 2,
+    "withholdTrue": 1
+  },
+  "policies": [
+    "uniform",
+    "random",
+    "discovery",
+    "risk",
+    "greedy",
+    "adaptive",
+    "oracle"
+  ],
+  "laws": [
+    "independent",
+    "copy"
+  ],
+  "scenarios": [
+    "nominal",
+    "blind"
+  ]
+}
