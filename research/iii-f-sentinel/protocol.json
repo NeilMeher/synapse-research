@@ -1,0 +1,88 @@
+{
+  "id": "iii-f-sentinel-adequacy-001",
+  "validationSlots": 6,
+  "routineNull": "1/2",
+  "routineSize": "1/8",
+  "claim": "The positive routine effect transports to the named target intervention.",
+  "worlds": {
+    "valid": {
+      "truth": true,
+      "routine": "3/4",
+      "target": "3/4",
+      "global": "3/4",
+      "mixture": "1/2"
+    },
+    "harmfulOmission": {
+      "truth": false,
+      "routine": "3/4",
+      "target": "1/4",
+      "global": "1/4",
+      "mixture": "1/4"
+    },
+    "irrelevantOmission": {
+      "truth": true,
+      "routine": "3/4",
+      "target": "3/4",
+      "global": "1/4",
+      "mixture": "1/4"
+    },
+    "blindOmission": {
+      "truth": false,
+      "routine": "3/4",
+      "target": "3/4",
+      "global": "3/4",
+      "mixture": "0"
+    },
+    "ordinaryRoutineNull": {
+      "truth": false,
+      "routine": "1/2",
+      "target": "3/4",
+      "global": "3/4",
+      "mixture": "0"
+    }
+  },
+  "falseReportCost": 4,
+  "trueWithholdCost": 1,
+  "policies": [
+    [
+      "routine",
+      0,
+      "none"
+    ],
+    [
+      "reserve1",
+      1,
+      "none"
+    ],
+    [
+      "reserve2",
+      2,
+      "none"
+    ],
+    [
+      "target1",
+      1,
+      "target"
+    ],
+    [
+      "target2",
+      2,
+      "target"
+    ],
+    [
+      "global1",
+      1,
+      "global"
+    ],
+    [
+      "global2",
+      2,
+      "global"
+    ],
+    [
+      "targetCopy2",
+      2,
+      "target"
+    ]
+  ]
+}
