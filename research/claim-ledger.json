@@ -847,6 +847,80 @@
       "boundary": "Finite decision analysis, without a general false-discovery guarantee for transport claims.",
       "class": "A",
       "status": "Verified exact finite mechanism"
+    },
+    {
+      "id": "noesis-information-menu-interaction",
+      "lab": "NOESIS",
+      "claim": "The same observation complements some action-menu expansions and substitutes for others. When early acquisition changes future affordability, taking the signal can lower lifetime utility even though optional access has nonnegative value.",
+      "metrics": [
+        [
+          "Second guess complement",
+          "/menu/supportComplement",
+          "scalar"
+        ],
+        [
+          "Safe action substitution",
+          "/menu/safeSubstitute",
+          "scalar"
+        ],
+        [
+          "Early acquisition under fixed resources",
+          "/feedback/fixed/takingDifference",
+          "scalar"
+        ],
+        [
+          "Early acquisition with correct-answer rebate",
+          "/feedback/rebated/takingDifference",
+          "scalar"
+        ]
+      ],
+      "assumption": "Nested finite fixed action menus for the first result. The separate budget case charges only the future affordability account.",
+      "objection": "The comparison changes under different safe acts, fees, timing or resource transitions.",
+      "boundary": "Exact illustrations of action-value conditions, without inferred effects outside these instruments.",
+      "class": "A",
+      "status": "Verified exact finite mechanism",
+      "study": "iii-g-feasible-information-001",
+      "archive": "research/evidence/iii-g-feasible-information-001/results.json",
+      "report": "research/final-monograph.md",
+      "protocol": "research/iii-g-information/protocol.md",
+      "verification": "python -B research/iii-g-information/reference.py"
+    },
+    {
+      "id": "episteme-adaptive-transcript-bound",
+      "lab": "EPISTEME",
+      "claim": "An adaptive transcript has a sharp separation bound from the conditional observation channels. In the registered example, copying a check leaves separation unchanged, and contingent access lies between one and two independent checks.",
+      "metrics": [
+        [
+          "Single or copied separation",
+          "/witness/copy/tv",
+          "scalar"
+        ],
+        [
+          "Independent separation",
+          "/witness/independent/tv",
+          "scalar"
+        ],
+        [
+          "Contingent separation",
+          "/witness/contingent/tv",
+          "scalar"
+        ],
+        [
+          "Contingent minimum testing error",
+          "/witness/contingent/minimumError",
+          "scalar"
+        ]
+      ],
+      "assumption": "Matched observable histories, a common feasible policy and known conditional observation laws.",
+      "objection": "A state-dependent eligibility signal must be included and can add information.",
+      "boundary": "Exact finite instrument. The bound does not rule out identification by a stronger intervention.",
+      "class": "A",
+      "status": "Verified exact finite mechanism",
+      "study": "iii-g-feasible-information-001",
+      "archive": "research/evidence/iii-g-feasible-information-001/results.json",
+      "report": "research/final-monograph.md",
+      "protocol": "research/iii-g-information/protocol.md",
+      "verification": "python -B research/iii-g-information/reference.py"
     }
   ]
 }

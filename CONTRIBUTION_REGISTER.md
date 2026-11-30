@@ -120,3 +120,7 @@ Incremental Brier information and rank-based audit choice use standard projectio
 ### Programme III-F adaptive evidence
 
 The exact allocation study applies established Bayesian experiment design and selective inference. Its matched harmful, copied and blind controls show when relevance and independence matter beyond routine success and where nominal policy gains fail. [Dossier](research/iii-f-adaptive-dossier.md)
+
+### Final synthesis and manuscript selection
+
+The monograph's menu interaction and adaptive conditional coupling results are stated on matched histories and explicit feasible menus. Their finite counterexamples delimit transfers. Consequential metacognition includes the scientific-reporting extension. Collateral and information access remains a separate computational economics candidate. Both await outside review. [Monograph](research/final-monograph.md) · [Reviewer objections](research/final-review-package.md)

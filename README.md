@@ -58,3 +58,7 @@ The [III-B.2 financial dossier](research/iii-b2-financial-synthesis.md) links th
 ### Artificial belief and its limits
 
 [Programme III-E](research/iii-e-cognition-dossier.md) connects confidence, memory, verification and collective decisions with an exact finite archive. The [III-D freight concordance](research/iii-d-freight-source-concordance.md) records why the reviewed historical data do not support a matched causal estimate.
+
+### Research freeze and review
+
+Explore the [mathematical monograph](research/final-monograph.md) and [candidate manuscripts and review package](research/final-review-package.md). The [claim ledger](research/claim-ledger.json) records the evidence class, assumptions, objections and reproduction command for each claim.

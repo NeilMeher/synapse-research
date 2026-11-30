@@ -309,3 +309,7 @@ Synthetic claim-targeted sentinels improved separation from a specified harmful 
 ## III-F adaptive verification
 
 Adaptive freeze `7dc03eaf83505e4101beb947d86a2873df66127b`. Run the exact archive and separate reference. Its SHA-256 is `ac7d85ba498b2ee7bd8115397b51f98be2e2c5afa0e66aa421a053fd771b1bdc`. Continue with III-G transfer conditions and the final programme evidence inventory. [Results](research/iii-f-adaptive-dossier.md)
+
+## Final bounded research freeze
+
+III-F v1.14.0 published at `e5516e2f9cf240bb326947556e0521ffc1f825fd`. III-G protocol freeze `c57490a5e57766ec5745a5b0b0dbc26b6ec4da55` and archive SHA-256 `736f37d285eb659e379aef5b113b7123690ca65c7b6746927558a5bc56dd5280`. The two manuscript candidates and reviewer checks are linked from the atlas. Independent human review and any submission remain pending. [Final review package](research/final-review-package.md) · [Roadmap](research/master-roadmap.md)

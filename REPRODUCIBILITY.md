@@ -316,3 +316,7 @@ Run `python -B research/iii-e-cognition/run.py verify` for the exact output hash
 ## III-F exact verification
 
 Run `python -B research/iii-f-sentinel/run.py verify` and `python -B research/iii-f-sentinel/reference.py` for the first matched comparison. Run `python -B research/iii-f-adaptive/run.py verify` and `python -B research/iii-f-adaptive/reference.py` for fresh post-discovery confirmation and adaptive allocation. Both references use exact fractions. [Dossier](research/iii-f-adaptive-dossier.md)
+
+## Final mathematical synthesis and research freeze
+
+Run `python -B research/iii-g-information/run.py verify`, `python -B research/iii-g-information/reference.py` and `node scripts/programme-evidence.mjs verify` from the release checkout. The monograph's exact fixtures have their own immutable archive. Each candidate manuscript links the assumptions and independent replay of its studies. CI additionally runs all original archive checks and browser verification. [Mathematical monograph](research/final-monograph.md) · [Review package](research/final-review-package.md)

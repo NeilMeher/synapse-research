@@ -1,4 +1,4 @@
-# SYNAPSE master research roadmap · version 11
+# SYNAPSE master research roadmap · version 12
 
 This file is the authoritative programme sequence reconciled with the final master directive. [Historical roadmap](../ROADMAP.md), [handoff](../HANDOFF.md), and [state register](../PROJECT_STATE.md) preserve earlier decisions. Gates below are outcomes with named evidence. No percentages are assigned.
 
@@ -15,12 +15,12 @@ This file is the authoritative programme sequence reconciled with the final mast
 | III-D historical and empirical economics | Public-source freight comparison closed descriptively after the [source concordance](iii-d-freight-source-concordance.md). | Causal comparison requires a licensed fixed-market panel with repeated pre-opening outcomes and defensible unexposed donors. |
 | III-E architecture of artificial cognition | Registered exact cognitive and internal instrument-feasibility scope complete. | Retain the capable-model discrimination question and architectural intervention limits for any distinct follow-on. |
 | III-F epistemology and scientific discovery | Bounded exact scope complete, including [adaptive verification](iii-f-adaptive-dossier.md) and adverse controls. | Preserve reported and withheld claims, comparative losses and the limits of transport. |
-| III-G mathematical unification | Mathematical design pending prior programme results. | Compare exact shared mechanisms and non-transfers with closest theory. |
-| IV research freeze and publication | Programme-wide freeze pending. | Audit claim ledger, prepare defensible manuscript candidates and monograph, and obtain real independent academic review. |
+| III-G mathematical unification | Exact transfer analysis and bounded examples complete in the [monograph](final-monograph.md). | Review assumptions and distinguish theoretical applicability from empirical identification. |
+| IV research freeze and publication | Bounded package prepared with the claim ledger, monograph, two manuscript drafts and an [external review package](final-review-package.md). | Independent academic review and authorized journal submission remain separate future gates. |
 
 ## Next executable research decision
 
-The [III-B.2 synthesis](iii-b2-financial-synthesis.md) closes the registered synthetic mechanism. The [III-D source concordance](iii-d-freight-source-concordance.md) extends the historical record and finds no eligible causal panel in the reviewed sources. The [III-E dossier](iii-e-cognition-dossier.md) completes the exact cognition and instrument feasibility scope. The initial [III-F sentinel comparison](iii-f-sentinel-results.md) verifies the omission, copy and instrument-blind controls. The [III-F dossier](iii-f-adaptive-dossier.md) closes the adaptive scope. Continue directly with mathematical synthesis under Programme III-G.
+The [III-B.2 synthesis](iii-b2-financial-synthesis.md) closes the registered synthetic mechanism. The [III-D source concordance](iii-d-freight-source-concordance.md) extends the historical record and finds no eligible causal panel in the reviewed sources. The [III-E dossier](iii-e-cognition-dossier.md) completes the exact cognition and instrument feasibility scope. The initial [III-F sentinel comparison](iii-f-sentinel-results.md) verifies the omission, copy and instrument-blind controls. The [III-F dossier](iii-f-adaptive-dossier.md) closes the adaptive scope. The [mathematical monograph](final-monograph.md) and [review package](final-review-package.md) are the final bounded research checkpoint. Reopen a claim only for a material defect, a new measurement with a valid design or specialist feedback.
 
 ## Final directive governance
 

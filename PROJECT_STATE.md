@@ -358,3 +358,7 @@ Synthetic claim-targeted sentinels improved separation from a specified harmful 
 ## III-F adaptive verification closure
 
 The immutable prior sentinel comparison replayed exactly. The 12-slot adaptive design checked 243 contexts and 28 policy cells with an independent rational reference. The nominal loss benefit over uniform reverses when the harmful omission shares the valid audit law. Hosted scoring did not produce an accepted candidate. [Dossier](research/iii-f-adaptive-dossier.md) · [Worker comparison](research/worker-reports/iii-f-worker-evaluation.md)
+
+## Programme III-G and IV final preparation
+
+The mathematical menu and transcript fixtures reproduce independently. The final package provides two defensible manuscript candidates, the monograph, a claim-ledger audit and a specialist objection matrix. Prior archives and draft history are preserved. Review and journal submission remain pending. [Monograph](research/final-monograph.md) · [Review package](research/final-review-package.md)

@@ -482,7 +482,7 @@
     {
       "id": "iii-g-witness-product",
       "class": "B",
-      "state": "ready for worker",
+      "state": "completed",
       "worker": "mistral",
       "revision": "c57490a5e57766ec5745a5b0b0dbc26b6ec4da55",
       "depends": [],
@@ -499,7 +499,9 @@
       ],
       "assignment": "independent-reference",
       "prompt": "Write only the requested small function.",
-      "handoff": "Keep trial output internal. Accept only after static review and an exact check including the empty product."
+      "handoff": "Keep trial output internal. Accept only after static review and an exact check including the empty product.",
+      "localEvidence": "research/final-monograph.md",
+      "completionMethod": "independent analytic reference after direct Mistral HTTP 400"
     }
   ]
 }

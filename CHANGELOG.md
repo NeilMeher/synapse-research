@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.15.0 · Programme research freeze
+
+- Publish the mathematical monograph, two candidate manuscripts, an external specialist review package and final atlas links.
+- Add independently verified decision-menu, budget and adaptive transcript fixtures.
+- Freeze the bounded catalogue, keep historical and worker evidence intact, and record pending academic review.
+
 ## v1.14.0 · The economics of scientific evidence
 
 - Publish exact claim-specific adequacy and adaptive verification under equal budgets.
